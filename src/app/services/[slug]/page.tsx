@@ -105,21 +105,23 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       <section data-tone="light" className="bg-kapur text-ink">
         <div className="page-x pb-20 pt-[calc(var(--header-h)+3rem)] sm:pb-28">
           <Breadcrumbs items={[{ name: "Services", href: "/services" }, { name: service.navLabel, href: `/services/${service.slug}` }]} />
-          <div className="page-grid mt-16 gap-y-10 sm:mt-24">
-            <Label className="col-span-12 text-ink-muted lg:col-span-3">{service.kicker}</Label>
-            <div className="col-span-12 lg:col-span-9">
-              <TitlePair as="h1" size="hero" lead={service.headline} follow={service.headlineFollow} />
-              <p className="t-sub mt-8 max-w-[38rem] text-ink-soft">{service.summary}</p>
-              <div className="mt-10 flex flex-wrap gap-3">
-                <ButtonLink href={enquiryHref} variant="dark">
-                  Discuss your project
+          {/* The opening words centred at every size (round 15, as the client asked), as the Services
+              page above it and the Projects, About and Contact openings set theirs, in the same measure
+              and spacing: the kicker over the title like an eyebrow (kept out of the h1, so the
+              heading stays the service's name), the line under it, then the two ways on. */}
+          <div className="mx-auto mt-10 flex max-w-[62rem] flex-col items-center text-center sm:mt-12">
+            <Label className="mb-6 justify-center text-ink-muted">{service.kicker}</Label>
+            <TitlePair as="h1" size="hero" lead={service.headline} follow={service.headlineFollow} className="text-balance" />
+            <p className="t-sub mt-8 max-w-[38rem] text-ink-soft">{service.summary}</p>
+            <div className="mt-10 flex flex-wrap justify-center gap-3">
+              <ButtonLink href={enquiryHref} variant="dark">
+                Discuss your project
+              </ButtonLink>
+              {projects.length ? (
+                <ButtonLink href="#work" variant="outline">
+                  See the work
                 </ButtonLink>
-                {projects.length ? (
-                  <ButtonLink href="#work" variant="outline">
-                    See the work
-                  </ButtonLink>
-                ) : null}
-              </div>
+              ) : null}
             </div>
           </div>
         </div>

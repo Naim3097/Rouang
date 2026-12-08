@@ -539,6 +539,25 @@ needs. The rooms still come up over each other as cards (round 12).
   centred, lines balanced, as the other openings and home sections are there. Tablets and desktops
   keep the margin column.
 
+## Round 15 (8 Dec 2026): openings and the trail
+
+- **Insights opening on phones:** the margin label ("Insights") is gone below 768 px, and the title
+  starts 40 px under the trail, as on the Services, Projects, About and Contact openings, so the
+  words sit higher. Tablets and desktops are unchanged.
+- **The three service pages** (Design & Build, Renovation & Interior, New Build & Construction):
+  the opening is centred at every size, as on the Services page above them. The kicker sits over the
+  title like an eyebrow, kept out of the h1, then the line under the title, then the buttons, all on
+  the centre line.
+- **The breadcrumb trail on phones** (Breadcrumbs.tsx, every inner page, below 768 px) is set like
+  the section labels ("01 / Work"): small tracked capitals in a hairline pill, 28 px tall, the
+  slashes at 60%, centred.
+  - The pill holds two names: the page and the one above it. That is "Home / Services" on a
+    section's own page, and "Services / New Build & Construction" or "Projects / Rembayung" a step
+    further in. With "Home" in front, the longest service name would not fit a phone under 394 px.
+    The logo is the way home, and the structured data keeps the whole trail.
+  - An article's title, longer than any phone, ends in an ellipsis; its heading follows.
+  - From 768 px the trail is the plain caption on the left margin, as before.
+
 ## Motion from real footage
 
 The site's project films are short silent loops cut from real footage of the finished rooms, never
