@@ -369,10 +369,15 @@
     animation: intro-skip 0.7s var(--ease-brand) both;
   }
 
+  /* Centred on the screen the visitor sees: the middle of the small viewport, not of the overlay.
+     The overlay is the large viewport high (above), so on a phone whose toolbar is showing as the
+     page opens, half its height put the word lower than the middle of the visible screen by half
+     the toolbar (round 16, as the client asked: the space above and below the word is now equal).
+     Where nothing slides away (desktops, tablets) the two are the same. */
   .intro-word {
     position: absolute;
     left: 50%;
-    top: 50%;
+    top: 50svh;
     width: var(--intro-ww);
     aspect-ratio: 259.823 / 47.824;
     translate: -50% -50%;

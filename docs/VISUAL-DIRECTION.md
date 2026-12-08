@@ -558,6 +558,20 @@ needs. The rooms still come up over each other as cards (round 12).
   - An article's title, longer than any phone, ends in an ellipsis; its heading follows.
   - From 768 px the trail is the plain caption on the left margin, as before.
 
+## Round 16 (8 Dec 2026): the intro, centred on a phone
+
+- **Intro.** ROUANG is now centred on the screen the visitor actually sees, with equal space above
+  and below the letters.
+  - **The cause:** the white overlay is the large viewport high (100lvh), so it still covers the page
+    if a phone's toolbar slides away. The word sat at half of that height. A phone opens the page
+    with its toolbar showing, so the visible screen is shorter (100svh), and the word sat lower than
+    the middle by half the toolbar. With a 90 px toolbar on a 390 × 844 phone that was 442 px above
+    the letters and 352 px below.
+  - **The fix:** the word is placed at 50svh. The same phone now has 397 px above and 397 px below,
+    whether the toolbar shows or not.
+  - Desktops and tablets have no sliding toolbar, so nothing changes there. A browser's phone
+    emulation has none either, which is why it looked centred in testing.
+
 ## Motion from real footage
 
 The site's project films are short silent loops cut from real footage of the finished rooms, never
