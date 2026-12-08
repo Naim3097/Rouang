@@ -61,10 +61,12 @@ export const studio = {
     /** Display format, as the profile gives it (p.9). */
     phone: env("NEXT_PUBLIC_CONTACT_PHONE") ?? "+6012-347 7170",
     /**
-     * Digits only, international format without "+", e.g. "60123456789". The profile gives a phone
-     * number but does not say it takes WhatsApp, so the WhatsApp buttons stay hidden until confirmed.
+     * Digits only, international format without "+", e.g. "60123456789". The profile's phone number
+     * (p.9), confirmed by the agency for WhatsApp on 8 Dec 2026 (round 14), when the client asked for
+     * the phone's floating button to open a WhatsApp conversation. Every WhatsApp link on the site
+     * shows while this is set.
      */
-    whatsapp: env("NEXT_PUBLIC_WHATSAPP_NUMBER"),
+    whatsapp: env("NEXT_PUBLIC_WHATSAPP_NUMBER") ?? "60123477170",
   },
 
   /** Office address for the contact page, footer and LocalBusiness schema (profile p.9). */

@@ -17,30 +17,33 @@
   padding-top: clamp(2.5rem, 4vw, 3.5rem);
 }
 
+/* Round 11: the two ways in are rounded panels of the brand green (contact-box, a RikyuField with the
+   panel radius), so the column needs no hairline of its own: the green parts it from the form. One
+   above the other, 1rem apart, on a phone and beside the form; side by side on a tablet, the form's
+   own column gap apart (EnquiryForm, gap-7), where the grid gives the pair one height. */
 .contact-direct {
   display: grid;
-  row-gap: 2.5rem;
-  /* The form's own gap between its two columns (EnquiryForm, gap-7), so on a tablet the office
-     lines up under the form's right-hand fields. */
-  column-gap: 1.75rem;
+  gap: 1rem;
   align-content: start;
-  border-top: 1px solid var(--hairline-light);
-  padding-top: 2.5rem;
+}
+
+.contact-box {
+  padding: clamp(1.5rem, 4vw, 2rem);
 }
 
 @media (min-width: 40rem) {
   .contact-direct {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.75rem;
   }
 }
 
 @media (min-width: 64rem) {
   .contact-direct {
     grid-template-columns: minmax(0, 1fr);
+    row-gap: 1rem;
     align-self: start;
     position: sticky;
     top: calc(var(--header-h) + 2rem);
-    border-top: 0;
-    padding-top: 0;
   }
 }

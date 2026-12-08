@@ -2,30 +2,43 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Mark } from "@/components/brand/Brand";
 import { track } from "@/lib/analytics";
 
 /**
- * On phones, the two ways to start a conversation stay one tap away once the visitor is past
- * the first screen. Hidden on the contact page, where the form is already in view.
+ * On phones and tablets, the way to start a conversation stays one tap away once the visitor is
+ * past the first screen: the mark alone, in a black circle in the corner (round 14, as the client
+ * asked, so it covers as little of the page as it can). A tap on the mark opens it sideways to
+ * "Discuss your project", which opens the WhatsApp conversation (the enquiry page where no WhatsApp
+ * number is set); a second tap on the mark closes it again. Hidden on the contact page, where the
+ * form is already in view.
  */
 export function MobileActionBar({ whatsapp }: { whatsapp: string | null }) {
   const pathname = usePathname();
   const [visible, setVisible] = useState(false);
+  // Open only on the page where it was opened: a new page starts with the mark alone.
+  const [openOn, setOpenOn] = useState<string | null>(null);
+  const open = visible && openOn === pathname;
+  const toggle = useRef<HTMLButtonElement>(null);
+  const panelId = useId();
 
   useEffect(() => {
-    // The bar only exists below 1024px, so nothing is watched on larger screens.
+    // The button only exists below 1024px, so nothing is watched on larger screens.
     const phone = window.matchMedia("(max-width: 1023px)");
     let stop: (() => void) | null = null;
 
     const start = () => {
       // Out of the way while the footer or an enquiry form is on screen: it would cover their links
-      // and fields, and a form in view is already the next step.
+      // and fields, and a form in view is already the next step. It closes as it goes.
       const blocking = new Set<Element>();
       let pastHero = false;
       let frame = 0;
-      const sync = () => setVisible(pastHero && blocking.size === 0);
+      const sync = () => {
+        const next = pastHero && blocking.size === 0;
+        setVisible(next);
+        if (!next) setOpenOn(null);
+      };
       const measure = () => {
         frame = 0;
         const next = window.scrollY > window.innerHeight * 0.8;
@@ -69,37 +82,83 @@ export function MobileActionBar({ whatsapp }: { whatsapp: string | null }) {
 
   if (pathname.startsWith("/contact")) return null;
 
-  // With reduced motion the bar fades in and out where it stands instead of sliding up.
+  const close = () => setOpenOn(null);
+  const label = "Discuss your project";
+  const linkClass =
+    "t-meta flex min-h-13 items-center whitespace-nowrap pl-5 pr-1 text-kapur outline-offset-[-3px]";
+
   return (
     <aside
       data-action-bar
       aria-label="Contact ROUANG"
-      className={`fixed bottom-3 right-3 z-40 flex items-center gap-2 transition-[translate,opacity] duration-500 ease-[var(--ease-brand)] motion-reduce:translate-y-0 motion-reduce:transition-opacity lg:hidden ${
+      // With reduced motion it fades in and out where it stands instead of sliding up.
+      className={`fixed bottom-3 right-3 z-40 transition-[translate,opacity] duration-500 ease-[var(--ease-brand)] motion-reduce:translate-y-0 motion-reduce:transition-opacity lg:hidden ${
         visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-[130%] opacity-0"
       }`}
       aria-hidden={!visible}
+      onKeyDown={(e) => {
+        if (e.key === "Escape" && open) {
+          close();
+          toggle.current?.focus();
+        }
+      }}
     >
-      {whatsapp ? (
-        <a
-          href={whatsapp}
-          target="_blank"
-          rel="noopener noreferrer"
-          tabIndex={visible ? 0 : -1}
-          onClick={() => track("whatsapp_click", { location: "mobile_bar" })}
-          className="t-meta flex min-h-12 items-center rounded-full bg-kapur px-5 text-ink shadow-[0_12px_30px_-12px_rgb(0_0_0/0.45)]"
+      {/* One black pill: the words on the left, opening sideways from nothing to their full width
+          (a grid track from 0fr to 1fr), and the mark in its circle on the right, where it stays. */}
+      <div className="flex items-center rounded-full bg-ink shadow-[0_12px_30px_-12px_rgb(0_0_0/0.55)] ring-1 ring-kapur/25">
+        <div
+          id={panelId}
+          inert={!open}
+          className={`grid transition-[grid-template-columns] duration-500 ease-[var(--ease-brand)] motion-reduce:transition-none ${
+            open ? "grid-cols-[1fr]" : "grid-cols-[0fr]"
+          }`}
         >
-          WhatsApp<span className="visually-hidden"> (opens WhatsApp)</span>
-        </a>
-      ) : null}
-      <Link
-        href="/contact"
-        tabIndex={visible ? 0 : -1}
-        onClick={() => track("cta_click", { location: "mobile_bar" })}
-        className="t-meta flex min-h-12 items-center gap-3 rounded-full bg-ink py-1.5 pl-5 pr-1.5 text-kapur shadow-[0_12px_30px_-12px_rgb(0_0_0/0.55)] ring-1 ring-kapur/25"
-      >
-        <span>Discuss your project</span>
-        <Mark className="h-8 w-8" />
-      </Link>
+          <div
+            className={`min-w-0 overflow-hidden transition-opacity motion-reduce:transition-none ${
+              open ? "opacity-100 delay-150 duration-300" : "opacity-0 duration-150"
+            }`}
+          >
+            {whatsapp ? (
+              <a
+                href={whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => {
+                  track("whatsapp_click", { location: "mobile_bar" });
+                  close();
+                }}
+                className={linkClass}
+              >
+                {label}
+                <span className="visually-hidden"> on WhatsApp (opens WhatsApp)</span>
+              </a>
+            ) : (
+              <Link
+                href="/contact"
+                onClick={() => {
+                  track("cta_click", { location: "mobile_bar" });
+                  close();
+                }}
+                className={linkClass}
+              >
+                {label}
+              </Link>
+            )}
+          </div>
+        </div>
+        <button
+          ref={toggle}
+          type="button"
+          aria-expanded={open}
+          aria-controls={panelId}
+          aria-label="Contact options"
+          tabIndex={visible ? 0 : -1}
+          onClick={() => setOpenOn(open ? null : pathname)}
+          className="grid size-13 shrink-0 place-items-center rounded-full text-kapur"
+        >
+          <Mark className="size-8" />
+        </button>
+      </div>
     </aside>
   );
 }

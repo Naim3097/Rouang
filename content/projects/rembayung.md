@@ -18,28 +18,38 @@ photography:
 # The photographs below are the client's own edited versions of the January 2026 iPhone photographs
 # (supplied 7 Dec 2026, AI-edited; the agency chose them over the originals). The originals
 # stay, unused, in the folder above this one; the edited set is in edited/. See docs/CONFIRMATIONS.md.
+# Round 12 (8 Dec 2026): the case study opens full-bleed on the listing card's own picture ("rembayung 4"),
+# so the photograph a visitor chose on Projects is the one the page opens on. The hero file is the card
+# cropped at its right edge, leaving out a stepladder, a downlight carton and plastic-wrapped
+# furniture that a full-width frame would show; the pavilion is kept in a portrait frame by its focus.
+# The glazed gable that opened the page until then is now the gallery's last photograph.
+heroBleed: true
 hero:
-  src: /images/projects/rembayung/edited/rembayung-glazed-gable.jpg
-  alt: "Rembayung's glazed gable from inside, with city towers seen through the glass above a rattan pendant and planters along the dining room"
-  width: 1086
-  height: 1448
-  focus: "50% 36%"
-  wide:
-    src: /images/projects/rembayung/edited/rembayung-glazed-gable-wide.jpg
-    width: 1086
-    height: 724
+  src: /images/projects/rembayung/edited/rembayung-pavilion-hall-hero.jpg
+  alt: "Rembayung's dining hall under its timber-lined A-frame roof: a timber pavilion bearing the restaurant's name over a terracotta-tiled floor, with a mezzanine and the glazed gable beyond"
+  width: 1340
+  height: 941
+  focus: "62% 50%"
+# Round 11 (8 Dec 2026): the listing card (Projects, the service pages, More projects) and the home
+# page's flagship picture are two further images supplied by the agency ("rembayung 4" and
+# "rambayung thumbnail"), in the same edited style as the set above. Landscape only: a portrait
+# frame crops them about their focus, which keeps the pavilion (card) and the banquette (feature) in.
 card:
-  src: /images/projects/rembayung/edited/rembayung-upper-dining.jpg
-  alt: "Upstairs dining: rattan pendants hung in a black steel frame over timber tables and rattan-backed chairs, with a railing beyond"
-  width: 1086
-  height: 1448
-  focus: "50% 40%"
-  wide:
-    src: /images/projects/rembayung/edited/rembayung-upper-dining-wide.jpg
-    width: 1086
-    height: 611
-# Real footage: IMG_2216, filmed in the open restaurant on 9 Jan 2026. Cropped to keep the
-# table-number cards out of frame. The other 58 clips on Drive show fit-out and were not used.
+  src: /images/projects/rembayung/edited/rembayung-pavilion-hall.jpg
+  alt: "Rembayung's dining hall under its timber-lined A-frame roof: a timber pavilion bearing the restaurant's name over a terracotta-tiled floor, with a mezzanine and the glazed gable beyond"
+  width: 1671
+  height: 941
+  focus: "46% 50%"
+feature:
+  src: /images/projects/rembayung/edited/rembayung-banquette-hall.jpg
+  alt: "Dining under the timber-lined pitched roof: a cream banquette with a planter between long timber tables and bentwood chairs, on terracotta tiles in afternoon light"
+  width: 1672
+  height: 941
+  focus: "56% 55%"
+# Real footage, unedited (scripts/media/films.json). IMG_2216 was filmed in the open restaurant on
+# 9 Jan 2026, cropped to keep the table-number cards out of frame. IMG_0708 (round 11) was filmed at
+# night on 20 Nov 2025, before opening, in a finished, empty dining room. The other 57 clips on
+# Drive show fit-out or installation and were not used.
 loops:
   - src: /films/projects/rembayung/rembayung-pendant-and-batik-screen.mp4
     poster: /films/projects/rembayung/rembayung-pendant-and-batik-screen.jpg
@@ -48,6 +58,20 @@ loops:
     alt: "A rattan pendant in front of timber louvred blinds, over a slatted timber screen with batik laid across its slats"
     caption: "Rattan, timber and batik"
     source: "IMG_2216.MOV 0.3-5.9s"
+  - src: /films/projects/rembayung/rembayung-planted-banquette.mp4
+    poster: /films/projects/rembayung/rembayung-planted-banquette.jpg
+    width: 720
+    height: 900
+    alt: "Moving past a cream banquette backed by a long planter, between timber tables and cane-backed chairs, towards bentwood chairs and rattan pendants by the windows, under the timber-lined roof"
+    caption: "The planted banquette"
+    source: "IMG_0708.MOV 7.4-11.6s"
+  - src: /films/projects/rembayung/rembayung-glazed-gable-night.mp4
+    poster: /films/projects/rembayung/rembayung-glazed-gable-night.jpg
+    width: 720
+    height: 900
+    alt: "The glazed gable at night, its steel frame rising over a terracotta-tiled floor, planters and a timber-framed doorway"
+    caption: "The glazed gable at night"
+    source: "IMG_0708.MOV 16.0-18.0s"
 gallery:
   - src: /images/projects/rembayung/edited/rembayung-a-frame-ceiling.jpg
     alt: "The timber-lined A-frame ceiling of the dining hall, rising to a glazed gable above a mezzanine"
@@ -145,6 +169,14 @@ gallery:
     span: narrow
     role: material
     caption: "A braced timber post, hung with a rattan lamp."
+  - src: /images/projects/rembayung/edited/rembayung-glazed-gable.jpg
+    alt: "Rembayung's glazed gable from inside, with city towers seen through the glass above a rattan pendant and planters along the dining room"
+    width: 1086
+    height: 1448
+    focus: "50% 36%"
+    span: narrow
+    role: whole
+    caption: "The glazed gable, with the city beyond."
 brief: null
 concept: >-
   The interior sits under the building's tall pitched roof, which is lined in timber, carried on a

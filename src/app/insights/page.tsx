@@ -30,11 +30,14 @@ export default async function InsightsPage() {
       <section data-tone="light" className="bg-kapur text-ink">
         <div className="page-x pb-16 pt-[calc(var(--header-h)+3rem)]">
           <Breadcrumbs items={[{ name: "Insights", href: "/insights" }]} />
+          {/* Phones (round 14, as the client asked): the label, the title and the line under it on the
+              centre line, as the other openings and the home sections are there, lines balanced so a
+              centred paragraph has no short last line. Tablets and desktops keep the margin column. */}
           <div className="page-grid mt-16 gap-y-10 sm:mt-24">
-            <Label className="col-span-12 text-ink-muted lg:col-span-3">Insights</Label>
-            <div className="col-span-12 lg:col-span-9">
+            <Label className="col-span-12 text-ink-muted max-md:justify-center lg:col-span-3">Insights</Label>
+            <div className="col-span-12 max-md:text-center max-md:text-balance lg:col-span-9">
               <TitlePair as="h1" size="hero" eyebrow="Interior design insights" lead="Notes for people planning a space" follow="written from the drawing board" />
-              <p className="mt-8 max-w-[38rem] text-ink-soft">
+              <p className="mt-8 max-w-[38rem] text-ink-soft max-md:mx-auto">
                 Questions people commonly ask, answered properly: before you hire anyone, before you sign off a layout,
                 and before any work starts on site.
               </p>

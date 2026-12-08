@@ -144,11 +144,13 @@ export default async function AboutPage() {
               // Full Milky White: at 80% the small capitals measured 3.9:1 over the pale photograph.
               eyebrowClassName="text-kapur"
             />
-            <p className="t-sub mx-auto mt-8 max-w-[38rem] text-kapur">
-              ROUANG is a design-led construction company that integrates design thinking, functionality, planning,
-              project management and construction delivery. From renovation and interior enhancement to new-build
-              projects, we approach each project as a coordinated process, translating ideas into well-considered
-              spaces that are distinctive, functional and built to last.
+            {/* Round 11: the profile's paragraph (p.2) condensed to two sentences, so it reads in a few
+                lines on a phone (project management is the "coordinated process"; the longer wording
+                stays on Services). The eyebrow already says "design-led construction company", so the
+                line does not repeat it. */}
+            <p className="t-sub mx-auto mt-6 max-w-[34rem] text-balance text-kapur sm:mt-8">
+              Design, planning and construction as one coordinated process, from renovation and interiors to new
+              builds. Spaces that are distinctive, functional and built to last.
             </p>
           </div>
         </div>

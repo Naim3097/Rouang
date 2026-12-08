@@ -1,25 +1,18 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Wordmark } from "@/components/brand/Brand";
-import { placeholderImagery } from "@/config/media";
 import { legalNav } from "@/config/navigation";
 import { addressLines, studio, telHref, whatsappHref } from "@/config/studio";
-import { publicImage } from "@/lib/content";
-import type { Image as ImageData } from "@/lib/content/schema";
 import { GA_MEASUREMENT_ID, IS_PRODUCTION } from "@/lib/env";
 import type { NavItem } from "@/lib/nav";
 import { ConsentSettingsButton } from "./Analytics";
 import { ContactLink } from "./ContactLink";
 
 /**
- * The footer stands on a full-bleed photograph of a warm, sunlit room, after the client's reference
- * (round 7b): the wordmark set small with the company's line under it, then Navigate, Talk to us and
- * Office, then a hairline and the legal lines. A shade over the photograph keeps every word legible
- * (styles/layout/footer.css). The photograph is temporary, so production has none: there the same
- * layout stands on Chinese Black.
+ * The footer, on solid Chinese Black on every page (round 12; until then it stood on a photograph of a
+ * sunlit room): the wordmark set small with the company's line under it, then Navigate, Talk to us and
+ * Office, then a hairline and the legal lines (styles/layout/footer.css).
  */
 export function SiteFooter({ nav }: { nav: NavItem[] }) {
-  const photo: ImageData | null = publicImage(placeholderImagery.footerRoom);
   const wa = whatsappHref("Hello ROUANG, I'd like to talk about a project.");
   const tel = telHref();
   const year = process.env.BUILD_YEAR;
@@ -32,24 +25,7 @@ export function SiteFooter({ nav }: { nav: NavItem[] }) {
   ].filter((s): s is { label: string; href: string } => !!s.href);
 
   return (
-    <footer data-tone="dark" data-photo={photo ? "" : undefined} className="site-footer relative isolate overflow-hidden bg-ink text-kapur">
-      {photo ? (
-        // Atmosphere only, behind the words: it names nothing, so it is hidden from assistive technology.
-        // On every page and always below the fold, so it loads late and never competes with a page's own picture.
-        <div className="site-footer-photo" aria-hidden="true">
-          <Image
-            src={photo.src}
-            alt=""
-            fill
-            sizes="100vw"
-            quality={78}
-            loading="lazy"
-            className="object-cover"
-            style={{ objectPosition: photo.focus ?? "50% 50%" }}
-          />
-        </div>
-      ) : null}
-
+    <footer data-tone="dark" className="site-footer relative isolate bg-ink text-kapur">
       <div className="site-footer-body page-x">
         <div className="site-footer-grid">
           <div className="site-footer-brand">

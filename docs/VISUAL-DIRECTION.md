@@ -69,7 +69,7 @@ for section stylesheets that need it. Sizes grow evenly from a 360 px phone to a
 | Section title | `t-headline` | 26 / 34 / 38 px | 400, follow 300 in Rikyū | Every h2 and both lines of a title pair (`TitlePair`); also the flagship project's name and the menu's links. |
 | Quote | `t-quote` | 20 / 25 / 28 px | 300 | Quotes, the Malay lines, a case study's client quote. |
 | Card and project title | `t-title` | 20 / 23 / 24 px | 400 | Every h3: a project, service, step, person or article named in a card or a list; FAQ questions. |
-| Lead and sub-heading | `t-sub` | 18 / 19.4 / 20 px | 300 | The paragraph under a title, a standfirst, a summary, a caption in the Inside a project walk. Kept to about 38–40 rem wide. |
+| Lead and sub-heading | `t-sub` | 18 / 19.4 / 20 px | 300 | The paragraph under a title, a standfirst, a summary. Kept to about 38–40 rem wide. |
 | Body | `t-body` (and `body`) | 16 / 16.7 / 17 px, line height 1.65 | 400 | Running text and form fields (never under 16 px, so phones do not zoom into a field). |
 | Supporting information | `t-meta` | 14 / 14.7 / 15 px | 400 | Facts in the title block, the line under a name in a list or a card, process steps, interface text (navigation, pills, buttons). |
 | Small and caption | `t-caption` | 13 px | 400 | Photograph captions, hints, notes, the reading time, the legal line. |
@@ -85,7 +85,8 @@ Inside running text (`.prose-rouang`: articles, case-study narratives, the priva
 sit a step down so they divide the text without competing with the page title: h2 at the quote size
 in Regular, h3 at the lead size in Medium.
 
-The pieces that are drawn rather than set stay outside the scale: the wordmark, the footer lockup
+The pieces that are drawn rather than set stay outside the scale: the room numbers of the Inside a
+project walk (Light, at the display size), the wordmark, the footer lockup
 ("Ruang tanpa batas" set to the wordmark's width) and the large word *built* (no full stop, at the client's request) that ends the sentence
 in 02 Studio, which keeps its size as a graphic, at Regular.
 
@@ -472,6 +473,71 @@ and motion curves.
 - **Breadcrumbs.** Centred on phones on every page, a page name that wraps included; each link
   reaches 44 px for a finger.
 - **About.** The team's own photograph replaces the stock stand-in, shown whole at its own 3:2.
+
+## Round 12 (8 Dec 2026): Inside a project, the footer, the Rembayung opening
+
+- **04 Inside a project: the rooms come up as cards** (InsideProject.tsx, styles/home/inside.css), in
+  place of the crossfade the agency found underwhelming. The plate is unchanged: the title over its
+  head, the lead and then each caption at its foot, the project and its case study on the right.
+  Each room after the first comes up from the foot of the stage as a full-bleed card, moving with
+  the scroll (60svh of each 70svh stage on larger screens, 75 of 90 on phones), its top corners
+  rounded until it lands and its photograph drawn open at half its speed; the room beneath steps
+  back as it is covered (scaled to 0.9, corners rounded, darkened to 62% ink), so the rooms pile up.
+  Each caption fades up as its room lands. With reduced motion each room cuts in as it lands.
+  01 Work is unchanged (an interim round-12 build that turned it into a stack of project cards was
+  a misreading of the brief and was undone the same day).
+- **The footer is solid Chinese Black on every page.** The provisional photograph of a sunlit room
+  is gone; Chinese Black (#141414) is the brand's black, the same as every dark section.
+- **More projects keeps the photographs' own colours**: the black and white of round 11 is gone.
+- **Rembayung opens full-screen on its listing card's picture** ("rembayung 4", cropped at the right
+  edge), the project's `heroBleed` overriding the rule that opens a file under 1800 px inset.
+
+## Round 13 (8 Dec 2026): Inside a project redesigned
+
+The agency asked for the whole of 04 Inside a project to be reworked: no dark shade over the top of
+the section, every word at its foot on a wide screen, and an editorial layout with only the words it
+needs. The rooms still come up over each other as cards (round 12).
+
+- **Nothing over the head of the photographs.** The shade under the title is gone, and so is the
+  title there. The header hides as the visitor scrolls down and comes back as a solid bar.
+- **One band at the foot, hung from a ruled line** (InsideProject.tsx, styles/home/inside.css), like
+  the title block of a drawing. The line is the walk: a length for each room, each drawn in from its
+  left end as its room comes up, at the card's own pace. The band carries its own shade, Chinese
+  Black under the words easing to nothing a little above the line, so the shade is always as tall
+  as the words and the rest of the photograph is clear.
+- **Wide screens (1024 px and up):** under the line, on the page's twelve columns, the label pill,
+  the title pair and Read the case study across the first six; the room on top from the eighth to
+  the edge: its number, set large and Light (outside the type scale, as a drawn piece), then its
+  name in the card-title size over one line. Both hang from the line.
+- **Phones and tablets:** the title stands on the dark ground before the walk, centred like the
+  other sections, so nothing is set over a photograph's head; the band holds only the line and the
+  room; Read the case study follows the walk.
+- **Fewer words.** The lead ("Five steps in, each one closer…") and the "Scroll to step inside" hint
+  are gone, and so are the project's name and scope beside the button: the title already names the
+  project. Each room has a short name and one line: The dining room, The brick wall, The batik, The
+  screens, The grain. Screen readers still hear each room's count, name, line and description.
+- **The walk's timing:** the first room is held while the band is read (40svh on larger screens,
+  30svh on phones), then one stage per room as before; a room's number and name fade up as it lands.
+  With reduced motion each room and its length of the line cut in as it lands.
+
+## Round 14 (8 Dec 2026): three adjustments
+
+- **04 Inside a project, no button.** Read the case study is gone from the band on wide screens and
+  from after the walk on phones and tablets, as the client asked, so the words sit lower: on a
+  1440 × 900 screen the line now starts 667 px down (about the last quarter of the photograph). The
+  case study is still one tap away from 01 Work.
+- **The floating contact button on phones and tablets** (MobileActionBar.tsx), below 1024 px as
+  before. It is now the mark alone in a Chinese Black circle (52 px) in the bottom right corner, in
+  place of the WhatsApp and Discuss your project pills side by side. A tap on the mark opens the
+  pill sideways to the left to show "Discuss your project"; a second tap closes it again, and so does
+  Escape, leaving the page, or the button hiding itself (the footer or a form in view). Discuss your
+  project opens the WhatsApp conversation in a new tab, with a first line already written, on
+  +6012-347 7170: the profile's number, confirmed for WhatsApp by the agency the same day, and now
+  the default (CONFIRMATIONS). With no number it would go to the contact page instead. With reduced
+  motion it opens and closes at once.
+- **Insights opening on phones (under 768 px):** the label, the title and the line under it are
+  centred, lines balanced, as the other openings and home sections are there. Tablets and desktops
+  keep the margin column.
 
 ## Motion from real footage
 

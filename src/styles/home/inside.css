@@ -1,57 +1,55 @@
-/* Home, Inside a project (InsideProject.tsx). Imported by globals.css. */
+/* Home, Inside a project (InsideProject.tsx). Imported by globals.css. Rounds 13 and 14. */
 
 /* ——— Inside a project: a walk into the flagship, one room at a time, each filling the section. ———
-   The section opens on a plate a screen high: the first room's photograph edge to edge, the title
-   over its head and the words for it at its foot, each on a shade of Chinese Black that keeps them
-   legible over the palest part of any room.
-   With scroll-driven animation the plate pins and the walk goes in stages: the plate, then one stage
-   per room. Scrolling only picks the stage. The change between two stages is a crossfade in time,
-   in opacity and scale only: going in, the next room fades up over the last as it settles from a
-   touch larger, and the last stays whole beneath it until it is covered, then stops being drawn;
-   coming back, the room beneath is drawn again at once and the room over it fades away. So the
-   ground never shows between two rooms, and however far one scroll goes, only the room arriving or
-   leaving moves. Its caption crossfades at the foot at the same time.
-   On phones (under 768px) the walk is slower and shows one room at a time: each stage has more
-   scroll, and a change is a short dip through the dark ground rather than a crossfade. The room on
-   top fades away first, a touch larger as it goes, and the next starts to fade up and settle, more
-   slowly than on larger screens, only as the last is nearly gone; its caption follows it. Two rooms
-   are never seen together.
-   With reduced motion the walk is the same, and each change is a cut: nothing fades or settles.
-   Without scroll-driven animation: the plate as it stands, then the five rooms held still,
-   captioned beneath. */
+   Round 13 cleared the top of the section: no shade over the head of the photographs, and no words
+   there either. Everything that is read sits in one band at the foot, like the title block of a
+   drawing, hung from a ruled line that is the walk itself: a length for each room.
+   On a wide screen the band holds the section's title on the left, and on the right the room on top:
+   its number, set large and light, its name and one line. On phones and tablets the title stands on
+   the dark ground before the walk and the band holds only the line and the room. Round 14 took the
+   button to the case study out (the client asked, so the words sit lower): 01 Work links to it.
+   With scroll-driven animation the stage pins and the walk goes in stages, one per room. Each room
+   after the first comes up from the foot of the stage as a full-bleed card and settles over the one
+   before (round 12), moving with the scroll: its top corners rounded until it lands, its photograph
+   drawn open at half the card's speed. The room beneath steps back as it is covered: it shrinks a
+   little, its corners round and it darkens. The room's length of the line is drawn in as it comes
+   up, and its number and name fade up at the foot as it lands.
+   With reduced motion the walk is the same, and each room cuts in as it lands: nothing slides,
+   steps back, fades or settles; its length of the line is drawn at once.
+   Without scroll-driven animation: the first room as a plate under the band (the title alone), then
+   the five rooms held still, captioned beneath. */
 
-/* Which stage of the walk shows, 0 (the plate) to the last room (set by InsideProject.tsx). */
+/* Which stage of the walk shows, 0 (the first room) to the last (set by InsideProject.tsx). */
 @property --inside-at {
   syntax: "<integer>";
   inherits: false;
   initial-value: 0;
 }
 
-/* Whether a room, the lead or a caption is reached: 1, or 0 not yet. Registered, so it is a plain
-   number that only changes as a stage is reached. */
+/* Whether a room's caption is reached: 1, or 0 not yet. Registered, so it is a plain number that
+   only changes as a stage is reached. */
 @property --inside-on {
   syntax: "<number>";
   inherits: true;
   initial-value: 1;
 }
 
+/* Phones and tablets: the title before the walk, on the dark ground. */
+.inside-head {
+  padding-top: var(--section-space);
+  padding-bottom: clamp(2.5rem, 7vw, 3.5rem);
+}
+
 .inside-stage {
-  --intro-pad: clamp(0.5rem, 2cqh, 1.5rem);
-  /* Under the words at the foot: clear of the preview pill in the corner (preview builds only) and
-     of the floating contact bar on phones. --foot-pad adds the browser's bar where the stage is the
-     large viewport high. */
+  /* Under the band: clear of the preview pill in the corner (preview builds only) and of the
+     floating contact bar on phones. --foot-pad adds the browser's bar where the stage is the large
+     viewport high. */
   --foot-base: max(4.5rem, 6cqh);
   --foot-pad: var(--foot-base);
-  /* The foot of the title: under the header, the label pill (1.75rem, then 1.5rem to the title, as
-     on every section) and the title's two lines. */
-  --title-end: calc(var(--header-h) + var(--intro-pad) + 3.25rem + var(--fs-h2) * 2.24);
-  /* The top of the words at the foot: the lead's lines, or a caption's label and lines, or on the
-     right the project's name and its button. */
-  --words-top: calc(var(--foot-pad) + 8.5rem);
   position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-end;
   height: 100svh;
   min-height: 34rem;
   overflow: hidden;
@@ -72,80 +70,93 @@
   contain: strict;
 }
 
+/* The photograph's frame inside its room, which draws it open as the room comes up. */
+.inside-drift {
+  position: absolute;
+  inset: 0;
+}
+
 .inside-photo {
   object-fit: cover;
 }
 
-/* On the plate only the first room shows. */
+/* Until the walk runs, only the first room shows. */
 .inside-room + .inside-room {
   display: none;
 }
 
-/* The shade under the words, eased so it has no edge: under the title, deepest across the header
-   and the title's lines, gone a little below them; along the foot, deepest under the words, gone
-   a little above them. The middle of the room is left clear. */
-.inside-scrim {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    linear-gradient(
-      to bottom,
-      rgb(20 20 20 / 0.76) 0,
-      rgb(20 20 20 / 0.66) var(--title-end),
-      rgb(20 20 20 / 0.38) calc(var(--title-end) + clamp(2.5rem, 6cqh, 4rem)),
-      rgb(20 20 20 / 0.12) calc(var(--title-end) + clamp(5rem, 12cqh, 8rem)),
-      rgb(20 20 20 / 0) calc(var(--title-end) + clamp(7rem, 17cqh, 11rem))
-    ),
-    linear-gradient(
-      to top,
-      rgb(20 20 20 / 0.82) 0,
-      rgb(20 20 20 / 0.7) var(--words-top),
-      rgb(20 20 20 / 0.4) calc(var(--words-top) + clamp(2.5rem, 6cqh, 4rem)),
-      rgb(20 20 20 / 0.14) calc(var(--words-top) + clamp(5rem, 12cqh, 8rem)),
-      rgb(20 20 20 / 0) calc(var(--words-top) + clamp(7rem, 17cqh, 11rem))
-    );
-}
-
-.inside-intro {
+/* The band at the foot. It carries its own shade, so the shade is always as tall as the words:
+   Chinese Black under them, easing to nothing a little above the line, with no edge. The rest of the
+   photograph is left clear. */
+.inside-band {
   position: relative;
-  padding-top: calc(var(--header-h) + var(--intro-pad));
-}
-
-.inside-foot {
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 2rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 1.75rem;
   padding-bottom: var(--foot-pad);
+  background: linear-gradient(to top, rgb(20 20 20 / 0.84), rgb(20 20 20 / 0.7));
 }
 
-/* The left of the foot: the lead on the plate, then each room's caption in the same place. Its width
-   is set, not taken from the lead, so the captions laid over it always have one. */
-.inside-words {
+.inside-band::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 100%;
+  height: clamp(7rem, 20cqh, 13rem);
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgb(20 20 20 / 0.7) 0%,
+    rgb(20 20 20 / 0.6) 12%,
+    rgb(20 20 20 / 0.43) 30%,
+    rgb(20 20 20 / 0.25) 50%,
+    rgb(20 20 20 / 0.1) 72%,
+    rgb(20 20 20 / 0.03) 88%,
+    rgb(20 20 20 / 0) 100%
+  );
+}
+
+/* The ruled line: a length for each room, a hairline apart. */
+.inside-ruler {
+  display: none;
+  gap: 0.375rem;
+}
+
+.inside-tick {
   position: relative;
-  width: min(100%, 26rem);
+  flex: 1;
+  height: 1px;
+  overflow: hidden;
+  background: rgb(243 243 243 / 0.28);
 }
 
-.inside-caps {
+.inside-tick-fill {
   position: absolute;
   inset: 0;
+  background: var(--color-kapur);
+  transform-origin: 0 50%;
+}
+
+/* The room on top: one caption at a time, all in the same place (one grid cell), so the band is as
+   tall as the longest. */
+.inside-caps {
+  display: none;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .inside-cap {
-  display: none;
-  position: absolute;
-  inset-inline: 0;
-  bottom: 0;
+  grid-area: 1 / 1;
 }
 
-/* The lead and the captions, at the foot, one at a time, by --inside-on as the rooms are. Leaving, it
+/* A caption: the number, then the name over its line. One at a time, by --inside-on. Leaving, one
    fades where it is; coming in, a moment later, while the last is still fading, it rises a little as
    it fades up, so the foot crossfades from one to the next rather than going blank between them. */
-.inside-lead,
 .inside-cap-in {
-  /* How long an arriving caption waits before it fades up (longer on phones, where it waits for its room). */
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: clamp(1rem, 2vw, 1.75rem);
+  align-items: start;
+  max-width: 30rem;
   --inside-cap-wait: 0.2s;
   opacity: var(--inside-on);
   translate: 0 calc((1 - var(--inside-on)) * 0.75rem);
@@ -155,35 +166,66 @@
   transition-delay: calc(var(--inside-on) * var(--inside-cap-wait)), calc(var(--dur-quick) + var(--inside-on) * (var(--inside-cap-wait) - var(--dur-quick)));
 }
 
-/* "Scroll to step inside" is said only where scrolling does that. */
-.inside-hint {
-  display: none;
+/* The room's number: drawn rather than set, so outside the type scale, like the large word in 02
+   Studio. Light, at the display size, its top on the line of the name beside it. */
+.inside-num {
+  font-size: var(--fs-display);
+  font-weight: 300;
+  line-height: 0.8;
+  letter-spacing: -0.02em;
+  margin-top: 0.06em;
 }
 
-.inside-project {
-  flex-direction: column;
-  align-items: flex-end;
-  text-align: right;
+/* Wide screens: the band on the page's twelve columns, under the line: the title across the first
+   six, the room from the eighth to the edge, both hung from the line. */
+@media (min-width: 64rem) {
+  .inside-band {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--grid-gap);
+    row-gap: clamp(1.75rem, 3.5cqh, 2.5rem);
+    align-items: start;
+  }
+
+  .inside-ruler {
+    grid-column: 1 / -1;
+  }
+
+  .inside-title {
+    grid-column: 1 / span 6;
+  }
+
+  .inside-caps {
+    grid-column: 8 / -1;
+  }
+
+  /* The number and the name stand level with the label pill opposite. */
+  .inside-cap-in {
+    padding-top: 0.125rem;
+  }
 }
 
-/* Phones and tablets: the foot stays clear of the floating contact bar. */
+/* Phones and tablets: the foot stays clear of the floating contact bar. Until the walk runs the band
+   has nothing to hold there (the title is above), so it is not drawn. */
 @media (max-width: 63.99rem) {
   .inside-stage {
     --foot-base: 5.75rem;
   }
+
+  .inside-band {
+    display: none;
+  }
 }
 
-/* Short landscape screens (a phone on its side, a small laptop window): the words come down to the
+/* Short landscape screens (a phone on its side, a small laptop window): the band comes down to the
    foot, where the photograph needs the room. */
 @media (orientation: landscape) and (max-height: 37.5rem) {
   .inside-stage {
     --foot-base: 1.25rem;
-    --words-top: calc(var(--foot-pad) + 5.5rem);
   }
 }
 
 /* A short desktop window still shows the preview pill in the corner (PreviewBar hides it under
-   481px), so the captions stay above it there. */
+   481px), so the band stays above it there. */
 @media (orientation: landscape) and (min-width: 40rem) and (min-height: 30.0625rem) and (max-height: 37.5rem) {
   .inside-stage {
     --foot-base: 4.25rem;
@@ -228,22 +270,15 @@
 }
 
 /* ——— The walk ———
-   The scene is the run of scroll the plate is pinned for. Its one scroll-driven animation counts the
-   stages (--inside-at, a whole number, so it changes only as a stage is reached); style queries on it
-   set each room's state and the lead's and captions' --inside-on, and their transitions, in time, do
-   the rest. A room is in one of three states:
-   - reached, on top: drawn whole (--inside-on 1);
-   - not reached: faded out, a touch larger (--inside-on 0). Coming to the top it fades up and
-     settles over --inside-fade; going back to not reached it fades away the same way;
-   - covered by a room reached after it: still whole, but not drawn (--inside-vis hidden). It stops
-     being drawn only once the room over it has finished fading up (--inside-hide), and is drawn
-     again at once when it comes back to the top, before the room over it starts to fade. A room
-     passed over on the way (a long scroll) is covered as soon as it is reached, so it never shows.
-   So only the room arriving or leaving moves, and at most two rooms are ever drawn.
-   On phones a covered room does not stay whole beneath: it fades away (--inside-leave) as the room
-   over it starts to come up (the arriving room waits --inside-arrive, half of that), and stops being
-   drawn once it has gone. The variables below (--inside-covered-*) carry the difference; on
-   larger screens they hold the values above.
+   The scene is the run of scroll the stage is pinned for: a lead-in (--inside-lead) with the first
+   room held while the band is read, then one stage per room, --inside-stage-run each. The rooms move
+   with the scroll itself: room k (--k, from 0) comes up over the last --inside-rise of the stage
+   before its own and lands as its own begins; it steps back over the same stretch of the next room's
+   arrival. Its length of the line is drawn in over the same stretch as it comes up.
+   The captions go by stage: one scroll-driven animation counts the stages (--inside-at, a whole
+   number, so it changes only as a stage is reached), style queries on it set each caption's
+   --inside-on, and their transitions, in time, do the rest, so a room's caption fades up as the room
+   lands.
    The section asks a style query of itself first (--inside-walk), so a browser with scroll-driven
    animation but no style queries leaves the section as it is at rest. */
 @supports (animation-timeline: view()) {
@@ -254,22 +289,21 @@
 
   @container inside style(--inside-walk: on) {
     /* The timeline ignores the header's scroll padding, so contain 0% is the moment the stage pins,
-       and contain 100% the moment it lets go. Each stage has an even share of that run. */
+       and contain 100% the moment it lets go. On larger screens the first room is held 40svh, then
+       each stage has 70svh, 60svh of it the next room coming up, a little faster than the page
+       would move, and the rest the room held still; the last is held its whole stage. */
     .inside-scene {
-      /* The scroll given to each stage: the plate (title and lead), then one per room. Scrolling only
-         decides which stage shows; the change itself is timed, so the walk moves the same whether the
-         page is scrolled slowly, quickly or stopped. Under half a screen each on larger screens (about
-         four notches of a mouse wheel): six stages pin it for under three screens. On phones 70svh,
-         so one ordinary swipe takes one step and a single flick rarely passes over a room. */
-      --inside-stage-run: 45svh;
-      height: calc(var(--inside-stages) * var(--inside-stage-run) + 100lvh);
+      --inside-lead: 40svh;
+      --inside-stage-run: 70svh;
+      --inside-rise: 60svh;
+      height: calc(var(--inside-lead) + var(--inside-stages) * var(--inside-stage-run) + 100lvh);
       container-name: inside-walk;
       view-timeline: --inside block;
       view-timeline-inset: 0px;
       animation: inside-at both;
       animation-timing-function: steps(var(--inside-stages), jump-none);
       animation-timeline: --inside;
-      animation-range: contain 0% contain 100%;
+      animation-range: contain var(--inside-lead) contain 100%;
     }
 
     /* The stage is the large viewport high: on phones the browser's bar can cover its foot. */
@@ -281,53 +315,95 @@
       min-height: 0;
     }
 
-    /* Reached and on top, unless a stage below says otherwise. The fade and the settle share one
-       curve, so the room is still settling, 4% at most, while it can be seen coming up. The curve is
-       the house's even one (--ease-scrub, the one every scroll-driven move takes): it starts at once
-       and spreads the dissolve over the whole time. The brand and settle curves were measured here
-       and put most of the dissolve into a fifth of a second (settle, after a still third of one), so
-       the change read as a quick cut rather than a fade. */
-    .inside-room {
-      --inside-fade: 1.2s;
-      /* Phones only: how long the room on top takes to fade away, and how long the next waits
-         before it starts to come up. */
-      --inside-leave: 0s;
-      --inside-arrive: 0s;
-      --inside-covered-on: 1;
-      --inside-covered-dur: 0s;
-      --inside-covered-wait: var(--inside-fade);
-      --inside-covered-hide: var(--inside-fade);
-      --inside-vis: visible;
-      --inside-dur: var(--inside-fade);
-      --inside-wait: 0s;
-      --inside-hide: 0s;
-      opacity: var(--inside-on);
-      scale: calc(1.04 - 0.04 * var(--inside-on));
-      visibility: var(--inside-vis);
-      transition-property: opacity, scale, visibility;
-      transition-duration: var(--inside-dur), var(--inside-dur), 0s;
-      transition-delay: var(--inside-wait), var(--inside-wait), var(--inside-hide);
-      transition-timing-function: var(--ease-scrub);
+    /* The ground a room shows as it steps back. */
+    .inside-rooms {
+      background: var(--color-ink);
     }
 
-    /* Every room after the first, the lead and the captions wait until their stage. */
+    /* Each room's two stretches of scroll, and its length of the line's one: coming up, ending as
+       its own stage begins, and stepping back while the next comes up. */
+    .inside-room,
+    .inside-tick {
+      --rise-range: contain calc(var(--inside-lead) + var(--k) * var(--inside-stage-run) - var(--inside-rise))
+        contain calc(var(--inside-lead) + var(--k) * var(--inside-stage-run));
+      --back-range: contain calc(var(--inside-lead) + (var(--k) + 1) * var(--inside-stage-run) - var(--inside-rise))
+        contain calc(var(--inside-lead) + (var(--k) + 1) * var(--inside-stage-run));
+    }
+
+    .inside-room {
+      overflow: clip;
+      transform-origin: 50% 40%;
+    }
+
     .inside-room + .inside-room {
       display: block;
-      --inside-on: 0;
-      --inside-hide: var(--inside-fade);
     }
 
-    .inside-lead,
+    /* The first room is there from the start; it only steps back. */
+    .inside-room:first-child:not(:last-child) {
+      animation: inside-back linear both;
+      animation-timeline: --inside;
+      animation-range: var(--back-range);
+    }
+
+    /* Every room after it comes up from the foot of the stage, over the room before. */
+    .inside-room + .inside-room {
+      animation: inside-rise var(--ease-scrub) both;
+      animation-timeline: --inside;
+      animation-range: var(--rise-range);
+    }
+
+    /* And, but for the last, steps back in its turn. */
+    .inside-room + .inside-room:not(:last-child) {
+      animation:
+        inside-rise var(--ease-scrub) both,
+        inside-back linear both;
+      animation-timeline: --inside, --inside;
+      animation-range: var(--rise-range), var(--back-range);
+    }
+
+    /* The photograph drawn open: it starts half a stage behind its card and a little closer, and
+       moves at half the card's speed, so the picture opens rather than slides in. */
+    .inside-room + .inside-room .inside-drift {
+      animation: inside-draw linear both;
+      animation-timeline: --inside;
+      animation-range: var(--rise-range);
+    }
+
+    /* A room darkens as the next covers it. */
+    .inside-room:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--color-ink);
+      opacity: 0;
+      animation: inside-dim linear both;
+      animation-timeline: --inside;
+      animation-range: var(--back-range);
+    }
+
+    /* The line: the first room's length is drawn from the start, each after it as its room comes up,
+       at the card's own pace. */
+    .inside-band {
+      display: grid;
+    }
+
+    .inside-ruler {
+      display: flex;
+    }
+
+    .inside-tick + .inside-tick .inside-tick-fill {
+      animation: inside-fill var(--ease-scrub) both;
+      animation-timeline: --inside;
+      animation-range: var(--rise-range);
+    }
+
+    .inside-caps {
+      display: grid;
+    }
+
     .inside-cap {
       --inside-on: 0;
-    }
-
-    .inside-cap {
-      display: block;
-    }
-
-    .inside-hint {
-      display: inline;
     }
 
     .inside-stills {
@@ -335,57 +411,40 @@
     }
   }
 
-  /* Phones: more scroll per stage, and one room at a time. The room on top fades away over 0.7s,
-     growing back to 1.04 as it goes; the next waits 0.35s, then fades up and settles over 1.4s
-     (1.2s elsewhere), so a step forward takes 1.75s, against a 1.2s crossfade. On the even curve the
-     two are each under a fifteenth of their strength while both are drawn, so they are never seen
-     together, and the screen is near dark for under a fifth of a second (a whole 0.5s when the next
-     waited for the last to be gone, which read as a blink). Going back is the same dip: the room on
-     top goes, then the one before it comes back. Its caption leaves with the room and arrives 0.5s
-     later, as the room starts to come up. */
+  /* Phones: more scroll per stage, 90svh, 75svh of it a room coming up; the first room held 30svh. */
   @media (max-width: 47.999rem) {
     @container inside style(--inside-walk: on) {
       .inside-scene {
-        --inside-stage-run: 70svh;
-      }
-
-      /* The first room, on top until the second is reached, comes back only once the room over it
-         has gone. */
-      .inside-room {
-        --inside-fade: 1.4s;
-        --inside-leave: 0.7s;
-        --inside-covered-on: 0;
-        --inside-covered-dur: var(--inside-leave);
-        --inside-covered-wait: 0s;
-        --inside-covered-hide: var(--inside-leave);
-        --inside-arrive: 0.35s;
-        --inside-wait: var(--inside-arrive);
-      }
-
-      /* A room going back to not reached leaves at once, over --inside-leave. */
-      .inside-room + .inside-room {
-        --inside-dur: var(--inside-leave);
-        --inside-wait: 0s;
-      }
-
-      .inside-lead,
-      .inside-cap-in {
-        --inside-cap-wait: 0.5s;
+        --inside-lead: 30svh;
+        --inside-stage-run: 90svh;
+        --inside-rise: 75svh;
       }
     }
   }
 
-  /* With reduced motion each change is a cut: nothing fades, rises or settles. */
+  /* With reduced motion each room cuts in as it lands, and its length of the line with it: nothing
+     slides, steps back, darkens, fades or rises. */
   @media (prefers-reduced-motion: reduce) {
     @container inside style(--inside-walk: on) {
-      .inside-room {
-        --inside-fade: 0s;
-        --inside-leave: 0s;
-        --inside-arrive: 0s;
-        scale: none;
+      .inside-room + .inside-room,
+      .inside-room + .inside-room:not(:last-child) {
+        animation: inside-rise steps(1, jump-end) both;
+        animation-timeline: --inside;
+        animation-range: var(--rise-range);
       }
 
-      .inside-lead,
+      .inside-tick + .inside-tick .inside-tick-fill {
+        animation: inside-fill steps(1, jump-end) both;
+        animation-timeline: --inside;
+        animation-range: var(--rise-range);
+      }
+
+      .inside-room:first-child:not(:last-child),
+      .inside-room + .inside-room .inside-drift,
+      .inside-room:not(:last-child)::after {
+        animation: none;
+      }
+
       .inside-cap-in {
         translate: none;
         transition: none;
@@ -393,90 +452,34 @@
     }
   }
 
-  /* The stages. The stage's own room is on top and its caption at the foot (the plate and the first
-     room's caption share the first room); every room before it is covered. Five rooms at most (WALK
-     in InsideProject.tsx). */
+  /* The stages: the caption of the room on top. Five rooms at most (WALK in InsideProject.tsx). */
   @container inside-walk style(--inside-at: 0) {
-    .inside-lead {
-      --inside-on: 1;
-    }
-  }
-
-  @container inside-walk style(--inside-at: 1) {
     .inside-cap:nth-child(1) {
       --inside-on: 1;
     }
   }
 
-  @container inside-walk style(--inside-at: 2) {
-    .inside-room:nth-child(1) {
-      --inside-on: var(--inside-covered-on);
-      --inside-vis: hidden;
-      --inside-dur: var(--inside-covered-dur);
-      --inside-wait: var(--inside-covered-wait);
-      --inside-hide: var(--inside-covered-hide);
-    }
-
-    .inside-room:nth-child(2),
+  @container inside-walk style(--inside-at: 1) {
     .inside-cap:nth-child(2) {
       --inside-on: 1;
-      --inside-dur: var(--inside-fade);
-      --inside-wait: var(--inside-arrive);
-      --inside-hide: 0s;
+    }
+  }
+
+  @container inside-walk style(--inside-at: 2) {
+    .inside-cap:nth-child(3) {
+      --inside-on: 1;
     }
   }
 
   @container inside-walk style(--inside-at: 3) {
-    .inside-room:nth-child(-n + 2) {
-      --inside-on: var(--inside-covered-on);
-      --inside-vis: hidden;
-      --inside-dur: var(--inside-covered-dur);
-      --inside-wait: var(--inside-covered-wait);
-      --inside-hide: var(--inside-covered-hide);
-    }
-
-    .inside-room:nth-child(3),
-    .inside-cap:nth-child(3) {
+    .inside-cap:nth-child(4) {
       --inside-on: 1;
-      --inside-dur: var(--inside-fade);
-      --inside-wait: var(--inside-arrive);
-      --inside-hide: 0s;
     }
   }
 
   @container inside-walk style(--inside-at: 4) {
-    .inside-room:nth-child(-n + 3) {
-      --inside-on: var(--inside-covered-on);
-      --inside-vis: hidden;
-      --inside-dur: var(--inside-covered-dur);
-      --inside-wait: var(--inside-covered-wait);
-      --inside-hide: var(--inside-covered-hide);
-    }
-
-    .inside-room:nth-child(4),
-    .inside-cap:nth-child(4) {
-      --inside-on: 1;
-      --inside-dur: var(--inside-fade);
-      --inside-wait: var(--inside-arrive);
-      --inside-hide: 0s;
-    }
-  }
-
-  @container inside-walk style(--inside-at: 5) {
-    .inside-room:nth-child(-n + 4) {
-      --inside-on: var(--inside-covered-on);
-      --inside-vis: hidden;
-      --inside-dur: var(--inside-covered-dur);
-      --inside-wait: var(--inside-covered-wait);
-      --inside-hide: var(--inside-covered-hide);
-    }
-
-    .inside-room:nth-child(5),
     .inside-cap:nth-child(5) {
       --inside-on: 1;
-      --inside-dur: var(--inside-fade);
-      --inside-wait: var(--inside-arrive);
-      --inside-hide: 0s;
     }
   }
 }
@@ -487,5 +490,50 @@
   }
   to {
     --inside-at: var(--inside-last);
+  }
+}
+
+/* Coming up: from below the stage, its top corners rounded until the last part of the way. */
+@keyframes inside-rise {
+  from {
+    translate: 0 100%;
+  }
+  0%,
+  70% {
+    border-top-left-radius: var(--radius-panel);
+    border-top-right-radius: var(--radius-panel);
+  }
+  to {
+    translate: 0 0;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+  }
+}
+
+@keyframes inside-draw {
+  from {
+    translate: 0 -50%;
+    scale: 1.12;
+  }
+}
+
+/* Stepping back under the next room. */
+@keyframes inside-back {
+  to {
+    scale: 0.9;
+    border-radius: var(--radius-panel);
+  }
+}
+
+@keyframes inside-dim {
+  to {
+    opacity: 0.62;
+  }
+}
+
+/* A room's length of the line, drawn from its left end. */
+@keyframes inside-fill {
+  from {
+    scale: 0 1;
   }
 }

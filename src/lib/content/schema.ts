@@ -95,8 +95,18 @@ export const projectSchema = z.strictObject({
     .strictObject({ credit: z.string().nullable().default(null), permissionConfirmed: z.boolean().default(false) })
     .default({ credit: null, permissionConfirmed: false }),
   hero: z.union([image, pendingImage]).nullable().default(null),
-  /** The picture used for this project in listings, so a listing never repeats the case-study opener. */
+  /**
+   * Open the case study with the hero full-bleed under the title even though its file is narrower
+   * than 1800 px, which would otherwise open inset at a size it can hold (round 12).
+   */
+  heroBleed: z.boolean().default(false),
+  /** The picture used for this project in listings. It may be the case-study opener too (round 12). */
   card: z.union([image, pendingImage]).nullable().default(null),
+  /**
+   * The home page's flagship photograph (01 Work), where it should differ from the listing card.
+   * Without one the home page shows the card (round 11).
+   */
+  feature: z.union([image, pendingImage]).nullable().default(null),
   /**
    * Silent loop of real footage from the project, opening the case study. Never AI-generated.
    * `wide` plays on screens 1024 px and wider, `narrow` below; with only one of them, the other

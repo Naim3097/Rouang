@@ -73,6 +73,31 @@
       "out": "rembayung-pendant-and-batik-screen",
       "grade": 1,
       "note": "Filmed 9 Jan 2026 in the open restaurant. The crop keeps both table-number cards out of frame"
+    },
+    {
+      "project": "rembayung",
+      "file": "IMG_0708.MOV",
+      "start": 7.4,
+      "end": 11.6,
+      "fps": 30,
+      "shape": "tile",
+      "out": "rembayung-planted-banquette",
+      "loop": "dip",
+      "grade": 1,
+      "note": "Round 11 (8 Dec 2026). Filmed at night on 20 Nov 2025, before opening, in a finished and empty dining room: a walk past the planted banquette towards the window wall. A walk forward, so it dips to black rather than crossfading or reversing. Reviewed frame by frame: no people, crew, wrapping, tools, table numbers or prices."
+    },
+    {
+      "project": "rembayung",
+      "file": "IMG_0708.MOV",
+      "start": 16.0,
+      "end": 18.0,
+      "fps": 30,
+      "shape": "tile",
+      "focusY": 0.45,
+      "out": "rembayung-glazed-gable-night",
+      "loop": "pingpong",
+      "grade": 1,
+      "note": "Round 11 (8 Dec 2026). The same clip's last seconds: the camera settles facing the glazed gable, over the terracotta floor and the planters, the timber name screen in the doorway. A slow drift, so it plays forward and back, easing at each turn. Reviewed frame by frame: no people, crew, wrapping or tools."
     }
   ]
 }

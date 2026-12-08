@@ -696,46 +696,6 @@
   }
 }
 
-/* ——— Next project, at the foot of a case study ———
-   Hovering or focusing it opens the photograph out of its circle to the full width. A shade comes up
-   with it under the words, deepest at the foot and on the left, so the name and the grey lines
-   around it stay legible over a pale wall (the grey label keeps 4.5:1 over white). The shade is in
-   place before the opening photograph reaches the words. */
-.next-shade {
-  background:
-    linear-gradient(to top, rgb(20 20 20 / 0.92) 0%, rgb(20 20 20 / 0.8) 40%, rgb(20 20 20 / 0) 80%),
-    linear-gradient(to right, rgb(20 20 20 / 0.5) 0%, rgb(20 20 20 / 0) 55%);
-  opacity: 0;
-  transition: opacity var(--dur-base) var(--ease-brand);
-}
-
-.next-link:focus-visible .next-shade {
-  opacity: 1;
-}
-
-@media (hover: hover) {
-  .next-link:hover .next-shade {
-    opacity: 1;
-  }
-}
-
-/* The link runs edge to edge and the photograph opens over it, so an outline would sit off screen
-   or under the picture. Its focus ring is drawn inside the edge, above the photograph: a light ring
-   with a dark one inside it, as on the home page's project cards. */
-.next-link:focus-visible {
-  outline: none;
-}
-
-.next-link:focus-visible::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  box-shadow:
-    inset 0 0 0 2px var(--color-kapur),
-    inset 0 0 0 4px rgb(20 20 20 / 0.6);
-  pointer-events: none;
-}
-
 /* ——— Long-form content (articles and project narratives) ——— */
 
 /* A web address written out in the text breaks where it must, so it never runs past a phone's column. */

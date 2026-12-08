@@ -16,7 +16,7 @@ npm run dev                  # http://localhost:3000
 ```
 
 Node 22 or newer. Without any environment variables the site runs fully, but the enquiry form will
-politely refuse submissions (it never pretends to succeed) and WhatsApp buttons stay hidden.
+politely refuse submissions (it never pretends to succeed).
 
 | Script | What it does |
 | --- | --- |
@@ -120,7 +120,7 @@ See [.env.example](.env.example) for the full list with notes. In Vercel, set th
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Canonical URLs, sitemap, social cards (production) |
 | `STUDIO_LEGAL_NAME`, `STUDIO_REGISTRATION_NO`, `STUDIO_CIDB_NO`, `NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_CONTACT_PHONE` | Optional overrides. The company profile's values are the defaults in `src/config/studio.ts` |
-| `NEXT_PUBLIC_WHATSAPP_NUMBER` | WhatsApp buttons, hidden until set (the profile does not say the phone takes WhatsApp) |
+| `NEXT_PUBLIC_WHATSAPP_NUMBER` | WhatsApp links. Defaults to the profile's phone number, 60123477170, confirmed for WhatsApp in round 14 |
 | `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `ENQUIRY_IP_SALT` | Storing enquiries (server only) |
 | `RESEND_API_KEY`, `ENQUIRY_NOTIFY_TO`, `ENQUIRY_NOTIFY_FROM` | Email notification of new enquiries |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | Cloudflare Turnstile spam check. Set both or neither. Required when enquiries go by email only (no Supabase rate limit) |

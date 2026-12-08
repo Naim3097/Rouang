@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { EnquiryForm } from "@/components/contact/EnquiryForm";
 import { ContactLink } from "@/components/layout/ContactLink";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { RikyuField } from "@/components/ui/RikyuField";
 import { SocialLinks } from "@/components/ui/SocialLinks";
 import { TitlePair } from "@/components/ui/Typography";
 import { addressLines, studio, telHref, whatsappHref } from "@/config/studio";
@@ -55,9 +56,12 @@ export default function ContactPage() {
             <EnquiryForm detailsOpen turnstileSiteKey={TURNSTILE_SITE_KEY} location="contact" />
           </div>
 
+          {/* Round 11: the two ways in sit in rounded panels of the brand green (RikyuField, as the
+              closing panels on Services and About), Milky White on it: side by side on a tablet, one
+              above the other beside the form from 64rem (contact.css). */}
           <aside aria-labelledby="contact-direct-title" className="contact-direct col-span-12 lg:col-span-4 lg:col-start-9">
-            <div>
-              <h2 id="contact-direct-title" className="t-label text-ink-muted">
+            <RikyuField as="div" rounded className="contact-box">
+              <h2 id="contact-direct-title" className="t-label text-kapur">
                 Or contact us directly
               </h2>
               {email || tel || wa ? (
@@ -88,19 +92,19 @@ export default function ContactPage() {
                 </ul>
               ) : null}
               <SocialLinks className="mt-4 -ml-[0.6875rem]" />
-            </div>
+            </RikyuField>
 
             {address ? (
-              <div>
-                <h3 className="t-label text-ink-muted">Office</h3>
-                <address className="mt-5 not-italic text-ink-soft">
+              <RikyuField as="div" rounded className="contact-box">
+                <h3 className="t-label text-kapur">Office</h3>
+                <address className="mt-5 not-italic text-kapur">
                   {address.map((line) => (
                     <span key={line} className="block">
                       {line}
                     </span>
                   ))}
                 </address>
-              </div>
+              </RikyuField>
             ) : null}
           </aside>
         </div>

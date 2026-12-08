@@ -73,8 +73,18 @@ current description of the business. It settled the following, which the site no
 
 ## 2. Business details
 
-- **WhatsApp.** The profile gives a phone number but does not say it takes WhatsApp, so WhatsApp
-  buttons stay hidden. Confirm the number to use (warning).
+- **WhatsApp (resolved 8 Dec 2026).** The agency confirmed the profile's phone number,
+  +6012-347 7170, for WhatsApp, when the client asked for the phone's floating button to open a
+  WhatsApp conversation (round 14). It is now the default in `src/config/studio.ts`, so the
+  WhatsApp links show everywhere they were built for:
+  - the floating button;
+  - the phone menu;
+  - the home enquiry panel;
+  - the contact page;
+  - the footer;
+  - the Ads landing page.
+
+  Set `NEXT_PUBLIC_WHATSAPP_NUMBER` only to use a different number.
 - **Opening hours** for Google Business Profile and LocalBusiness data (warning).
 - **Website domain.** `rouang.com.my` is registered to "ROUANG GLOBAL" in Selangor, the registered
   name in the profile. Confirm it is the domain to launch on.
@@ -110,14 +120,34 @@ current description of the business. It settled the following, which the site no
   The supplied files are 1086 px wide (941 px for two), smaller than the 1350 to 1800 px
   originals; full-size exports would look sharper on large screens (the home page's full-screen
   rooms and the wide work frame are drawn 1.3 to 1.5 times their size on a 1440 px screen, about
-  three times on a sharp laptop screen). The case study's "In motion" loop is real footage of the
-  pendant and batik screen, not edited, so its colour is cooler than the edited stills beside it.
+  three times on a sharp laptop screen). The case study's "In motion" loops are real footage, not
+  edited, so their colour is cooler than the edited stills beside them.
+- **Two further supplied images (8 Dec 2026).** The listing card (Projects, the service pages, the
+  "More projects" row at the foot of every case study, and the picture shown when the page is
+  shared) is now "rembayung 4", the timber pavilion under the A-frame roof; the home page's flagship
+  picture (01 Work) is "rambayung thumbnail", the banquette under the pitched roof. Both look
+  AI-edited like the ZIP set, so the same confirmation applies. (blocker) "rembayung 4" shows a
+  ladder, an "LED DOWNLIGHT" carton and wrapped items at its right edge: the card's crop leaves them
+  out, but a full-size export without them would be safer (warning). Both are 1671 to 1672 px wide,
+  soft where they are drawn full-screen on a sharp laptop. The previous card (the upper dining room)
+  is still in the case study's gallery.
+- **The case study opens on the card's picture (8 Dec 2026, round 12).** At the agency's request the
+  Rembayung page now opens full-screen on "rembayung 4", cropped at its right edge (1340 px wide) so
+  the ladder, the carton and the wrapped furniture are out of frame at every screen shape. The
+  glazed gable that opened the page before is now the gallery's last photograph. At 1340 px the
+  opening is soft on large, sharp screens; a full-size export would help (warning).
+- **Two more "In motion" loops (8 Dec 2026).** Cut from IMG_0708, filmed at night on 20 Nov 2025 in
+  the finished, empty dining room before opening: the planted banquette, and the glazed gable at
+  night. Checked frame by frame: no people, crew, tools, wrapping, table numbers or prices. Confirm
+  the clip may be published under the same consent as the photographs. (blocker, with the above)
 - The studio's account of the brief, the design idea, the plan, and two or three constraints with
   the response. These are the most valuable words on the site.
 - Confirm the "Inside" description, and which elements were ROUANG's design and which the building's.
 - Year and floor area, if publishable.
-- Footage of the open restaurant, if any exists: 58 of the 59 clips on Drive were filmed during
-  fit-out and cannot be used. A few slow, steady shots of the finished rooms (lights on, no people)
+- Footage of the open restaurant, if any exists: of the 59 clips on Drive, 57 were filmed during
+  fit-out and cannot be used; the other two (IMG_2216, and IMG_0708 since 8 Dec 2026) give the
+  three "In motion" loops. No further Rembayung footage was found on Drive or in the agency's
+  downloads on 8 Dec 2026. A few slow, steady shots of the finished rooms (lights on, no people)
   would give Rembayung an opening film like Ampang's.
 
 **Ampang (Beverly Heights)**

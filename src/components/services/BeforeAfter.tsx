@@ -21,6 +21,8 @@ import type { Image as ImageData } from "@/lib/content/schema";
  * - Once both photographs have loaded and half the frame is in view, the line makes one slow sweep
  *   to show that it moves. Never with reduced motion, and it stops the moment the visitor touches
  *   the frame or the keys.
+ * - Each time the visitor comes back to the page the line is in the middle again (`initial`), not
+ *   where they left it.
  *
  * Each photograph keeps its own alt text. The labels default to "Before" and "After"; any caption
  * naming the project belongs to the page, under the figure, and only for a real pair.
@@ -90,6 +92,32 @@ export function BeforeAfter({
     io.observe(root);
     return () => io.disconnect();
   }, []);
+
+  // Every visit starts with the line in the middle (round 11). Navigating within the site, the router
+  // keeps a page it leaves alive but hidden, with its state, and runs this cleanup as it hides it: the
+  // line is set back while the page is out of sight, so it is already home, without a slide, when the
+  // visitor returns. Leaving the site and coming back with Back restores the page from the browser's
+  // cache instead (pageshow, persisted): there the line is set back at once, the transition held off
+  // for that frame so it does not glide home in view.
+  useEffect(() => {
+    const home = clamp(initial);
+    let frame = 0;
+    const onPageShow = (e: PageTransitionEvent) => {
+      if (!e.persisted) return;
+      press.current = null;
+      setDragging(true);
+      setPos(home);
+      frame = requestAnimationFrame(() => setDragging(false));
+    };
+    window.addEventListener("pageshow", onPageShow);
+    return () => {
+      window.removeEventListener("pageshow", onPageShow);
+      cancelAnimationFrame(frame);
+      press.current = null;
+      setDragging(false);
+      setPos(home);
+    };
+  }, [initial]);
 
   /** The visitor has taken hold: the sweep stops, and never starts later. */
   const takeOver = () => {

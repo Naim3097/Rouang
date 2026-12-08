@@ -6,6 +6,7 @@ import { type CSSProperties, ViewTransition } from "react";
 import { CurveRule } from "@/components/brand/Brand";
 import { shownImage } from "@/components/projects/images";
 import { TitleBlock } from "@/components/projects/TitleBlock";
+import { MoreProjects, otherProjects } from "@/components/projects/MoreProjects";
 import { DraftTag } from "@/components/projects/ProjectIndex";
 import { ButtonLink } from "@/components/ui/Button";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -14,7 +15,7 @@ import { Film, type FilmSource } from "@/components/ui/Film";
 import { HeroImage } from "@/components/ui/HeroImage";
 import { Pending } from "@/components/ui/Section";
 import { Label } from "@/components/ui/Typography";
-import { getProject, getProjects, getServices, publicImage, type Project, staticSlugs } from "@/lib/content";
+import { getProject, getProjects, getServices, type Project, staticSlugs } from "@/lib/content";
 import type { GalleryItem, Image as ImageData } from "@/lib/content/schema";
 import { SHOW_DRAFTS, SHOW_NOTES } from "@/lib/env";
 import { pageMetadata } from "@/lib/seo";
@@ -48,8 +49,8 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
   if (!project) notFound();
 
   const [projects, services] = await Promise.all([getProjects(), getServices()]);
-  const index = projects.findIndex((p) => p.slug === project.slug);
-  const next = projects.length > 1 ? projects[(index + 1) % projects.length] : null;
+  // The foot of the page: the other projects, starting with the one after this (round 11).
+  const others = otherProjects(projects, project.slug);
   const related = services.filter((s) => project.services.includes(s.slug));
 
   const hero = shownImage(project.hero);
@@ -94,8 +95,9 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
     .filter(Boolean)
     .join(" · ");
 
-  // Images too small to fill a large screen open inset, at a size they can hold.
-  const insetHero = !!hero && !("pending" in hero) && hero.width < 1800 && !project.film;
+  // Images too small to fill a large screen open inset, at a size they can hold, unless the project
+  // asks for its opener full-bleed (heroBleed: Rembayung opens on its listing card, round 12).
+  const insetHero = !!hero && !("pending" in hero) && hero.width < 1800 && !project.film && !project.heroBleed;
   const single = project.loops.length === 1;
 
   return (
@@ -438,7 +440,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
         </div>
       </section>
 
-      {next ? <NextProject project={next} /> : null}
+      <MoreProjects projects={others} />
     </article>
   );
 }
@@ -571,36 +573,5 @@ function GalleryRow({ row, className = "" }: { row: GalleryRowData; className?: 
         />
       ))}
     </div>
-  );
-}
-
-function NextProject({ project }: { project: Project }) {
-  const img = publicImage(project.card ?? project.hero);
-  const photo = img && !("pending" in img) ? img : null;
-  return (
-    <section data-tone="dark" aria-label="Next project">
-      <Link href={`/projects/${project.slug}`} className="next-link group relative block overflow-hidden">
-        {/* At least 28rem, so the title has room, but never more than 75svh on a landscape phone. */}
-        <div className="relative h-[70svh] min-h-[min(28rem,75svh)]">
-          {photo ? (
-            <ViewTransition name={`project-${project.slug}`} share="project-image" default="none">
-              <div className="absolute inset-0 transition-[clip-path] duration-[1.2s] ease-[var(--ease-settle)] [clip-path:circle(38%_at_72%_50%)] group-hover:[clip-path:circle(120%_at_72%_50%)] group-focus-visible:[clip-path:circle(120%_at_72%_50%)]">
-                <Image src={photo.src} alt="" fill sizes="100vw" className="object-cover" />
-              </div>
-            </ViewTransition>
-          ) : null}
-          {photo ? <div className="next-shade absolute inset-0" aria-hidden="true" /> : null}
-          <div className="page-x absolute inset-0 flex flex-col justify-end pb-12">
-            <p className="t-label text-mouse">Next project</p>
-            <p className="t-headline mt-3">{project.title}</p>
-            <p className="t-caption mt-4 text-mouse">
-              {project.type}
-              {project.location ? ` · ${project.location}` : ""}
-              {project.visualisation ? " · Design proposal" : ""}
-            </p>
-          </div>
-        </div>
-      </Link>
-    </section>
   );
 }

@@ -252,7 +252,8 @@ export const placeholderImagery = {
     provisional: true,
   },
 
-  // The footer's background (round 7b), after the client's reference: a warm, sunlit interior.
+  // The footer's background from round 7b, after the client's reference: a warm, sunlit interior.
+  // Unused since round 12, when the footer became solid Chinese Black.
   // footerRoom is the first choice; footerWall (plaster with leaf shadows) is the closer match in
   // tone but has no depth of room.
   footerRoom: {

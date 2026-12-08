@@ -50,3 +50,90 @@
     flex-basis: 0%;
   }
 }
+
+/* ——— More projects, at the foot of a case study (round 11, components/projects/MoreProjects.tsx) ———
+   The other projects as cards: the photograph at 4:5, the name and the facts under it. The label on
+   the left and "All projects" on the right of one line above them.
+   Phones and tablets: one row swiped sideways, running to the screen's edges, its first card on the
+   page margin and the next showing at the edge (a card is 76vw, at most 20rem, on a phone and 42vw on
+   a tablet), each card coming to rest on the margin. From 64rem: four across, within the margins.
+   The photographs are in their own colours (round 12: the black and white of round 11 is gone). Under
+   the pointer a photograph pushes in slowly and slightly. */
+.more-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.more-list {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(76vw, 20rem);
+  gap: var(--grid-gap);
+  margin-top: clamp(1.75rem, 4vw, 2.75rem);
+  margin-inline: calc(-1 * var(--page-gutter));
+  /* Room above and below for a card's focus ring, which a scrolling row would otherwise clip. */
+  padding: 0.25rem var(--page-gutter);
+  scroll-padding-inline: var(--page-gutter);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.more-list::-webkit-scrollbar {
+  display: none;
+}
+
+.more-item {
+  scroll-snap-align: start;
+}
+
+@media (min-width: 40rem) {
+  .more-list {
+    grid-auto-columns: 42vw;
+  }
+}
+
+@media (min-width: 64rem) {
+  .more-list {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-inline: 0;
+    padding-inline: 0;
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+}
+
+.more-card {
+  display: block;
+}
+
+.more-photo {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--color-kapur);
+}
+
+.more-photo img {
+  transition: transform var(--dur-slow) var(--ease-brand);
+}
+
+@media (hover: hover) {
+  .more-card:hover .more-photo img {
+    transform: scale(1.03);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .more-photo img {
+    transition: none;
+  }
+
+  .more-card:hover .more-photo img {
+    transform: none;
+  }
+}

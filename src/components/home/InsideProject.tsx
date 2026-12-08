@@ -7,47 +7,51 @@ import type { Project } from "@/lib/content";
 import { publicImage } from "@/lib/content";
 import { SHOW_DRAFTS } from "@/lib/env";
 
-/* ——— 04 Inside a project: a walk into the flagship, each room filling the section and crossfading into the next ——— */
-
-const ROLE_LABEL = { space: "Space", material: "Material", whole: "Whole" } as const;
+/* ——— 04 Inside a project: a walk into the flagship, each room a full-bleed card coming up over the
+   last, the words gathered in one band at its foot (round 13) ——— */
 
 /**
  * The walk, in the order it is taken: from the dining room in to the grain of the timber, so each
  * step forward is also a step closer. Photographs of the finished interior only (the client's edited
- * versions, round 10), and not the ones 01 Work and What we do already show. Each caption says only
- * what its photograph shows. Five rooms at most: styles/home/inside.css lists a stage for each.
+ * versions, round 10), and not the ones 01 Work and What we do already show. Each room has a short
+ * name and one line, saying only what its photograph shows. Five rooms at most:
+ * styles/home/inside.css lists a stage for each.
  *
  * Every photograph is a portrait (the first space 9:16, the rest 3:4) and fills the
  * whole section, so `focus` (object-position) carries both crops at once. On a landscape screen
- * the photograph runs the full width and its height is cut: the second number picks the band kept
- * (about the middle third of a space at 16:10, half of a material). On a phone the photograph runs
- * the full height and its width is cut: the first number picks the strip kept (four fifths of a
- * space, three fifths of a material). Each keeps its subject in the middle of the screen, clear of
- * the title above it and the words at its foot.
+ * the photograph runs the full width and its height is cut: the second number picks the band kept.
+ * On a phone the photograph runs the full height and its width is cut: the first number picks the
+ * strip kept. Each keeps its subject in the open part of the screen, above the band of words at its
+ * foot.
  */
 const WALK = [
   {
     file: "rembayung-gable-dining",
-    caption: "Dining beneath the glazed gable: rattan-backed chairs, slatted timber screens and rattan pendants.",
+    name: "The dining room",
+    caption: "Rattan-backed chairs beneath the glazed gable.",
     focus: "46% 51%",
   },
   {
     file: "rembayung-brick-wall",
-    caption: "Batik set into timber screens against the brick wall, beside stained glass in green and blue.",
+    name: "The brick wall",
+    caption: "Batik set into timber screens, beside stained glass in green and blue.",
     focus: "50% 34%",
   },
   {
     file: "rembayung-batik-shelves",
-    caption: "Batik, folded on open timber shelves within a louvred screen.",
+    name: "The batik",
+    caption: "Folded on open timber shelves, within a louvred screen.",
     focus: "26% 42%",
   },
   {
     file: "rembayung-screen-frames",
-    caption: "Slatted timber screens on posts and braced arms, hung with rattan pendants.",
+    name: "The screens",
+    caption: "Slatted timber on posts and braced arms, hung with rattan pendants.",
     focus: "44% 40%",
   },
   {
     file: "rembayung-timber-bracket",
+    name: "The grain",
     caption: "A braced timber arm, carrying a rattan lamp.",
     focus: "44% 46%",
   },
@@ -56,7 +60,7 @@ const WALK = [
 type Frame = {
   src: string;
   alt: string;
-  role: string;
+  name: string;
   caption: string;
   focus: string;
   /** How wide the photograph is drawn when it fills the stage (cover). */
@@ -70,9 +74,8 @@ type Frame = {
  */
 const coverSizes = (w: number, h: number) => `(max-aspect-ratio: ${w}/${h}) ${Math.ceil((w / h) * 100)}vh, 100vw`;
 
-const STEPS: Record<number, string> = { 3: "Three", 4: "Four", 5: "Five" };
-
-const count = (i: number, n: number) => `${String(i + 1).padStart(2, "0")} / ${String(n).padStart(2, "0")}`;
+const pad = (i: number) => String(i).padStart(2, "0");
+const count = (i: number, n: number) => `${pad(i + 1)} / ${pad(n)}`;
 
 /** The rooms held still (no scroll-driven animation): the two spaces side by side, then the three materials. */
 const stillSizes = (i: number) => (i < 2 ? "(min-width: 40rem) min(30rem, 44vw), 88vw" : "(min-width: 40rem) min(22rem, 29vw), 88vw");
@@ -87,7 +90,7 @@ function walkFrames(project: Project): Frame[] {
       {
         src: img.src,
         alt: img.alt,
-        role: ROLE_LABEL[img.role ?? "space"],
+        name: w.name,
         caption: w.caption,
         focus: w.focus,
         sizes: coverSizes(img.width, img.height),
@@ -104,52 +107,49 @@ export function InsideProject({ project, index }: { project: Project | null; ind
   const frames = walkFrames(project);
 
   const n = frames.length;
-  const stages = n + 1;
-  // The scroll each stage is given is set in styles/home/inside.css (--inside-stage-run), per screen.
+  // One stage per room. The scroll each is given is set in styles/home/inside.css, per screen.
   const scene: CSSProperties = {
-    ["--inside-stages" as string]: stages,
-    ["--inside-last" as string]: stages - 1,
+    ["--inside-stages" as string]: n,
+    ["--inside-last" as string]: n - 1,
   };
-  const href = `/projects/${project.slug}`;
-  const scope = [project.scope.join(", "), project.location].filter(Boolean).join(" · ");
+  const lead = `A walk through ${project.title}`;
+  const follow = "from the room to the grain";
 
   return (
     <section data-tone="dark" aria-labelledby="inside-title" className="inside relative border-t border-kapur/10">
       <Crosses className="z-10" />
+
+      {/* Phones and tablets: the title on the dark ground, before the walk, so nothing is set over the
+          top of a photograph. (On a wide screen it is in the band at the foot of the walk instead;
+          one of the two is shown at a time, so a screen reader meets one heading.) */}
+      <div className="inside-head page-x lg:hidden">
+        <Label index={index} pill className="mx-auto text-mouse">
+          Inside a project
+        </Label>
+        <TitlePair id="inside-title" lead={lead} follow={follow} className="mt-6 text-center" />
+      </div>
+
       <div className="inside-scene" style={scene}>
         <div className="inside-stage">
-          {/* The rooms, each photograph filling the stage, each laid over the last. Decoration for
-              sighted visitors: the list below gives screen readers every photograph and caption in
-              order. */}
+          {/* The rooms, each photograph filling the stage, each coming up over the last as a card
+              (--k is its place in the walk, from 0, for styles/home/inside.css). Decoration for
+              sighted visitors: the list below gives screen readers every photograph and caption. */}
           <div className="inside-rooms" aria-hidden="true">
-            {frames.map((f) => (
-              <div key={f.src} className="inside-room">
-                <Image
-                  src={f.src}
-                  alt=""
-                  fill
-                  sizes={f.sizes}
-                  quality={78}
-                  className="inside-photo"
-                  style={{ objectPosition: f.focus }}
-                />
+            {frames.map((f, i) => (
+              <div key={f.src} className="inside-room" style={{ ["--k" as string]: i } as CSSProperties}>
+                <div className="inside-drift">
+                  <Image
+                    src={f.src}
+                    alt=""
+                    fill
+                    sizes={f.sizes}
+                    quality={78}
+                    className="inside-photo"
+                    style={{ objectPosition: f.focus }}
+                  />
+                </div>
               </div>
             ))}
-          </div>
-          {/* The shade the words sit on: deepest under the title and along the foot, clear between. */}
-          <div className="inside-scrim" aria-hidden="true" />
-
-          <div className="inside-intro page-x">
-            <Label index={index} pill className="mx-auto text-kapur/80">
-              Inside a project
-            </Label>
-            <TitlePair
-              id="inside-title"
-              lead={`A walk through ${project.title}`}
-              follow="from the room to the grain"
-              followClassName="text-kapur"
-              className="mt-6 text-center"
-            />
           </div>
 
           <ol className="visually-hidden">
@@ -159,40 +159,46 @@ export function InsideProject({ project, index }: { project: Project | null; ind
                   {/* The photograph itself fills the stage; here it only needs its description. */}
                   <span role="img" aria-label={f.alt} />
                   <figcaption>
-                    {count(i, n)} · {f.role}: {f.caption}
+                    {count(i, n)} · {f.name}: {f.caption}
                   </figcaption>
                 </figure>
               </li>
             ))}
           </ol>
 
-          {/* The foot of the plate, like the title block of a drawing: what you are looking at on the
-              left, the project and the way to its case study on the right. */}
-          <div className="inside-foot page-x">
-            <div className="inside-words">
-              <p className="inside-lead t-sub text-kapur">
-                {STEPS[n] ?? n} steps in, each one closer: first its spaces, then its materials, down to the grain
-                of the timber.<span className="inside-hint"> Scroll to step inside.</span>
-              </p>
-              <div className="inside-caps" aria-hidden="true">
-                {frames.map((f, i) => (
-                  <div key={f.src} className="inside-cap">
-                    <div className="inside-cap-in">
-                      <p className="t-label tabular-nums text-kapur/85">
-                        {count(i, n)} · {f.role}
-                      </p>
-                      <p className="t-sub mt-2 text-kapur">{f.caption}</p>
+          {/* The band at the foot, like the title block of a drawing, hung from one ruled line: the
+              line is the walk, a length for each room, drawn in as the room comes up. Beneath it, on
+              a wide screen, the section's title on the left and the room on top, by number and name,
+              on the right. No button (round 14, as the client asked, so the words sit lower): the
+              case study is one tap away in 01 Work. */}
+          <div className="inside-band page-x">
+            <div className="inside-ruler" aria-hidden="true">
+              {frames.map((f, i) => (
+                <span key={f.src} className="inside-tick" style={{ ["--k" as string]: i } as CSSProperties}>
+                  <span className="inside-tick-fill" />
+                </span>
+              ))}
+            </div>
+
+            <div className="inside-title hidden lg:block">
+              <Label index={index} pill className="text-kapur/80">
+                Inside a project
+              </Label>
+              <TitlePair lead={lead} follow={follow} followClassName="text-kapur" className="mt-6" />
+            </div>
+
+            <div className="inside-caps" aria-hidden="true">
+              {frames.map((f, i) => (
+                <div key={f.src} className="inside-cap">
+                  <div className="inside-cap-in">
+                    <p className="inside-num tabular-nums">{pad(i + 1)}</p>
+                    <div>
+                      <p className="t-title">{f.name}</p>
+                      <p className="t-meta mt-1.5 text-kapur/80">{f.caption}</p>
                     </div>
                   </div>
-                ))}
-              </div>
-            </div>
-            <div className="inside-project hidden lg:flex">
-              <p className="t-title">{project.title}</p>
-              <p className="t-meta mt-1 text-kapur/85">{scope}</p>
-              <ButtonLink href={href} variant="outline" className="mt-6">
-                Read the case study
-              </ButtonLink>
+                </div>
+              ))}
             </div>
           </div>
         </div>
@@ -216,25 +222,17 @@ export function InsideProject({ project, index }: { project: Project | null; ind
             </div>
             <figcaption className="mt-5 max-w-[26rem]">
               <p className="t-label tabular-nums text-kapur/80">
-                {count(i, n)} · {f.role}
+                {count(i, n)} · {f.name}
               </p>
               <p className="t-meta mt-2 text-kapur">{f.caption}</p>
             </figcaption>
           </figure>
         ))}
       </div>
-
-      {/* Phones and tablets: the way on to the case study comes after the walk, clear of the contact bar. */}
-      <div className="page-x pb-16 pt-12 lg:hidden">
-        <p className="t-title">{project.title}</p>
-        <p className="t-meta mt-1 text-kapur/75">{scope}</p>
-        <ButtonLink href={href} variant="outline" className="mt-6">
-          Read the case study
-        </ButtonLink>
-      </div>
     </section>
   );
 }
+
 
 /* ——— A project, told through its constraints (used once the studio supplies them) ——— */
 

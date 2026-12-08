@@ -40,7 +40,8 @@ const VIEWS = {
  * then the four photographs as a contact sheet, one after another.
  */
 export function FlagshipScene({ project, title }: { project: Project; title: ReactNode }) {
-  const img = publicImage(project.card ?? project.hero);
+  // The project's own home-page picture where it has one (round 11), else its listing card.
+  const img = publicImage(project.feature ?? project.card ?? project.hero);
   const photo = img && !("pending" in img) ? img : null;
   const href = `/projects/${project.slug}`;
   const views =

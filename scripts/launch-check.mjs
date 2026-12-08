@@ -153,7 +153,9 @@ const hasMail = process.env.RESEND_API_KEY && process.env.ENQUIRY_NOTIFY_TO && p
 if (!hasDb && !hasMail) block("Enquiries", "neither Supabase nor email delivery is configured, so the form cannot accept enquiries");
 if (hasDb) need("ENQUIRY_IP_SALT", "Enquiries", "rate limiting needs a private salt");
 if (hasDb && !hasMail) warn("Enquiries", "no email notification: enquiries will only appear in Supabase");
-want("NEXT_PUBLIC_WHATSAPP_NUMBER", "Contact", "WhatsApp buttons are hidden without it; the profile gives a phone number but does not say it takes WhatsApp");
+// The profile's phone number is the default since round 14 (confirmed for WhatsApp by the agency).
+if (!process.env.NEXT_PUBLIC_WHATSAPP_NUMBER && !hasDefault("NEXT_PUBLIC_WHATSAPP_NUMBER"))
+  warn("Contact", "NEXT_PUBLIC_WHATSAPP_NUMBER is not set and studio.ts has no default (WhatsApp buttons are hidden without it)");
 want("NEXT_PUBLIC_GA_MEASUREMENT_ID", "Analytics", "no conversion tracking");
 want("GOOGLE_SITE_VERIFICATION", "Search Console", "verify the domain in Search Console (or use DNS verification)");
 const turnstile = { secret: !!process.env.TURNSTILE_SECRET_KEY, site: !!process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY };
