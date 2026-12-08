@@ -3,9 +3,10 @@
    The doors stand clear of the screen's edges: on phones the photographs and words keep to the
    page margin like every other section, and from a tablet up the doors keep a second page margin
    inside the first, so the composition gathers towards the centre line.
-   Phones and tablets: each door sets its photograph beside its name, the business door mirroring
-   the homes door (phones put the words under both, tablets beside the photograph); the
-   capabilities follow, down the centre line.
+   Phones: everything on the centre line (round 10, as the client asked): each door is its
+   photograph, a little larger than when it stood beside the name, then its label, name and words,
+   centred under it; the capabilities follow. Tablets: each door sets its photograph beside its
+   words, the business door mirroring the homes door; the capabilities follow, side by side.
    Wide screens (80rem): one composition, seen whole. The homes door stands high on the left
    (photograph over words), the business door low on the right (words over photograph), the
    capabilities on the centre line between them. As it rises into view the doors draw apart to
@@ -59,6 +60,34 @@
 
 .pw-photo {
   grid-area: photo;
+}
+
+/* Phones: one column on the centre line, like the section's title and the capabilities. The
+   photograph is 60% of the column (up to 20rem): 210px wide on a 390px phone, where beside the name
+   it was 165px. */
+@media (max-width: 47.999rem) {
+  .pw-door {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "photo"
+      "head"
+      "body";
+    justify-items: center;
+    text-align: center;
+  }
+
+  .pw-photo {
+    width: min(60%, 20rem);
+  }
+
+  .pw-head > .t-label {
+    justify-content: center;
+  }
+
+  .pw-head > h3 {
+    margin-inline: auto;
+    text-wrap: balance;
+  }
 }
 
 /* ——— The capabilities, down the centre line ——— */

@@ -13,7 +13,8 @@
                     in; the title drifts left and fades beneath it
      +60 to +125    the shade, the name and the facts gather at the photograph's foot
      +125 to +155   it holds (keyboard focus on its links lands here: FlagshipRun)
-     +155 on        the strip moves right to left, steadily, faster than the page would,
+     +155 on        the strip moves right to left, steadily, faster than the page would (slower on
+                    phones, where a photograph is most of the screen's width: --pan),
                     and four tall photographs of the project come in after the flagship, each the full
                     height of the screen, each picture drifting slowly inside its frame, until the last
                     meets the right edge
@@ -142,6 +143,17 @@
     @media (min-aspect-ratio: 17/10) {
       .work-scene {
         --k: 3;
+      }
+    }
+
+    /* Phones (round 10, as the client asked): the strip is given more than twice the scroll, 1.6
+       times its travel instead of 0.7, so it moves at about six-tenths of the page's speed rather
+       than nearly one and a half times it, and each photograph takes about two-thirds of a screen of
+       scroll to pass instead of a quarter. The same easing, the same drift (it follows --pan), the
+       same entrance; tablets and desktops keep 0.7. */
+    @media (max-width: 47.999rem) {
+      .work-scene {
+        --pan: calc(var(--travel) * 1.6);
       }
     }
 

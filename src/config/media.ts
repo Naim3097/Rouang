@@ -197,10 +197,10 @@ export const placeholderImagery = {
     provisional: true,
   },
 
-  // About (round 7, 23 Nov 2026). The hero behind the opening words, a stand-in for each founder's
-  // portrait and one for the team photograph. No faces anywhere: a stranger's face must never be
-  // read as Zhafiri's, Shaidee's or the team's, so the founders' frames hold still lifes of the work
-  // and the team picture is a site crew seen from far above.
+  // About (round 7, 23 Nov 2026). The hero behind the opening words and a stand-in for each founder's
+  // portrait. No faces anywhere: a stranger's face must never be read as Zhafiri's or Shaidee's, so
+  // the founders' frames hold still lifes of the work. (The team's own photograph replaced the site
+  // crew that stood in for it in round 10: studioImagery.team, below.)
   aboutHero: {
     src: unsplash("1611827886404-495e633249ae"),
     alt: "A pale stone stair rising past a screen of timber slats under a skylight",
@@ -228,15 +228,6 @@ export const placeholderImagery = {
     credit: "Unsplash, unsplash.com/photos/uBhOzqx8__0",
     provisional: true,
   },
-  siteCrew: {
-    src: unsplash("1541888894402-f3b1af908be4"),
-    alt: "A small crew in hard hats standing on a new concrete slab, seen from above",
-    width: 2400,
-    height: 1600,
-    focus: "50% 58%",
-    credit: "Unsplash, unsplash.com/photos/s9XDWLJ_LyE",
-    provisional: true,
-  },
 
   // Round 7b (23 Nov 2026): the client asked for professional headshots in the founders' frames.
   // Stand-ins only, until the studio's own portraits arrive. Like every photograph here they are
@@ -261,18 +252,6 @@ export const placeholderImagery = {
     provisional: true,
   },
 
-  // The team, as one professional group portrait (the client's choice, 23 Nov 2026): a stand-in
-  // until the studio's own team photograph, never captioned as ROUANG's people.
-  teamGroup: {
-    src: unsplash("1601513043334-36a0088140d4"),
-    alt: "A group portrait of five colleagues standing against a plain studio backdrop",
-    width: 2400,
-    height: 1600,
-    focus: "50% 40%",
-    credit: "Unsplash, unsplash.com/photos/On_2YI8_cBU",
-    provisional: true,
-  },
-
   // The footer's background (round 7b), after the client's reference: a warm, sunlit interior.
   // footerRoom is the first choice; footerWall (plaster with leaf shadows) is the closer match in
   // tone but has no depth of room.
@@ -292,6 +271,24 @@ export const placeholderImagery = {
     height: 1600,
     credit: "Unsplash, unsplash.com/photos/lRIvBrnVEwA",
     provisional: true,
+  },
+} satisfies Record<string, Image>;
+
+/**
+ * The studio's own photographs, cleared by the agency for the site, so not provisional.
+ * The team (round 10, 7 Dec 2026): the group photograph the agency supplied (MR5_8678), for
+ * About, Our team. It is described by what it shows, naming nobody and no one's gender. The
+ * photographer is not known yet, so there is no credit; the credit and every member's agreement to
+ * appear are listed in docs/CONFIRMATIONS.md. Exported at 2400 px wide, metadata removed.
+ */
+export const studioImagery = {
+  team: {
+    src: "/images/team/rouang-team.jpg",
+    alt: "Seven members of the ROUANG team in a white-panelled room under a crystal chandelier, three seated and four standing, most in black ROUANG T-shirts",
+    width: 2400,
+    height: 1601,
+    focus: "50% 70%",
+    provisional: false,
   },
 } satisfies Record<string, Image>;
 

@@ -20,17 +20,25 @@ hero:
   width: 1600
   height: 2400
   focus: "50% 58%"
+# Round 10 (7 Dec 2026): the card is the white front gate, as the client asked. The photograph shows
+# the house number and the estate's name; the agency approved it as supplied (docs/CONFIRMATIONS.md,
+# Ampang). Neither is ever written in the alt text, a caption or the copy.
 card:
-  src: /images/projects/ampang/ampang-arched-doors.jpg
-  alt: "Arched black-framed double doors under a brass lantern"
+  src: /images/projects/ampang/ampang-front-gate.jpg
+  alt: "A white front wall with a lantern and an arched black wrought-iron gate, under a tiled roof"
   width: 1600
   height: 2400
-  focus: "50% 50%"
+  focus: "55% 60%"
 # Real footage from the videographer's film (ROUANG_1.mp4), reviewed frame by frame: no people,
 # no house number or street. Cut by scripts/media/films.cjs from scripts/media/films.json.
+# 2-3 Dec 2026: the film and the walk-in wardrobe and dressing alcove loops were re-looped (forward
+# and back, easing to a stop before each turn) and the foyer loop given a dip to black, from the
+# previous cuts' frames, as ROUANG_1.mp4 was not on hand: the files are a second-generation encode.
+# The `source` spans below are the spans to re-cut from ROUANG_1.mp4 with films.cjs for a
+# first-generation encode (docs/CONFIRMATIONS.md, Ampang).
 film:
   caption: "A slow move onto the master bedroom's backlit headboard wall"
-  source: "ROUANG_1.mp4 258.1-262.1s at 0.5x"
+  source: "ROUANG_1.mp4 258.6-260.35s at 0.5x, forward and back"
   wide:
     src: /films/projects/ampang/ampang-master-bedroom-wide.mp4
     poster: /films/projects/ampang/ampang-master-bedroom-wide.jpg
@@ -48,21 +56,21 @@ loops:
     height: 900
     alt: "From the foyer into the formal living room: black-framed doors, gold and sheer curtains and the sofa set"
     caption: "From the foyer into the living room"
-    source: "ROUANG_1.mp4 38.5-44s"
+    source: "ROUANG_1.mp4 39.5-43.02s"
   - src: /films/projects/ampang/ampang-wardrobe-island.mp4
     poster: /films/projects/ampang/ampang-wardrobe-island.jpg
     width: 720
     height: 900
     alt: "The walk-in wardrobe: a fluted, lit island under a crystal chandelier, with full-height white wardrobes"
     caption: "The walk-in wardrobe"
-    source: "ROUANG_1.mp4 190.1-195.9s"
+    source: "ROUANG_1.mp4 190.6-193.2s, forward and back"
   - src: /films/projects/ampang/ampang-dressing-alcove.mp4
     poster: /films/projects/ampang/ampang-dressing-alcove.jpg
     width: 720
     height: 900
     alt: "The master dressing alcove through its arched walnut frame: a brass lantern, fluted sconces and a backlit mirror"
     caption: "The master dressing alcove"
-    source: "ROUANG_1.mp4 266.7-269.5s at 0.5x"
+    source: "ROUANG_1.mp4 266.95-268.25s at 0.5x, forward and back"
 gallery:
   - src: /images/projects/ampang/ampang-facade.jpg
     alt: "The white facade with black window frames, wrought-iron balconies and a tiled roof, seen through trees"
@@ -183,8 +191,8 @@ seo:
 todo:
   - "Approve or rewrite the drafted concept, plan, lighting and materials (from the photographs and the videographer's film). They were written by the agency only from what the photographs show, and each line was checked against them; they describe the space, not the brief."
   - "Confirm the owners are happy for the prayer room photograph and its description to be published"
-  - Confirm the project name to publish (the photographer's folder says Ampang, the videographer's says Beverly Heights)
-  - Confirm the owners are happy for their home to be published; the house number and street are kept out of every image
+  - Confirm the project name to publish (the photographer's folder is named after the area, Ampang; the videographer's after the estate)
+  - "Confirm the owners are happy for their home to be published, the card photograph included: the front gate shows the house number and the estate's name (approved for use by the agency on 7 Dec 2026); every other image keeps them out"
   - Photographer's name for the credit, and permission to use the photographs
   - Videographer's name for the credit, and permission to use clips from the film (ROUANG_1.mp4) on the website
   - "Supply the full-size photographs over 10 MB (the wide room shots); only the smaller files could be downloaded"

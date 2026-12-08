@@ -6,6 +6,14 @@
  * as s.7(3) requires. The controller's name, registration, address and email come from the company
  * profile (November 2026); the text still needs a review by its legal adviser before launch
  * (see docs/CONFIRMATIONS.md).
+ *
+ * 2 Dec 2026: "What we collect" and "What you have to give us" now say which answers each form
+ * needs, since the renovation enquiry page (/home-renovation-klang-valley) requires a budget range,
+ * a start time, the property type, the area and a phone number. 3 Dec 2026: corrected against the
+ * forms' own checks (lib/enquiry/validate.ts): the main form also requires whether the project is
+ * for a home or a business, the renovation page also requires what the visitor is planning, and the
+ * list of what we collect names the kind of work. Nothing else changed. For ROUANG's approval with
+ * the rest of the notice.
  */
 
 export type NoticeSection = { id: string; title: string; paragraphs: string[]; list?: string[] };
@@ -43,8 +51,8 @@ export function privacyNotice({ controller, registrationNo, address, contact }: 
         ],
         list: [
           "your name, and an email address and/or phone number;",
-          "whether the project is for a home or a business, the type of space and where it is;",
-          "an optional budget range and timeline;",
+          "whether the project is for a home or a business, the kind of work you are planning, the type of space and where it is;",
+          "a budget range and when you would like to start;",
           "your message about the project.",
         ],
       },
@@ -59,7 +67,7 @@ export function privacyNotice({ controller, registrationNo, address, contact }: 
         id: "required",
         title: "What you have to give us",
         paragraphs: [
-          "Your name, a way to reply (email or phone) and a short message are needed for us to answer your enquiry. If you leave them out we cannot reply. Everything else on the form is optional.",
+          "On our main enquiry form, your name, a way to reply (email or phone), whether the project is for a home or a business, and a short message are needed for us to answer; everything else is optional. On our renovation enquiry page, what you are planning, your name, a phone number, the area, the type of property, a budget range (or \"Not sure yet\") and when you would like to start are needed to send the form; your email address and any further details are optional. If you leave out what is needed, we cannot reply.",
         ],
       },
       {
@@ -121,8 +129,8 @@ export function privacyNotice({ controller, registrationNo, address, contact }: 
         ],
         list: [
           "nama anda, dan alamat e-mel dan/atau nombor telefon;",
-          "sama ada projek untuk rumah atau perniagaan, jenis ruang dan lokasinya;",
-          "anggaran bajet dan jangka masa (pilihan);",
+          "sama ada projek untuk rumah atau perniagaan, jenis kerja yang dirancang, jenis ruang dan lokasinya;",
+          "anggaran bajet dan bila anda ingin bermula;",
           "mesej anda tentang projek.",
         ],
       },
@@ -137,7 +145,7 @@ export function privacyNotice({ controller, registrationNo, address, contact }: 
         id: "wajib",
         title: "Maklumat yang wajib diberikan",
         paragraphs: [
-          "Nama anda, cara untuk dihubungi (e-mel atau telefon) dan mesej ringkas diperlukan untuk kami membalas pertanyaan anda. Tanpa maklumat ini kami tidak dapat membalas. Maklumat lain dalam borang adalah pilihan.",
+          "Di borang pertanyaan utama kami, nama anda, cara untuk dihubungi (e-mel atau telefon), sama ada projek untuk rumah atau perniagaan, dan mesej ringkas diperlukan untuk kami membalas; maklumat lain adalah pilihan. Di halaman pertanyaan pengubahsuaian kami, apa yang anda rancang, nama anda, nombor telefon, kawasan, jenis hartanah, anggaran bajet (atau \"Not sure yet\") dan bila anda ingin bermula diperlukan untuk menghantar borang; e-mel dan butiran lain adalah pilihan. Tanpa maklumat yang diperlukan, kami tidak dapat membalas.",
         ],
       },
       {

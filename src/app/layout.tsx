@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Outfit } from "next/font/google";
+import { HideOnLanding } from "@/components/landing/HideOnLanding";
+import { LandingFooter } from "@/components/landing/LandingFooter";
 import { Analytics } from "@/components/layout/Analytics";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
 import { PreviewBar } from "@/components/layout/PreviewBar";
@@ -9,6 +11,7 @@ import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { studio, whatsappHref } from "@/config/studio";
 import { GA_MEASUREMENT_ID, GOOGLE_SITE_VERIFICATION, IS_PRODUCTION, SHOW_NOTES, SITE_URL } from "@/lib/env";
+import { GOOGLE_ADS } from "@/lib/landing/ads";
 import { liveNav } from "@/lib/nav";
 import { organizationSchema, websiteSchema } from "@/lib/schema";
 // Lenis's own rules (SmoothScroll), before the site's so the site can override them.
@@ -53,10 +56,16 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <main id="main" tabIndex={-1} className="outline-none">
           {children}
         </main>
-        <SiteFooter nav={nav} />
-        <MobileActionBar whatsapp={whatsapp} />
+        {/* The paid landing pages (lib/landing/routes.ts) have their own compact footer and sticky
+            call to action in place of these two. */}
+        <HideOnLanding replacement={<LandingFooter />}>
+          <SiteFooter nav={nav} />
+        </HideOnLanding>
+        <HideOnLanding>
+          <MobileActionBar whatsapp={whatsapp} />
+        </HideOnLanding>
         <SmoothScroll />
-        <Analytics measurementId={IS_PRODUCTION ? GA_MEASUREMENT_ID : null} />
+        <Analytics measurementId={IS_PRODUCTION ? GA_MEASUREMENT_ID : null} adsId={IS_PRODUCTION ? (GOOGLE_ADS?.id ?? null) : null} />
         {SHOW_NOTES ? <PreviewBar /> : null}
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
       </body>

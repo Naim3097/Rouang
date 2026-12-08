@@ -1,3 +1,4 @@
+import { Wordmark } from "@/components/brand/Brand";
 import { ButtonLink } from "@/components/ui/Button";
 import { Label } from "@/components/ui/Typography";
 import { studio } from "@/config/studio";
@@ -14,6 +15,12 @@ import { StudioHouse } from "./StudioHouse";
  * behind it (styles/home/studio.css). Elsewhere the two simply follow each other, the house below
  * or beside the word, coming together as it crosses the screen. Tabbing to its link moves the page
  * on to where the studio has arrived (RevealFocus).
+ *
+ * Round 10 (the client's notes): the sentence is set as one headline, in Regular and Milky White like
+ * the large word it ends in, under its attribution set as an eyebrow (the label size, as over every
+ * page title), so the two read as headline and supporting line rather than three sizes of text; the
+ * studio is introduced by the wordmark; and on phones the whole section is centred
+ * (styles/home/studio.css).
  *
  * Every line comes from the company profile (November 2026): the conviction from Zhafiri Zainol's
  * page (p.6), where it is his own and so is credited to him, the company from About us (p.2), the
@@ -56,11 +63,12 @@ export function StudioName({ index }: { index: string }) {
             Who we are
           </h2>
           <div className="studio-pair mt-12 lg:mt-[min(4rem,7svh)]">
-            <div className="flex flex-col items-start">
-              {/* The profile gives this conviction as Zhafiri's own (p.6), so it is his, not the company's. */}
-              <p className="studio-line studio-line-1 t-caption">What our co-founder Zhafiri Zainol believes</p>
-              <p className="mt-4">
-                <span className="studio-line studio-line-2 studio-follow t-headline t-follow block max-w-[19em]">
+            <div className="studio-sentence flex flex-col items-start">
+              {/* The profile gives this conviction as Zhafiri's own (p.6), so it is his, not the company's.
+                  Set as the eyebrow over a title is everywhere on the site: the label size, 1.5rem above. */}
+              <p className="studio-line studio-line-1 t-label">What our co-founder Zhafiri Zainol believes</p>
+              <p className="mt-6">
+                <span className="studio-line studio-line-2 t-headline block max-w-[19em]">
                   Good design can&rsquo;t be separated from how a project is planned, managed and
                 </span>
                 {/* The last word is drawn as a graphic, at its own size; it keeps to the scale's weight. */}
@@ -77,6 +85,9 @@ export function StudioName({ index }: { index: string }) {
         <div className="studio-idea page-x pb-[var(--section-space)] pt-16 lg:pt-24">
           <div className="page-grid gap-y-10">
             <div className="col-span-12 lg:col-span-5">
+              {/* The studio introduced by its name, drawn as the wordmark at the header's size. The
+                  sentence beside it starts with the name, so the drawing is not read out as well. */}
+              <Wordmark aria-hidden="true" className="studio-logo mb-8 h-auto w-[8.75rem] sm:w-[9.5rem]" />
               <p className="t-sub max-w-[30rem]">
                 {studio.name} is a {descriptor}. We design, plan, manage and build as one coordinated process,
                 from the first concept to handover, for renovations, interiors and new builds.
@@ -92,9 +103,9 @@ export function StudioName({ index }: { index: string }) {
                   Where the column is narrow (a small laptop), the term sits above its line. */}
               <dl className="hairline-dark border-t">
                 {purpose.map(([term, line]) => (
-                  <div key={term} className="hairline-dark border-b py-4 sm:grid sm:grid-cols-[7rem_1fr] sm:gap-x-4 lg:block xl:grid">
+                  <div key={term} className="hairline-dark border-b py-4 md:grid md:grid-cols-[7rem_1fr] md:gap-x-4 lg:block xl:grid">
                     <dt className="studio-follow t-label pt-[0.3em]">{term}</dt>
-                    <dd className="studio-soft mt-1.5 sm:mt-0 lg:mt-1.5 xl:mt-0">{line}</dd>
+                    <dd className="studio-soft mt-1.5 md:mt-0 lg:mt-1.5 xl:mt-0">{line}</dd>
                   </div>
                 ))}
               </dl>

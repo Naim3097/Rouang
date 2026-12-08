@@ -229,21 +229,17 @@
 }
 
 /* ——— 06 Our team: one picture for the whole team (about-team) ———
-   Under the heading, the full width of the section's column: 3:2 on phones, 16:9 from tablets,
-   never taller than 760px or 80% of the screen beside the words on laptops; stacked (a phone or a
-   tablet, even on its side), 75% of it, as the sizing standard holds phones. */
+   Under the heading, the full width of the section's column, at the team photograph's own 3:2 at
+   every size, so the whole picture shows, the chandelier the alt text names included (a 16:9 frame
+   from tablets, kept from the stock stand-in, cut it to a fringe of crystals). Never taller than
+   760px or 80% of the screen beside the words on laptops; stacked (a phone or a tablet, even on its
+   side), 75% of it, as the sizing standard holds phones. */
 .about-team-figure {
   --about-team-ratio: 3 / 2;
 }
 
 .about-team-figure > div {
   max-height: min(75svh, 760px);
-}
-
-@media (min-width: 40rem) {
-  .about-team-figure {
-    --about-team-ratio: 16 / 9;
-  }
 }
 
 @media (min-width: 64rem) {

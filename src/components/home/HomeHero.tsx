@@ -24,9 +24,11 @@ import { HeroIntroControl } from "./HeroIntroControl";
  * "Selected work" fades in in its place (styles/home/hero.css and work.css). Nothing slides. The
  * statement fades as the film starts; the caption, centred at the foot, stays as long as the film
  * shows, naming the project, ROUANG's part in it, and that the film is a visualisation rather
- * than footage. With reduced motion or Data Saver it is one still of the finished room and nothing
- * pins. Where Rembayung is not visible (an unpublished draft), a photograph of built work stands
- * in, still; where that is not visible either, the hero stands on its dark ground alone.
+ * than footage. Under the caption "Scroll to watch", over a hairline that runs to the foot of the
+ * screen with a light passing down it, invites the scroll, and goes with the statement (round 10).
+ * With reduced motion or Data Saver it is one still of the finished room and nothing pins. Where
+ * Rembayung is not visible (an unpublished draft), a photograph of built work stands in, still;
+ * where that is not visible either, the hero stands on its dark ground alone.
  */
 
 /**
@@ -169,6 +171,14 @@ export function HomeHero({
             </p>
           </div>
           {caption ? <p className="home-hero-caption t-label text-kapur/85">{caption}</p> : null}
+          {/* The scroll cue under the caption, decorative: shown only while the scroll runs the film.
+              The words say what the scroll does here, since the film never plays by itself. */}
+          {film ? (
+            <span className="home-hero-cue" aria-hidden="true">
+              <span className="home-hero-cue-label">Scroll to watch</span>
+              <span className="home-hero-cue-line" />
+            </span>
+          ) : null}
         </div>
       </div>
 
@@ -183,7 +193,7 @@ export function HomeHero({
               key={i}
               className="intro-letter"
               style={{ ["--n" as string]: i } as CSSProperties}
-              viewBox={`${-PAD} ${-PAD} ${WORDMARK.width + PAD * 2} ${WORDMARK.height + PAD * 2}`}
+              viewBox={`${-PAD_X} ${-PAD_Y} ${WORDMARK.width + PAD_X * 2} ${WORDMARK.height + PAD_Y * 2}`}
               fill="currentColor"
             >
               <path transform={`matrix(${p.m.join(",")})`} d={p.d} />
@@ -196,8 +206,14 @@ export function HomeHero({
   );
 }
 
-/** Room, in wordmark units, around each intro letter for its blur and soft mask. */
-const PAD = 16;
+/**
+ * Room, in wordmark units, around each intro letter for its blur and soft mask: 32 each side, so the
+ * blur of the R and the G fades out well inside the drawing's edge even on a phone (where a unit is
+ * about a pixel), and 16 above and below, where the soft mask already fades the letter in. The CSS
+ * placing each drawing (styles/home/hero.css, .intro-letter) follows these two numbers.
+ */
+const PAD_X = 32;
+const PAD_Y = 16;
 
 /** A transparent pixel, for a picture that should download nothing. */
 const BLANK = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";

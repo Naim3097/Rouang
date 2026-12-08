@@ -13,11 +13,11 @@ const ROLE_LABEL = { space: "Space", material: "Material", whole: "Whole" } as c
 
 /**
  * The walk, in the order it is taken: from the dining room in to the grain of the timber, so each
- * step forward is also a step closer. Real photographs of the finished interior only, and not the
- * ones 01 Work and What we do already show. Each caption says only what its photograph shows.
- * Five rooms at most: styles/home/inside.css lists a stage for each.
+ * step forward is also a step closer. Photographs of the finished interior only (the client's edited
+ * versions, round 10), and not the ones 01 Work and What we do already show. Each caption says only
+ * what its photograph shows. Five rooms at most: styles/home/inside.css lists a stage for each.
  *
- * Every photograph is a portrait (the two spaces 9:16, the three materials 3:4) and fills the
+ * Every photograph is a portrait (the first space 9:16, the rest 3:4) and fills the
  * whole section, so `focus` (object-position) carries both crops at once. On a landscape screen
  * the photograph runs the full width and its height is cut: the second number picks the band kept
  * (about the middle third of a space at 16:10, half of a material). On a phone the photograph runs
@@ -34,33 +34,24 @@ const WALK = [
   {
     file: "rembayung-brick-wall",
     caption: "Batik set into timber screens against the brick wall, beside stained glass in green and blue.",
-    focus: "42% 28%",
-  },
-  {
-    file: "rembayung-service-counter",
-    caption: "The service counter: a slatted timber front, set with panels of patterned glass.",
-    focus: "62% 36%",
+    focus: "50% 34%",
   },
   {
     file: "rembayung-batik-shelves",
-    caption: "Batik, folded on open timber shelves.",
-    focus: "76% 54%",
+    caption: "Batik, folded on open timber shelves within a louvred screen.",
+    focus: "26% 42%",
   },
   {
-    file: "rembayung-counter-edge",
-    caption: "A timber counter, detailed with a routed edge.",
-    focus: "62% 56%",
+    file: "rembayung-screen-frames",
+    caption: "Slatted timber screens on posts and braced arms, hung with rattan pendants.",
+    focus: "44% 40%",
+  },
+  {
+    file: "rembayung-timber-bracket",
+    caption: "A braced timber arm, carrying a rattan lamp.",
+    focus: "44% 46%",
   },
 ] as const;
-
-/**
- * Scroll given to each stage of the walk, in svh. The stages are the plate (title and lead), then one
- * per room. Scrolling only decides which stage shows; the change itself is a timed crossfade
- * (inside.css), so the walk moves the same whether the page is scrolled slowly, quickly or stopped.
- * Under half a screen each (about four notches of a mouse wheel), so the plate holds still only long
- * enough to look at each room: six stages pin it for under three screens.
- */
-const STAGE = 45;
 
 type Frame = {
   src: string;
@@ -114,8 +105,8 @@ export function InsideProject({ project, index }: { project: Project | null; ind
 
   const n = frames.length;
   const stages = n + 1;
+  // The scroll each stage is given is set in styles/home/inside.css (--inside-stage-run), per screen.
   const scene: CSSProperties = {
-    ["--run" as string]: `${stages * STAGE}svh`,
     ["--inside-stages" as string]: stages,
     ["--inside-last" as string]: stages - 1,
   };

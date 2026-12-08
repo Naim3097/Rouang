@@ -20,7 +20,9 @@
    The write-up stands in the middle of the screen, on the film's axis: the A-frame, the gable and
    the pavilion are all centred in the frame. The caption is centred at the foot.
    The scrim darkens the top for the white header (enough for its small text over a white sky); the
-   shade is a band along the foot for the caption; the statement carries a soft pool of its own. */
+   shade is a band along the foot for the caption; the statement carries a soft pool of its own.
+   Under the caption, while the scroll runs the film, "Scroll to watch" over a hairline with a light
+   passing down it invites the scroll (the cue, round 10); it leaves with the statement. */
 
 .home-hero {
   --film-p: 0;
@@ -45,15 +47,18 @@
 }
 
 /* The words fill the small viewport: the statement in the middle of what the header and the caption
-   leave, set below the true centre (twice the space above it as below), so it sits over the hall's
+   leave, set below the true centre (twice the space above it as below; on wide screens with the cue,
+   5:2, below), so it sits over the hall's
    back wall, under the gable's bright glass and the mezzanine rail. On an upright phone the gable
    takes more of the height, so the words sit lower still, the roof's apex pointing down to them. */
 .home-hero-body {
+  /* The room under the caption, which the cue stands in. */
+  --hero-foot: max(2.25rem, 6svh);
   display: grid;
   grid-template-rows: 2fr auto 1fr auto;
   min-height: 100svh;
   padding-top: calc(var(--header-h) + 1.5rem);
-  padding-bottom: max(2.25rem, 6svh);
+  padding-bottom: var(--hero-foot);
   text-align: center;
 }
 
@@ -128,7 +133,92 @@
    right; the caption stands clear above it. */
 @media (max-width: 63.999rem) {
   .home-hero-body {
-    padding-bottom: calc(3.75rem + max(1rem, 2.5svh));
+    --hero-foot: calc(3.75rem + max(1rem, 2.5svh));
+  }
+}
+
+/* The cue: "Scroll to watch", small and widely spaced, then a hairline on the centre line that runs
+   on down to the screen's edge, as the hairlines of What we do lead down to what follows. A light
+   passes down it every 2.8s and out at the foot. The words say what the scroll does here (the film
+   never plays by itself), set a step quieter than the caption above so the two never read as one.
+   It stands in the room under the caption, 1.375rem below it, far enough that the words never read
+   as a third line of the caption on a phone. Only while the scroll runs the film; it
+   fades with the statement as the film starts, long before the floating action bar comes in on a
+   phone. With reduced motion or Data Saver there is no film to scroll, so no cue. */
+.home-hero-cue {
+  display: none;
+}
+
+/* On a wide screen the room under the caption grows from about 54px to 81px for the cue (at 1440 ×
+   900), so the line keeps 1.875rem or more. Phones already have more room (the action bar's). The
+   room comes out of the space under the statement alone (5:2 above and below it, from 2:1), so the
+   statement stays where it stood, on the back wall clear of the mezzanine's beam, within 3px at
+   1280 × 800 and 1440 × 900; only the caption moves up. */
+@media (min-width: 64rem) and (min-height: 30.0625rem) {
+  .home-hero[data-film="on"] .home-hero-body {
+    --hero-foot: max(4.75rem, 9svh);
+    grid-template-rows: 5fr auto 2fr auto;
+  }
+}
+
+.home-hero[data-film="on"] .home-hero-cue {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  height: calc(var(--hero-foot) - 1.375rem);
+  translate: -50% 0;
+  opacity: clamp(0, 1 - var(--film-p) * 9.6, 1);
+  pointer-events: none;
+}
+
+.home-hero-cue-label {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: var(--fs-label);
+  line-height: 1;
+  letter-spacing: 0.24em;
+  /* The tracking also follows the last letter: as much on the left keeps the words on the line. */
+  padding-left: 0.24em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgb(243 243 243 / 0.72);
+}
+
+.home-hero-cue-line {
+  position: relative;
+  flex: 1;
+  width: 1px;
+  min-height: 1.25rem;
+  overflow: hidden;
+  background: rgb(243 243 243 / 0.38);
+}
+
+.home-hero-cue-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgb(243 243 243 / 0), var(--color-kapur) 70%);
+  translate: 0 -100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-hero-cue-line::after {
+    animation: hero-cue calc(var(--dur-slow) * 2) var(--ease-settle) infinite;
+  }
+}
+
+/* Down through the line in three-fifths of the time, then a rest before the next. */
+@keyframes hero-cue {
+  0% {
+    translate: 0 -100%;
+  }
+  60%,
+  100% {
+    translate: 0 100%;
   }
 }
 
@@ -199,8 +289,8 @@
    under the header, so they keep to the screen. */
 @media (max-height: 30rem) and (orientation: landscape) {
   .home-hero-body {
+    --hero-foot: 1.25rem;
     padding-top: calc(var(--header-h) + 0.5rem);
-    padding-bottom: 1.25rem;
   }
 
   .home-hero-copy {
@@ -209,6 +299,11 @@
 
   .home-hero-caption {
     margin-top: 0.75rem;
+  }
+
+  /* No room under the caption here. */
+  .home-hero[data-film="on"] .home-hero-cue {
+    display: none;
   }
 
   .home-hero h1 {
@@ -283,13 +378,18 @@
     translate: -50% -50%;
   }
 
-  /* Each letter's drawing has 16 units of room around the word box (see PAD in HomeHero):
-     6.158% of the word's width each side, 33.457% of its height above and below. */
+  /* Each letter's drawing has room around the word box (PAD_X and PAD_Y in HomeHero): 32 units,
+     12.316% of the word's width, each side; 16 units, 33.457% of its height, above and below. It is
+     drawn at that full size (max-width: none undoes the base rule that capped every svg at its
+     container's width, which squeezed the drawing to the word's width, set the word left of centre
+     and cut the blur of the R and the G off in a straight edge), so the word is centred on the
+     screen and each letter's blur fades out on its own. */
   .intro-letter {
     position: absolute;
-    left: -6.158%;
+    left: -12.316%;
     top: -33.457%;
-    width: 112.316%;
+    width: 124.632%;
+    max-width: none;
     height: 166.914%;
     overflow: visible;
     -webkit-mask-image: linear-gradient(to bottom, transparent 0 36%, #000 64% 100%);

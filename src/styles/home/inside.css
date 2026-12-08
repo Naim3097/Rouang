@@ -11,6 +11,11 @@
    coming back, the room beneath is drawn again at once and the room over it fades away. So the
    ground never shows between two rooms, and however far one scroll goes, only the room arriving or
    leaving moves. Its caption crossfades at the foot at the same time.
+   On phones (under 768px) the walk is slower and shows one room at a time: each stage has more
+   scroll, and a change is a short dip through the dark ground rather than a crossfade. The room on
+   top fades away first, a touch larger as it goes, and the next starts to fade up and settle, more
+   slowly than on larger screens, only as the last is nearly gone; its caption follows it. Two rooms
+   are never seen together.
    With reduced motion the walk is the same, and each change is a cut: nothing fades or settles.
    Without scroll-driven animation: the plate as it stands, then the five rooms held still,
    captioned beneath. */
@@ -140,12 +145,14 @@
    it fades up, so the foot crossfades from one to the next rather than going blank between them. */
 .inside-lead,
 .inside-cap-in {
+  /* How long an arriving caption waits before it fades up (longer on phones, where it waits for its room). */
+  --inside-cap-wait: 0.2s;
   opacity: var(--inside-on);
   translate: 0 calc((1 - var(--inside-on)) * 0.75rem);
   transition-property: opacity, translate;
   transition-timing-function: var(--ease-brand);
   transition-duration: calc(var(--dur-quick) + var(--inside-on) * 0.5s), calc(var(--inside-on) * var(--dur-reveal));
-  transition-delay: calc(var(--inside-on) * 0.2s), calc(var(--dur-quick) - var(--inside-on) * 0.05s);
+  transition-delay: calc(var(--inside-on) * var(--inside-cap-wait)), calc(var(--dur-quick) + var(--inside-on) * (var(--inside-cap-wait) - var(--dur-quick)));
 }
 
 /* "Scroll to step inside" is said only where scrolling does that. */
@@ -233,6 +240,10 @@
      again at once when it comes back to the top, before the room over it starts to fade. A room
      passed over on the way (a long scroll) is covered as soon as it is reached, so it never shows.
    So only the room arriving or leaving moves, and at most two rooms are ever drawn.
+   On phones a covered room does not stay whole beneath: it fades away (--inside-leave) as the room
+   over it starts to come up (the arriving room waits --inside-arrive, half of that), and stops being
+   drawn once it has gone. The variables below (--inside-covered-*) carry the difference; on
+   larger screens they hold the values above.
    The section asks a style query of itself first (--inside-walk), so a browser with scroll-driven
    animation but no style queries leaves the section as it is at rest. */
 @supports (animation-timeline: view()) {
@@ -245,7 +256,13 @@
     /* The timeline ignores the header's scroll padding, so contain 0% is the moment the stage pins,
        and contain 100% the moment it lets go. Each stage has an even share of that run. */
     .inside-scene {
-      height: calc(var(--run) + 100lvh);
+      /* The scroll given to each stage: the plate (title and lead), then one per room. Scrolling only
+         decides which stage shows; the change itself is timed, so the walk moves the same whether the
+         page is scrolled slowly, quickly or stopped. Under half a screen each on larger screens (about
+         four notches of a mouse wheel): six stages pin it for under three screens. On phones 70svh,
+         so one ordinary swipe takes one step and a single flick rarely passes over a room. */
+      --inside-stage-run: 45svh;
+      height: calc(var(--inside-stages) * var(--inside-stage-run) + 100lvh);
       container-name: inside-walk;
       view-timeline: --inside block;
       view-timeline-inset: 0px;
@@ -272,6 +289,14 @@
        the change read as a quick cut rather than a fade. */
     .inside-room {
       --inside-fade: 1.2s;
+      /* Phones only: how long the room on top takes to fade away, and how long the next waits
+         before it starts to come up. */
+      --inside-leave: 0s;
+      --inside-arrive: 0s;
+      --inside-covered-on: 1;
+      --inside-covered-dur: 0s;
+      --inside-covered-wait: var(--inside-fade);
+      --inside-covered-hide: var(--inside-fade);
       --inside-vis: visible;
       --inside-dur: var(--inside-fade);
       --inside-wait: 0s;
@@ -310,11 +335,53 @@
     }
   }
 
+  /* Phones: more scroll per stage, and one room at a time. The room on top fades away over 0.7s,
+     growing back to 1.04 as it goes; the next waits 0.35s, then fades up and settles over 1.4s
+     (1.2s elsewhere), so a step forward takes 1.75s, against a 1.2s crossfade. On the even curve the
+     two are each under a fifteenth of their strength while both are drawn, so they are never seen
+     together, and the screen is near dark for under a fifth of a second (a whole 0.5s when the next
+     waited for the last to be gone, which read as a blink). Going back is the same dip: the room on
+     top goes, then the one before it comes back. Its caption leaves with the room and arrives 0.5s
+     later, as the room starts to come up. */
+  @media (max-width: 47.999rem) {
+    @container inside style(--inside-walk: on) {
+      .inside-scene {
+        --inside-stage-run: 70svh;
+      }
+
+      /* The first room, on top until the second is reached, comes back only once the room over it
+         has gone. */
+      .inside-room {
+        --inside-fade: 1.4s;
+        --inside-leave: 0.7s;
+        --inside-covered-on: 0;
+        --inside-covered-dur: var(--inside-leave);
+        --inside-covered-wait: 0s;
+        --inside-covered-hide: var(--inside-leave);
+        --inside-arrive: 0.35s;
+        --inside-wait: var(--inside-arrive);
+      }
+
+      /* A room going back to not reached leaves at once, over --inside-leave. */
+      .inside-room + .inside-room {
+        --inside-dur: var(--inside-leave);
+        --inside-wait: 0s;
+      }
+
+      .inside-lead,
+      .inside-cap-in {
+        --inside-cap-wait: 0.5s;
+      }
+    }
+  }
+
   /* With reduced motion each change is a cut: nothing fades, rises or settles. */
   @media (prefers-reduced-motion: reduce) {
     @container inside style(--inside-walk: on) {
       .inside-room {
         --inside-fade: 0s;
+        --inside-leave: 0s;
+        --inside-arrive: 0s;
         scale: none;
       }
 
@@ -343,64 +410,72 @@
 
   @container inside-walk style(--inside-at: 2) {
     .inside-room:nth-child(1) {
-      --inside-on: 1;
+      --inside-on: var(--inside-covered-on);
       --inside-vis: hidden;
-      --inside-dur: 0s;
-      --inside-wait: var(--inside-fade);
-      --inside-hide: var(--inside-fade);
+      --inside-dur: var(--inside-covered-dur);
+      --inside-wait: var(--inside-covered-wait);
+      --inside-hide: var(--inside-covered-hide);
     }
 
     .inside-room:nth-child(2),
     .inside-cap:nth-child(2) {
       --inside-on: 1;
+      --inside-dur: var(--inside-fade);
+      --inside-wait: var(--inside-arrive);
       --inside-hide: 0s;
     }
   }
 
   @container inside-walk style(--inside-at: 3) {
     .inside-room:nth-child(-n + 2) {
-      --inside-on: 1;
+      --inside-on: var(--inside-covered-on);
       --inside-vis: hidden;
-      --inside-dur: 0s;
-      --inside-wait: var(--inside-fade);
-      --inside-hide: var(--inside-fade);
+      --inside-dur: var(--inside-covered-dur);
+      --inside-wait: var(--inside-covered-wait);
+      --inside-hide: var(--inside-covered-hide);
     }
 
     .inside-room:nth-child(3),
     .inside-cap:nth-child(3) {
       --inside-on: 1;
+      --inside-dur: var(--inside-fade);
+      --inside-wait: var(--inside-arrive);
       --inside-hide: 0s;
     }
   }
 
   @container inside-walk style(--inside-at: 4) {
     .inside-room:nth-child(-n + 3) {
-      --inside-on: 1;
+      --inside-on: var(--inside-covered-on);
       --inside-vis: hidden;
-      --inside-dur: 0s;
-      --inside-wait: var(--inside-fade);
-      --inside-hide: var(--inside-fade);
+      --inside-dur: var(--inside-covered-dur);
+      --inside-wait: var(--inside-covered-wait);
+      --inside-hide: var(--inside-covered-hide);
     }
 
     .inside-room:nth-child(4),
     .inside-cap:nth-child(4) {
       --inside-on: 1;
+      --inside-dur: var(--inside-fade);
+      --inside-wait: var(--inside-arrive);
       --inside-hide: 0s;
     }
   }
 
   @container inside-walk style(--inside-at: 5) {
     .inside-room:nth-child(-n + 4) {
-      --inside-on: 1;
+      --inside-on: var(--inside-covered-on);
       --inside-vis: hidden;
-      --inside-dur: 0s;
-      --inside-wait: var(--inside-fade);
-      --inside-hide: var(--inside-fade);
+      --inside-dur: var(--inside-covered-dur);
+      --inside-wait: var(--inside-covered-wait);
+      --inside-hide: var(--inside-covered-hide);
     }
 
     .inside-room:nth-child(5),
     .inside-cap:nth-child(5) {
       --inside-on: 1;
+      --inside-dur: var(--inside-fade);
+      --inside-wait: var(--inside-arrive);
       --inside-hide: 0s;
     }
   }

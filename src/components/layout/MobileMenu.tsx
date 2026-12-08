@@ -9,6 +9,10 @@ import { ContactLink } from "./ContactLink";
 /**
  * Full-screen menu on a native modal <dialog>: focus is trapped, Escape closes it and the page
  * behind becomes inert without extra code. The page behind is also kept from scrolling (globals.css). Wordmark top left, mark in the opposite corner (kit p.8).
+ * On opening, focus goes to the dialog itself, not to its first link: the browser would otherwise
+ * put it on the wordmark, and some (Safari after a tap) then draw the focus ring around the wordmark,
+ * a square the client saw as a border (round 10). The dialog is not a tab stop of its own: the first
+ * Tab lands on the wordmark, with its ring, as before.
  */
 export function MobileMenu({ pathname, whatsapp, nav }: { pathname: string; whatsapp: string | null; nav: NavItem[] }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -21,6 +25,7 @@ export function MobileMenu({ pathname, whatsapp, nav }: { pathname: string; what
 
   const open = () => {
     dialog.current?.showModal();
+    dialog.current?.focus();
     setExpanded(true);
   };
   const close = () => dialog.current?.close();
@@ -46,13 +51,14 @@ export function MobileMenu({ pathname, whatsapp, nav }: { pathname: string; what
         ref={dialog}
         id={id}
         aria-label="Menu"
+        tabIndex={-1}
         onClose={() => setExpanded(false)}
         className="mobile-menu m-0 h-dvh max-h-none w-screen max-w-none bg-ink p-0 text-kapur backdrop:bg-ink"
         data-tone="dark"
       >
         <div className="page-x relative flex min-h-full flex-col">
           <div className="flex h-[var(--header-h)] items-center justify-between">
-            <Link href="/" onClick={close} aria-label="ROUANG, home">
+            <Link href="/" onClick={close} className="flex min-h-11 items-center" aria-label="ROUANG, home">
               <Wordmark className="h-auto w-[8.75rem]" />
             </Link>
             <button type="button" onClick={close} className="t-meta -mr-2 inline-flex min-h-11 items-center gap-3 px-2">
@@ -84,18 +90,15 @@ export function MobileMenu({ pathname, whatsapp, nav }: { pathname: string; what
             </ul>
           </nav>
 
+          {/* The foot: the WhatsApp link where there is one, and the mark in the corner. (The line in
+              Malay that stood here was taken out in round 10, at the client's request.) */}
           <div className="mt-auto flex items-end justify-between gap-6 pb-8 pt-12">
-            <div className="space-y-4">
-              <p lang="ms" className="t-quote max-w-[22ch] text-rikyu">
-                Anda cerita macam mana nak duduk. Kami terjemah jadi ruang.
-              </p>
-              {whatsapp ? (
-                <ContactLink href={whatsapp} kind="whatsapp" location="menu" className="link-fade inline-flex min-h-11 items-center">
-                  Message us on WhatsApp
-                </ContactLink>
-              ) : null}
-            </div>
-            <Mark className="h-6 w-6 shrink-0 text-kapur" />
+            {whatsapp ? (
+              <ContactLink href={whatsapp} kind="whatsapp" location="menu" className="link-fade inline-flex min-h-11 items-center">
+                Message us on WhatsApp
+              </ContactLink>
+            ) : null}
+            <Mark className="ml-auto h-6 w-6 shrink-0 text-kapur" />
           </div>
         </div>
       </dialog>

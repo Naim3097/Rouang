@@ -28,3 +28,37 @@ export const budgets = [
 export const timelines = ["As soon as possible", "Within 3 months", "In 3 to 6 months", "In 6 to 12 months", "Just exploring for now"] as const;
 
 export type Category = (typeof categories)[number]["value"];
+
+/*
+ * The paid landing page's form (components/landing/b/StepForm.tsx, one question per screen). Homes
+ * only, so every lead is stored as residential; the answers are kept in the same columns as the
+ * main form's (project_type, budget, timeline) plus property_type
+ * (supabase/migrations/20261201000000_*.sql).
+ * The main form keeps its own lists above, and its validation never accepts these.
+ */
+
+/** "What are you planning?" A landing page's own scope options, stored as the project type. */
+export const leadProjectTypes = ["Full home renovation", "Renovation and interior works", "New build", "Not sure yet"] as const;
+
+export const propertyTypes = ["Terrace or link house", "Semi-detached", "Bungalow", "Condominium or apartment", "Other"] as const;
+
+/**
+ * The agency's budget bands (strategy, December 2026). RM200,000 and above is the ideal project
+ * value, but no band is turned away: the form qualifies, it does not reject.
+ */
+export const leadBudgets = [
+  "Below RM100,000",
+  "RM100,000 to RM199,000",
+  "RM200,000 to RM299,000",
+  "RM300,000 to RM499,000",
+  "RM500,000 and above",
+  "Not sure yet",
+] as const;
+
+/**
+ * The paid-page tags the server accepts besides the live page's (LANDING_B_VARIANT,
+ * config/landing-b.ts). "google" was variant A's, retired on 2 Dec 2026; it stays accepted, as the
+ * landing_attribution migration names it. Add "meta" when the Meta variant is built.
+ */
+export const landingVariants = ["google"] as const;
+export type LandingVariant = (typeof landingVariants)[number];

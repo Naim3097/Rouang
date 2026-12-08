@@ -15,26 +15,29 @@ area: null
 photography:
   credit: null
   permissionConfirmed: false
+# The photographs below are the client's own edited versions of the January 2026 iPhone photographs
+# (supplied 7 Dec 2026, AI-edited; the agency chose them over the originals). The originals
+# stay, unused, in the folder above this one; the edited set is in edited/. See docs/CONFIRMATIONS.md.
 hero:
-  src: /images/projects/rembayung/rembayung-glazed-gable.jpg
-  alt: "Rembayung's glazed timber gable, with a city tower seen through the glass and the window frames casting shadows across the terracotta floor"
-  width: 1800
-  height: 2400
-  focus: "50% 28%"
+  src: /images/projects/rembayung/edited/rembayung-glazed-gable.jpg
+  alt: "Rembayung's glazed gable from inside, with city towers seen through the glass above a rattan pendant and planters along the dining room"
+  width: 1086
+  height: 1448
+  focus: "50% 36%"
   wide:
-    src: /images/projects/rembayung/rembayung-glazed-gable-wide.jpg
-    width: 1800
-    height: 1200
+    src: /images/projects/rembayung/edited/rembayung-glazed-gable-wide.jpg
+    width: 1086
+    height: 724
 card:
-  src: /images/projects/rembayung/rembayung-upper-dining.jpg
-  alt: "Upstairs dining under the pitched timber roof, with rows of tables and planters along the edge"
-  width: 1350
-  height: 2400
-  focus: "50% 62%"
+  src: /images/projects/rembayung/edited/rembayung-upper-dining.jpg
+  alt: "Upstairs dining: rattan pendants hung in a black steel frame over timber tables and rattan-backed chairs, with a railing beyond"
+  width: 1086
+  height: 1448
+  focus: "50% 40%"
   wide:
-    src: /images/projects/rembayung/rembayung-upper-dining-wide.jpg
-    width: 2268
-    height: 1276
+    src: /images/projects/rembayung/edited/rembayung-upper-dining-wide.jpg
+    width: 1086
+    height: 611
 # Real footage: IMG_2216, filmed in the open restaurant on 9 Jan 2026. Cropped to keep the
 # table-number cards out of frame. The other 58 clips on Drive show fit-out and were not used.
 loops:
@@ -46,96 +49,102 @@ loops:
     caption: "Rattan, timber and batik"
     source: "IMG_2216.MOV 0.3-5.9s"
 gallery:
-  - src: /images/projects/rembayung/rembayung-a-frame-ceiling.jpg
+  - src: /images/projects/rembayung/edited/rembayung-a-frame-ceiling.jpg
     alt: "The timber-lined A-frame ceiling of the dining hall, rising to a glazed gable above a mezzanine"
-    width: 1800
-    height: 2400
+    width: 1086
+    height: 1448
     span: half
     role: space
     caption: "The main hall under its timber-lined roof."
-  - src: /images/projects/rembayung/rembayung-long-hall.jpg
+  - src: /images/projects/rembayung/edited/rembayung-long-hall.jpg
     alt: "A long dining hall under the A-frame roof, divided down its length by a planted banquette"
-    width: 1350
-    height: 2400
+    width: 1086
+    height: 1448
     span: half
     role: whole
     caption: "The long hall, divided by a planted banquette."
-  - src: /images/projects/rembayung/rembayung-batik-frame.jpg
+  - src: /images/projects/rembayung/edited/rembayung-batik-frame.jpg
     alt: "Blue and white batik stretched across a timber frame beneath the roof, with a rattan lamp below"
-    width: 1800
-    height: 2400
+    width: 1086
+    height: 1448
     span: narrow
     role: material
     caption: "Batik carried on timber frames overhead."
-  - src: /images/projects/rembayung/rembayung-stained-glass-screen.jpg
-    alt: "A partition of corrugated and stained glass in green, blue and amber, hung with woven trays and the Rembayung name"
-    width: 1350
-    height: 2400
+  - src: /images/projects/rembayung/edited/rembayung-batik-and-tray.jpg
+    alt: "Red batik draped across a slatted timber frame beside a large round woven tray, with a rattan pendant hung in front"
+    width: 1086
+    height: 1448
     span: narrow
     role: material
-    caption: "Stained glass, woven trays and the restaurant's name."
-  - src: /images/projects/rembayung/rembayung-batik-shelves.jpg
-    alt: "Timber shelving stacked with folded batik cloth above a slatted base"
-    width: 1800
-    height: 2400
+    caption: "Batik, a woven tray and a rattan pendant."
+  - src: /images/projects/rembayung/edited/rembayung-batik-shelves.jpg
+    alt: "Folded batik stacked on timber shelving beside louvred timber screens, with rattan pendants over the dining room beyond"
+    width: 1086
+    height: 1448
     span: narrow
     role: material
-  - src: /images/projects/rembayung/rembayung-upper-dining.jpg
-    alt: "Upstairs dining under the pitched timber roof, with rows of tables and planters along the edge"
-    width: 1350
-    height: 2400
+  - src: /images/projects/rembayung/edited/rembayung-upper-dining.jpg
+    alt: "Upstairs dining: rattan pendants hung in a black steel frame over timber tables and rattan-backed chairs, with a railing beyond"
+    width: 1086
+    height: 1448
     span: narrow
     role: whole
-  - src: /images/projects/rembayung/rembayung-brick-wall.jpg
+  - src: /images/projects/rembayung/edited/rembayung-brick-wall.jpg
     alt: "The dining hall beneath a red brick wall with green and blue stained-glass windows and a mezzanine above"
-    width: 1350
-    height: 2400
+    width: 1086
+    height: 1448
     span: narrow
     role: space
-  - src: /images/projects/rembayung/rembayung-ground-floor.jpg
+  - src: /images/projects/rembayung/edited/rembayung-ground-floor.jpg
     alt: "The ground-floor dining room with bentwood chairs, timber blinds and a terracotta and concrete floor"
-    width: 1350
-    height: 2400
+    width: 1086
+    height: 1448
     span: narrow
     role: whole
-  - src: /images/projects/rembayung/rembayung-table-in-sun.jpg
-    alt: "A timber table and rattan-backed chair by the window in afternoon sun, with planting outside"
-    width: 1800
-    height: 2400
+  - src: /images/projects/rembayung/edited/rembayung-window-dining.jpg
+    alt: "A dining room of bentwood chairs at timber tables under rattan pendants, between timber posts, with timber blinds over the windows"
+    width: 1086
+    height: 1448
+    span: narrow
+    role: whole
+  - src: /images/projects/rembayung/edited/rembayung-window-table.jpg
+    alt: "A timber table and rattan-backed chairs by the window, under a row of rattan pendants, with planting outside"
+    width: 1086
+    height: 1448
     span: narrow
     role: material
     caption: "Timber and rattan by the window."
-  - src: /images/projects/rembayung/rembayung-rattan-pendant.jpg
+  - src: /images/projects/rembayung/edited/rembayung-rattan-pendant.jpg
     alt: "A large rattan pendant lamp hanging under the steel and timber roof, with tables below"
-    width: 1350
-    height: 2400
+    width: 941
+    height: 1672
     span: narrow
     role: space
-  - src: /images/projects/rembayung/rembayung-gable-dining.jpg
+  - src: /images/projects/rembayung/edited/rembayung-gable-dining.jpg
     alt: "Dining tables with rattan-backed chairs beneath the glazed gable, behind a slatted timber screen"
-    width: 1350
-    height: 2400
+    width: 941
+    height: 1672
     span: narrow
     role: space
-  - src: /images/projects/rembayung/rembayung-screen-and-lantern.jpg
+  - src: /images/projects/rembayung/edited/rembayung-screen-and-lantern.jpg
     alt: "A slatted timber screen and rattan lantern against the tall glass facade"
-    width: 1350
-    height: 2400
+    width: 1086
+    height: 1448
     span: narrow
     role: space
-  - src: /images/projects/rembayung/rembayung-counter-edge.jpg
-    alt: "Close-up of a timber counter top with a routed groove along its edge, against slatted timber"
-    width: 1800
-    height: 2400
+  - src: /images/projects/rembayung/edited/rembayung-screen-frames.jpg
+    alt: "Slatted timber screens on posts with braced arms, hung with rattan pendants, against the glass wall"
+    width: 1086
+    height: 1448
     span: narrow
     role: material
-    caption: "Edge detail on a timber counter."
-  - src: /images/projects/rembayung/rembayung-service-counter.jpg
-    alt: "A timber service counter with a slatted front and patterned glass inserts"
-    width: 1800
-    height: 2400
+  - src: /images/projects/rembayung/edited/rembayung-timber-bracket.jpg
+    alt: "A rattan lamp hung from the arm of a braced timber post under the timber-lined roof"
+    width: 1086
+    height: 1448
     span: narrow
     role: material
+    caption: "A braced timber post, hung with a rattan lamp."
 brief: null
 concept: >-
   The interior sits under the building's tall pitched roof, which is lined in timber, carried on a
@@ -199,6 +208,7 @@ todo:
   - Confirm the restaurant's owners are happy for the project to be named, photographed and published here, and keep the written agreement or appointment on file
   - Written consent to name Khairul Aming as the owner (he is named in the summary, never in titles or search snippets)
   - Confirm the photographs can be used and who should be credited (they were taken on an iPhone)
+  - "Confirm the edited photographs (supplied 7 Dec 2026, AI-edited from the January photographs) show the finished interior faithfully, and that the owners' consent covers the edited versions"
   - "Confirm ROUANG's scope. Several photos show ROUANG-branded crew assembling furniture and finishing timber screens on site, which suggests more than design. Until confirmed, the site says interior design only"
   - Confirm the description under Inside, and which elements were ROUANG's design rather than the building's
   - "The brief, the design idea, the planning decisions and two or three constraints with the studio's response"

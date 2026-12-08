@@ -9,6 +9,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const live = <T extends { isDraft: boolean; placeholder?: boolean }>(items: T[]) =>
     items.filter((i) => !i.isDraft && !i.placeholder);
 
+  // The paid landing pages (lib/landing/routes.ts) are noindex and stay out of the sitemap on purpose:
+  // they must not compete with /services in search.
   // Listings with nothing live in them are thin pages, so they stay out until something is published.
   const listings = [
     ...(live(projects).length ? ["/projects"] : []),

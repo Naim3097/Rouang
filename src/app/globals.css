@@ -118,6 +118,14 @@
     outline-color: var(--color-kapur);
   }
 
+  /* The open mobile menu takes focus itself (MobileMenu.tsx), the whole screen: no ring around it,
+     whichever way a browser decides to mark that focus (:focus as well as :focus-visible, for
+     Safari's own focus ring). It is not a tab stop; every link and button in it keeps its ring. */
+  dialog.mobile-menu:focus,
+  dialog.mobile-menu:focus-visible {
+    outline: none;
+  }
+
   img,
   svg,
   video {
@@ -457,20 +465,32 @@
     background-position var(--dur-slow) var(--ease-brand);
 }
 
-.btn:hover::before,
 .btn:focus-visible::before,
-.sweep:hover::before,
 .sweep:focus-visible::before {
   opacity: 1;
   background-position: 0 0;
 }
 
-.btn:hover,
 .btn:focus-visible,
-.sweep:hover,
 .sweep:focus-visible {
   color: #ffffff;
   border-color: transparent;
+}
+
+/* Only where there is a pointer that hovers: on a touch screen a tapped button would otherwise stay
+   flooded green after the tap, beside an error message too, where it reads as a success. */
+@media (hover: hover) {
+  .btn:hover::before,
+  .sweep:hover::before {
+    opacity: 1;
+    background-position: 0 0;
+  }
+
+  .btn:hover,
+  .sweep:hover {
+    color: #ffffff;
+    border-color: transparent;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -633,6 +653,7 @@
 @import "../styles/pages/case-study.css";
 @import "../styles/pages/projects.css";
 @import "../styles/pages/contact.css";
+@import "../styles/pages/landing-b.css";
 @import "../styles/layout/footer.css";
 
 /* ——— Projects page: built work, then design proposals, each a plain grid of equal plates. ———

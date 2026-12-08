@@ -68,7 +68,13 @@ export function Film({
       { threshold: 0.25 },
     );
     io.observe(video);
-    return () => io.disconnect();
+    // Paused when the effect is cleaned up, which includes the page being hidden after a link away
+    // (Next keeps it alive): a hidden video would otherwise go on decoding. On return the observer
+    // starts it again.
+    return () => {
+      io.disconnect();
+      video.pause();
+    };
   }, [allowed, userPaused, applies]);
 
   if (!applies || (!allowed && !playing)) return null;

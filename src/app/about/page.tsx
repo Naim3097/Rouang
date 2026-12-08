@@ -10,7 +10,7 @@ import { Figure } from "@/components/ui/Figure";
 import { CtaPanel } from "@/components/ui/RikyuField";
 import { Pending } from "@/components/ui/Section";
 import { Label, TitlePair } from "@/components/ui/Typography";
-import { brandImagery, placeholderImagery } from "@/config/media";
+import { brandImagery, placeholderImagery, studioImagery } from "@/config/media";
 import { founders, team } from "@/config/people";
 import { processSteps, processSummary } from "@/config/process";
 import { studio } from "@/config/studio";
@@ -81,8 +81,8 @@ export default async function AboutPage() {
   const horizon = projectImage(projects.find((p) => p.slug === "ampang"), "ampang-black-joinery") ?? publicImage(brandImagery.horizonWall);
   // Approach: a drawing being made by hand, beside the words about how the work is planned.
   const drawing = publicImage(placeholderImagery.drawingByHand);
-  // Team: one picture for everyone, a site crew seen from far above.
-  const crew = publicImage(placeholderImagery.siteCrew);
+  // Team: one picture for everyone, the team's own photograph (round 10).
+  const teamPhoto = publicImage(studioImagery.team);
 
   const approach = [
     <p key="framework">
@@ -288,9 +288,8 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      {/* The team (p.8): names and roles, under one picture for the whole team. A stand-in (a site crew
-          seen from far above, no face to be taken for anyone's) until the studio's own team photograph
-          is in; in production the names stand alone under the heading. */}
+      {/* The team (p.8): names and roles, under one picture for the whole team, the team's own
+          photograph from the Ampang shoot (round 10), described by what it shows and naming nobody. */}
       <section data-tone="light" className="bg-kapur text-ink" aria-labelledby="team-title">
         <div className="page-x section-y">
           <div className="page-grid gap-y-10">
@@ -301,16 +300,15 @@ export default async function AboutPage() {
               <h2 id="team-title" className="t-headline">
                 Our team
               </h2>
-              {crew ? (
+              {teamPhoto ? (
                 <Figure
-                  // Not ROUANG's team: described as nothing, so it is never read as them.
-                  image={{ ...crew, alt: "" }}
+                  image={teamPhoto}
                   aspect="var(--about-team-ratio)"
                   sizes="(min-width: 64rem) 68vw, 92vw"
                   className="about-team-figure mt-10 sm:mt-12"
                 />
               ) : null}
-              <ul className={`grid gap-x-[var(--grid-gap)] border-t border-ink/15 sm:grid-cols-2 lg:grid-cols-3 ${crew ? "mt-10 sm:mt-12" : "mt-14"}`}>
+              <ul className={`grid gap-x-[var(--grid-gap)] border-t border-ink/15 sm:grid-cols-2 lg:grid-cols-3 ${teamPhoto ? "mt-10 sm:mt-12" : "mt-14"}`}>
                 {team.map((m) => (
                   <li key={m.name} className="border-b border-ink/15 py-6">
                     <p className="t-title">{m.name}</p>
@@ -319,12 +317,12 @@ export default async function AboutPage() {
                 ))}
               </ul>
               <div className="mt-10">
-                <Pending title="Founders’ portraits, team pictures and founding year">
-                  The founders&rsquo; headshots are stand-ins of strangers, and the picture over the team is a stock
-                  photograph of a site crew seen from far above. Both are shown in previews only and never captioned.
-                  Still owed: a head-and-shoulders portrait of each founder, shot alike (backdrop, light, distance), to
-                  replace the stand-ins; and the team&rsquo;s pictures, once the client has settled between headshots
-                  of each member and one team photograph. Every picture taken with the person&rsquo;s consent.
+                <Pending title="Founders’ portraits, team photograph and founding year">
+                  The founders&rsquo; headshots are stand-ins of strangers, shown in previews only and never
+                  captioned. Still owed: a head-and-shoulders portrait of each founder, shot alike (backdrop, light,
+                  distance), to replace them. The team photograph is the team&rsquo;s own, from the Ampang shoot: its
+                  photographer&rsquo;s name, for a credit, and each person&rsquo;s agreement to appear in it are still
+                  to be confirmed.
                   {studio.foundingYear ? "" : " The year ROUANG was founded is also still needed."}
                 </Pending>
               </div>

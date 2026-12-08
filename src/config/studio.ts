@@ -79,12 +79,13 @@ export const studio = {
   openingHours: null as string[] | null,
 
   /**
-   * Service areas. Kuala Lumpur and Selangor are the brief's starting assumption and match the
-   * office and the projects so far, but the profile does not list service areas. Confirm before launch.
+   * Service areas: the main ones, confirmed by the agency for ROUANG on 1 Dec 2026. ROUANG works
+   * mainly in Kuala Lumpur and Selangor (the Klang Valley) but considers projects elsewhere case by
+   * case, so the site names these as its main areas, never as the only ones.
    */
   serviceAreas: [
-    { name: "Kuala Lumpur", confirmed: false },
-    { name: "Selangor", confirmed: false },
+    { name: "Kuala Lumpur", confirmed: true },
+    { name: "Selangor", confirmed: true },
   ] satisfies ServiceArea[],
 
   /** Instagram and Facebook are named in the profile (p.9); TikTok is the company's public account. */

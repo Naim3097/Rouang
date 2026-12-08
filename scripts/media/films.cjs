@@ -10,7 +10,11 @@
  *     either the largest crop around focusX / focusY or an explicit crop box
  *   - optionally slows it down (speed 0.5 plays a 50 fps source at half speed, still smooth)
  *   - applies the ROUANG grade (as export.cjs does for photographs)
- *   - crossfades the last half second into the first, so the loop has no visible jump
+ *   - closes the loop so it has no visible jump: by default it crossfades the last half second into
+ *     the first; with "loop": "pingpong" it plays forward and then back (a slow camera move, which a
+ *     crossfade would show as two rooms at once), easing to a stop over "ease" seconds (default 1.2)
+ *     before each turn, so the move never reverses at speed; with "loop": "dip" it fades to black at the end
+ *     and starts again (a walk forward, which would read as walking backwards in reverse)
  *   - drops the audio and ALL metadata (the iPhone clips carry GPS coordinates)
  *   - encodes H.264 MP4 with fast start, and writes the loop's first frame as its poster
  * Output goes to public/films/projects/<project>/ and films-manifest.json.
@@ -85,12 +89,31 @@ function encode(entry) {
   // Everything after the speed change works on the output timeline.
   const dur = span / speed;
   const base = `crop=${cw}:${ch}:${cx}:${cy},scale=${outW}:${outH}:flags=lanczos,setpts=PTS/${speed},fps=${fps},${gradeFilter(entry.grade ?? 1)},format=yuv420p`;
-  // Loop seam: play from `fade` to the end, and dissolve the last `fade` seconds into the opening.
+  const n = Math.round(dur * fps);
+  const loop = entry.loop ?? "crossfade";
+  // Ping-pong easing: the source frames play one for one through the middle of the move and slow to
+  // a stop over K frames at each end, the speed falling evenly to zero (source frame i is shown at
+  // output frame sqrt(2Ki) from the start, and likewise from the end; the framerate filter blends the
+  // two neighbouring frames where that falls between them). m frames forward.
+  const K = 2 * Math.round(((entry.ease ?? 1.2) * fps) / 2);
+  const m = n + K;
+  const eased = `if(lte(N\\,${K / 2})\\,sqrt(${2 * K}*N)\\,if(gte(N\\,${n - 1 - K / 2})\\,${m - 1}-sqrt(${2 * K}*(${n - 1}-N))\\,N+${K / 2}))`;
+  // Loop seam. Ping-pong: forward (eased at both ends), then back without repeating the two turning
+  // frames. Dip: the last 0.4 s fade to black. Crossfade: play from `fade` to the end, and dissolve
+  // the last `fade` seconds into the opening.
   const graph =
-    `[0:v]${base},split[a][b];` +
-    `[a]trim=start=${fade}:end=${dur},setpts=PTS-STARTPTS[body];` +
-    `[b]trim=start=0:end=${fade},setpts=PTS-STARTPTS[head];` +
-    `[body][head]xfade=transition=fade:duration=${fade}:offset=${(dur - 2 * fade).toFixed(3)}[out]`;
+    loop === "pingpong"
+      ? `[0:v]${base},trim=end_frame=${n},setpts=PTS-STARTPTS,` +
+        `setpts='(${eased})/(${fps}*TB)',framerate=fps=${fps}:interp_start=0:interp_end=255:scene=100,` +
+        `trim=end_frame=${m},setpts=PTS-STARTPTS,split[a][b];` +
+        `[b]reverse,trim=start_frame=1:end_frame=${m - 1},setpts=PTS-STARTPTS[r];` +
+        `[a][r]concat=n=2:v=1:a=0[out]`
+      : loop === "dip"
+        ? `[0:v]${base},trim=end_frame=${n},setpts=PTS-STARTPTS,fade=t=out:start_frame=${n - Math.round(0.4 * fps)}:nb_frames=${Math.round(0.4 * fps)}[out]`
+        : `[0:v]${base},split[a][b];` +
+          `[a]trim=start=${fade}:end=${dur},setpts=PTS-STARTPTS[body];` +
+          `[b]trim=start=0:end=${fade},setpts=PTS-STARTPTS[head];` +
+          `[body][head]xfade=transition=fade:duration=${fade}:offset=${(dur - 2 * fade).toFixed(3)}[out]`;
   const dir = path.join(root, "public/films/projects", entry.project);
   fs.mkdirSync(dir, { recursive: true });
   const mp4 = path.join(dir, `${entry.out}.mp4`);
@@ -112,7 +135,7 @@ function encode(entry) {
     poster: `/films/projects/${entry.project}/${entry.out}.jpg`,
     width: outW,
     height: outH,
-    seconds: Number((dur - fade).toFixed(2)),
+    seconds: Number((loop === "pingpong" ? (2 * m - 2) / fps : loop === "dip" ? n / fps : dur - fade).toFixed(2)),
     kb: Math.round(fs.statSync(mp4).size / 1024),
     posterKb: Math.round(fs.statSync(jpg).size / 1024),
     source: `${entry.file} ${entry.start}-${entry.end}s${speed !== 1 ? ` at ${speed}x` : ""}`,

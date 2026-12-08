@@ -47,10 +47,13 @@ export default async function HomePage() {
     ? { title: filmProject.title, place: filmProject.location?.split(",")[0]?.trim() ?? null, scope: filmProject.scope }
     : null;
   const heroPhoto = heroFilm ? null : projectImage(projects.find((p) => p.slug === HERO_PHOTO.project), HERO_PHOTO.file);
-  // Two doors seen the same way, straight down a long room to its end: the Ampang corridor and its
-  // arched door, the Rembayung hall under its roof.
+  // The homes door looks straight down the Ampang corridor to its arched door. The business door
+  // (round 10) is the picture the client chose: Rembayung's dining room by the windows, bentwood chairs
+  // at timber tables under rattan pendants, between timber posts (the client's edited photograph).
+  // Held on the tables and the pendants over them, in the door's 4:5 frame.
   const homeDoor = projectImage(projects.find((p) => p.slug === "ampang"), "ampang-corridor");
-  const businessDoor = projectImage(projects.find((p) => p.slug === "rembayung"), "rembayung-long-hall");
+  const diningRoom = projectImage(projects.find((p) => p.slug === "rembayung"), "rembayung-window-dining");
+  const businessDoor = diningRoom ? { ...diningRoom, focus: "50% 55%" } : null;
 
   // Each section's number counts only the sections that show, so the labels run 01, 02, 03… in
   // order even where one is left out (Inside a project needs its flagship's photographs cleared).

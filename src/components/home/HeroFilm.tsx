@@ -17,21 +17,7 @@ export type FilmSources = {
 const RUN = 0.75;
 /** How long a downloaded film may take to show its first frame before the stills are left in its place. */
 const METADATA_MS = 8000;
-/** While the film plays, a gap to the scroll closes over about this long (seconds): the rate is the scroll's own pace
- * through the film, plus the gap over this. Short, so the film never trails the page. */
-const CATCH_UP = 0.25;
-/** The slowest and fastest rates to ask for (Chrome and Firefox refuse anything outside 1/16 to 16). */
-const MIN_RATE = 0.0625;
-const MAX_RATE = 16;
-/** Plays (rather than seeks) only up to these rates: in at PLAY_IN, out above PLAY_OUT. */
-const PLAY_IN = 1.8;
-const PLAY_OUT = 2.4;
-/** A scroll pace (seconds of film a second) below this counts as standing still. */
-const STILL = 0.02;
-/** Further ahead than this (seconds of film) and the film jumps rather than races: a link to the foot of the page, a
- * dragged scrollbar. */
-const JUMP = 1.5;
-/** A seek that has not landed in this long is given up on, so one lost event never stops the film. */
+/** A seek whose frame has not been shown in this long is given up on, so one lost callback never stops the film. */
 const SEEK_MS = 1000;
 
 /** The test HomeHero's script makes before first paint: motion allowed, and no Data Saver. */
@@ -51,39 +37,30 @@ function pickCut(): keyof FilmSources {
   return w / h < 0.62 ? "tall" : w * Math.min(window.devicePixelRatio || 1, 2) > 1400 ? "wide" : "mid";
 }
 
-// ——— LAB (temporary, for measurement only; removed before hand-off) ———
-type Lab = { mode?: "old" | "seek" | "rvfc" | "play" | "hybrid"; src?: "old" };
-function readLab(): Lab {
-  try {
-    return JSON.parse(sessionStorage.getItem("hero-film-lab") || "{}") as Lab;
-  } catch {
-    return {};
-  }
-}
-// ——— END LAB ———
-
 /**
  * The hero's film, run by the scroll rather than the clock: it never plays on its own. Scrolling
  * down through the hero moves it forward, scrolling back moves it back, and it holds when the
  * scrolling stops.
  *
  * The hero is 240svh of scroll taller than the screen while its stage stays pinned (CSS, "Hero"),
- * and this maps how far through that the page is onto the film's time. It also writes that
+ * and this maps how far through that the page is onto the film's frames. It also writes that
  * progress to the hero as --film-p (0-1), which the CSS uses to fade the statement out as the film
  * starts (and, in a browser without scroll-driven animation, the film itself out at the end).
  *
- * How the film follows the scroll, so that it never stutters:
- * - Forwards, the browser plays it, at the pace the scroll is moving through it plus whatever
- *   closes the gap, and pauses it when it has caught up. Playing is the browser's smoothest path:
- *   it decodes ahead and puts each frame on screen itself, even while the page is busy, where a
- *   seek per animation frame waits on the page every time.
- * - Backwards (no browser plays a film in reverse), for a jump too far to race, and wherever the
- *   browser will not play it (a phone in low-power mode), it seeks: one seek at a time, each to
- *   the latest frame the scroll asks for, the next only once the last has landed. The cuts have a
- *   keyframe every 6 frames and no B-frames (scripts/media/hero-film.cjs), so a seek decodes at
- *   most 5 frames besides its own.
- * - Every target is the middle of a frame, so the frame shown is never in doubt, and the film
- *   always comes to rest on the frame the scroll stopped at.
+ * How the film keeps up with the scroll without stuttering:
+ * - One seek at a time, always to the frame the scroll is on now. The next seek waits until the
+ *   last one's frame is on screen (requestVideoFrameCallback; the seeked event where that is
+ *   missing), so no seek is ever abandoned half-decoded and every one ends in a frame shown, at
+ *   most one a display frame. Nothing eases behind the scroll: the scroll already glides
+ *   (SmoothScroll), and the film follows it a frame or two behind at most.
+ * - Every target is the middle of a frame, so the frame shown is never in doubt, a seek is made
+ *   only when the frame changes, and the film always comes to rest on the frame the scroll
+ *   stopped at.
+ * - The cuts have every source frame (30 fps), a keyframe every 6 frames and no B-frames
+ *   (scripts/media/hero-film.cjs), so a seek decodes at most 5 frames besides its own.
+ * - Playing the film natively at the scroll's pace was tried and measured: Chrome shows fewer
+ *   frames the faster it plays (it decodes every frame, shown or not), and every change of rate
+ *   costs it frames, so at the pace people scroll it stutters more than seeking does.
  *
  * The whole file is downloaded before the film takes over, so every seek is within memory rather
  * than a request; until then (or if it fails) the first and last frames stand in, as stills. A
@@ -109,47 +86,30 @@ export function HeroFilm({ sources, duration, fps }: { sources: FilmSources; dur
     const hero = video?.closest<HTMLElement>("[data-hero]");
     if (!video || !hero || hero.dataset.film !== "on") return;
 
-    // ——— LAB ———
-    const lab = readLab();
-    const oldFiles = {
-      wide: "/films/hero/_old/rembayung-film-1080.mp4",
-      mid: "/films/hero/_old/rembayung-film-720.mp4",
-      tall: "/films/hero/_old/rembayung-film-portrait.mp4",
-    };
-    const labFps = lab.src === "old" ? 24 : fps;
-    // ——— END LAB ———
-
-    const files = lab.src === "old" ? oldFiles : { wide, mid, tall };
-    const frames = Math.round(duration * labFps);
-    const step = 1 / labFps;
+    const files = { wide, mid, tall };
+    const frames = Math.round(duration * fps);
     /** The frame a time falls in. */
-    const frameAt = (t: number) => Math.min(frames - 1, Math.max(0, Math.floor(t * labFps + 1e-4)));
+    const frameAt = (t: number) => Math.min(frames - 1, Math.max(0, Math.floor(t * fps + 1e-4)));
+    // Wait for the frame itself to be shown where the browser can say so; otherwise for the seek to land.
+    const presents = "requestVideoFrameCallback" in HTMLVideoElement.prototype;
 
     let job: AbortController | null = null;
     let cut: keyof FilmSources | null = null; // the cut being loaded or shown
     let url = "";
     let ready = false;
-    let canPlay = lab.mode === "play" || lab.mode === "hybrid";
-    // Where the scroll says the film should be, in seconds: always the middle of a frame.
-    let target = step / 2;
-    let previous = target; // the target at the last animation frame
-    let pace = 0; // how fast the scroll is moving through the film, in seconds of film a second
-    let landing = false; // a seek in flight
+    let target = 0.5 / fps; // where the scroll says the film should be, in seconds: always the middle of a frame
+    let landing = false; // a seek whose frame is not on screen yet
     let landTimer = 0;
     let repick = 0;
     let raf = 0;
-    let then = 0; // the last animation frame's time
-    let playedFrom = -1; // where the film last started playing, to see that it does move
-    let playedAt = 0;
     // The hero's place in the page and its pinned scroll, read once and again only when a size
     // changes, so scrolling reads nothing from the layout (the scroll position aside).
     let top = 0;
     let run = 0;
     let written = "";
-    let progress = 0; // LAB: the old mode's 0-1 target
-    let shown = 0; // LAB: the old mode's eased position
 
     const land = () => {
+      if (!landing) return;
       landing = false;
       window.clearTimeout(landTimer);
       wake();
@@ -160,98 +120,18 @@ export function HeroFilm({ sources, duration, fps }: { sources: FilmSources; dur
       window.clearTimeout(landTimer);
       landTimer = window.setTimeout(land, SEEK_MS);
       video.currentTime = t;
-      // LAB: the alternative gate, on the frame being presented rather than the seek landing.
-      if (lab.mode === "rvfc" && "requestVideoFrameCallback" in video) video.requestVideoFrameCallback(() => land());
+      if (presents) video.requestVideoFrameCallback(land);
     };
 
-    const play = () => {
-      playedFrom = video.currentTime;
-      playedAt = performance.now();
-      video.play().catch(() => {
-        // Refused (a phone in low-power mode): from here on the film only seeks.
-        canPlay = false;
-        wake();
-      });
-    };
-
-    let rateAt = 0;
-    const setRate = (r: number, now: number) => {
-      const rate = Math.min(MAX_RATE, Math.max(MIN_RATE, r));
-      const change = Math.abs(rate / video.playbackRate - 1);
-      // Only a real change, and not every frame: each write resets the browser's frame timing.
-      if (change > 0.25 || (change > 0.06 && now - rateAt > 250)) {
-        rateAt = now;
-        try {
-          video.playbackRate = rate;
-        } catch {
-          // Outside this browser's range: keep the last rate.
-        }
-      }
-    };
-    const playIn = lab.mode === "play" ? MAX_RATE : PLAY_IN;
-    const playOut = lab.mode === "play" ? MAX_RATE : PLAY_OUT;
-
-    const tick = (now: number) => {
+    // At most one seek an animation frame, and none while one is still on its way.
+    const tick = () => {
       raf = 0;
-      if (!ready) return;
-
-      // ——— LAB: the previous algorithm, verbatim ———
-      if (lab.mode === "old") {
-        const last = duration - 1 / 24;
-        const gap = progress - shown;
-        shown = Math.abs(gap) < 0.0005 ? progress : shown + gap * 0.3;
-        const t = shown * last;
-        if (!video.seeking && Math.abs(video.currentTime - t) > 1 / 48) video.currentTime = t;
-        if (shown !== progress || video.seeking) raf = requestAnimationFrame(tick);
-        return;
-      }
-      // ——— END LAB ———
-
-      const dt = then ? Math.min(0.1, Math.max(0.004, (now - then) / 1000)) : 0;
-      then = now;
-      if (dt) pace += ((target - previous) / dt - pace) * 0.3;
-      previous = target;
-      const still = Math.abs(pace) < STILL;
-
-      // A film that was told to play and has not moved in half a second will not play here.
-      if (playedFrom >= 0 && now - playedAt > 500) {
-        if (!video.paused && Math.abs(video.currentTime - playedFrom) < 0.001) canPlay = false;
-        playedFrom = -1;
-      }
-
-      if (!landing) {
-        const at = video.currentTime;
-        const ahead = target - at;
-        const there = frameAt(at) === frameAt(target);
-        // Playing on from the end would start the film again from the beginning.
-        const atEnd = video.ended || at >= (frames - 0.5) * step;
-        const want = pace + ahead / CATCH_UP;
-        const forward =
-          canPlay &&
-          !atEnd &&
-          ahead < JUMP &&
-          (still ? ahead > 0 && !there : pace > 0 && ahead > -2 * step) &&
-          want <= (video.paused ? playIn : playOut);
-
-        if (forward) {
-          setRate(want, now);
-          if (video.paused) play();
-        } else {
-          if (!video.paused) video.pause();
-          // Behind the film, far ahead of it, or where it cannot play: seek, to the frame the scroll is on.
-          if (frameAt(video.currentTime) !== frameAt(target)) seek(target);
-        }
-      }
-
-      const settled = video.paused && !landing && still && frameAt(video.currentTime) === frameAt(target);
-      if (!settled) raf = requestAnimationFrame(tick);
+      if (!ready || landing) return;
+      if (frameAt(video.currentTime) !== frameAt(target)) seek(target);
     };
 
     const wake = () => {
-      if (ready && !raf) {
-        then = 0;
-        raf = requestAnimationFrame(tick);
-      }
+      if (ready && !landing && !raf) raf = requestAnimationFrame(tick);
     };
 
     const geometry = () => {
@@ -265,8 +145,7 @@ export function HeroFilm({ sources, duration, fps }: { sources: FilmSources; dur
       const p = run > 0 ? Math.min(1, Math.max(0, (window.scrollY - top) / run)) : 0;
       const value = p.toFixed(4);
       if (value !== written) hero.style.setProperty("--film-p", (written = value));
-      progress = Math.min(1, p / RUN);
-      target = (progress * (frames - 1) + 0.5) * step;
+      target = (Math.min(1, p / RUN) * (frames - 1) + 0.5) / fps;
       wake();
     };
 
@@ -276,7 +155,7 @@ export function HeroFilm({ sources, duration, fps }: { sources: FilmSources; dur
       cut = next;
       ready = false;
       landing = false;
-      pace = 0;
+      window.clearTimeout(landTimer);
       delete hero.dataset.filmState;
       const once = { once: true, signal };
 
@@ -302,20 +181,16 @@ export function HeroFilm({ sources, duration, fps }: { sources: FilmSources; dur
         )
         .then(async () => {
           // Some mobile browsers draw nothing on a seek until a film has played once. It is muted and
-          // still hidden, and stopped at once, so nothing is seen of this. It also tells whether this
-          // browser will play the film at all, or only seek it.
+          // still hidden, and stopped at once, so nothing is seen of this.
           try {
             await video.play();
           } catch {
             // Refused (a phone in low-power mode): seeking still works in current browsers.
-            canPlay = false;
           }
           video.pause();
-          video.playbackRate = 1;
           if (signal.aborted) return;
           // Start from wherever the scroll already is, not from the beginning.
-          shown = progress;
-          video.currentTime = lab.mode === "old" ? shown * (duration - 1 / 24) : target;
+          video.currentTime = target;
           await Promise.race([
             new Promise((resolve) => video.addEventListener("seeked", resolve, once)),
             new Promise((resolve) => window.setTimeout(resolve, 600)),
@@ -359,8 +234,7 @@ export function HeroFilm({ sources, duration, fps }: { sources: FilmSources; dur
       else window.removeEventListener("scroll", measure);
     });
 
-    video.muted = true;
-    video.addEventListener("seeked", land);
+    if (!presents) video.addEventListener("seeked", land);
     load(pickCut());
     geometry();
     measure();
@@ -380,7 +254,6 @@ export function HeroFilm({ sources, duration, fps }: { sources: FilmSources; dur
       window.removeEventListener("resize", onResize);
       delete hero.dataset.filmState;
       hero.style.removeProperty("--film-p");
-      video.pause();
       video.removeAttribute("src");
       video.load();
       if (url) URL.revokeObjectURL(url);

@@ -10,20 +10,20 @@ import { FlagshipRun } from "./FlagshipRun";
 
 /**
  * Four more photographs of the flagship, after its own, chosen for range and kept in this order: the
- * space (the hall's timber roof, looking up), a material (batik on its timber frames), colour and
- * identity (the stained glass and the restaurant's name), and light (a table by the window in the
- * afternoon sun), which ends the run quietly before the white of the other projects. Real
- * photographs only, borrowed from the project's own gallery through projectImage, so they show only
- * where the project and the photograph are cleared. `focus` holds each on its subject where a narrow
- * screen crops it to a slender column.
+ * space (the hall's timber roof, looking up), a material (batik on its timber frames), colour (red
+ * batik beside a woven tray, under a rattan pendant), and light (a table by the window under its
+ * pendants), which ends the run quietly before the white of the other projects. The project's own
+ * photographs (the client's edited versions, round 10), borrowed from its gallery through
+ * projectImage, so they show only where the project and the photograph are cleared. `focus` holds
+ * each on its subject where a narrow screen crops it to a slender column.
  */
 const VIEWS = {
   project: "rembayung",
   frames: [
     { file: "rembayung-a-frame-ceiling", focus: "50% 50%" },
     { file: "rembayung-batik-frame", focus: "36% 50%" },
-    { file: "rembayung-stained-glass-screen", focus: "42% 50%" },
-    { file: "rembayung-table-in-sun", focus: "34% 50%" },
+    { file: "rembayung-batik-and-tray", focus: "64% 50%" },
+    { file: "rembayung-window-table", focus: "42% 50%" },
   ],
 } as const;
 

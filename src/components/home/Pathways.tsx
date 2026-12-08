@@ -9,8 +9,9 @@ import type { Image } from "@/lib/content/schema";
  * Two doors, for homes and for businesses, stand either side of the three capabilities they share,
  * laid out on one centre line under the section title. Wide screens see the whole composition at
  * once: the homes door high on the left, the business door low on the right, and as it rises into
- * view the doors draw apart to their places. Smaller screens set each door's photograph beside its
- * name, the second mirroring the first, with the capabilities after them. styles/home/pathways.css.
+ * view the doors draw apart to their places. Tablets set each door's photograph beside its words,
+ * the second mirroring the first, with the capabilities after them; phones set everything on the
+ * centre line, each photograph over its words. styles/home/pathways.css.
  */
 
 type DoorImage = Image | null | undefined;
@@ -21,8 +22,8 @@ const FRAME = 4 / 5;
 /**
  * The `sizes` for a door photograph: its frame fills its column inside the page margins, about 23%
  * of the width on wide screens (25% allowed for very wide ones), 33% on tablets (26% on a phone held
- * sideways) and 43% on phones. A photograph wider than the frame is drawn wider still to cover it,
- * so the width scales up by the same amount.
+ * sideways) and 60% of the column on phones (54% of the screen, up to 20rem). A photograph wider
+ * than the frame is drawn wider still to cover it, so the width scales up by the same amount.
  */
 function doorSizes(image: Image) {
   const cover = Math.max(1, image.width / image.height / FRAME);
@@ -31,7 +32,7 @@ function doorSizes(image: Image) {
     `(min-width: 80rem) ${vw(25)}`,
     `(min-width: 48rem) and (max-height: 32rem) ${vw(27)}`,
     `(min-width: 48rem) ${vw(34)}`,
-    vw(45),
+    `min(${vw(56)}, ${Math.ceil(20 * 16 * cover)}px)`,
   ].join(", ");
 }
 

@@ -89,7 +89,7 @@
    same place, at rest and open. No shade or panel sits behind them: each photograph is framed, per
    card size, so that its middle is a part of the picture where they read by themselves (Showcase.tsx,
    SPOTS): --sx and --sy the point of the picture kept in view, --sw 1 for Milky White words, 0 for
-   ink. */
+   ink. (One card, where no crop can do that, has a soft light pool: [data-pool], below.) */
 .showcase-card {
   --sx: var(--x-phone, var(--x-pair, var(--x, 0.5)));
   --sy: var(--y-phone, var(--y-pair, var(--y, 0.5)));
@@ -206,6 +206,45 @@
 
 .showcase-label {
   margin-top: 0.875rem;
+}
+
+/* One card has no clear ground at its middle: Ampang's front gate, a white wall whose lantern,
+   lattice, gate and house plate all stand round it (Showcase.tsx, SPOTS, `pool`). Its write-up
+   carries a soft pool of Milky White, the hero statement's pool turned light: flat across the words
+   and falling away beyond them, so the ink name reads as a label over the picture and not as part of
+   the plate below it. It rises and fades with the words; the resting card has none. */
+.showcase-card[data-pool] .showcase-words {
+  isolation: isolate;
+}
+
+.showcase-card[data-pool] .showcase-words::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 50%;
+  width: 16rem;
+  height: calc(100% + 4rem);
+  translate: -50% -50%;
+  background: radial-gradient(
+    closest-side,
+    rgb(243 243 243 / 0.86) 0%,
+    rgb(243 243 243 / 0.8) 50%,
+    rgb(243 243 243 / 0.36) 78%,
+    rgb(243 243 243 / 0) 100%
+  );
+  pointer-events: none;
+}
+
+/* On phones (one card across, the full width, --card-h tall) the house plate's top edge is 54.6% of
+   the way down the photograph, which is drawn --card-h tall or one and a half times the width,
+   whichever is more (its 2:3, held at its top: Showcase.tsx, SPOTS). On a tall phone that puts the
+   plate just under the middle of the card, so the write-up stands higher there, its foot 1.4rem
+   above the plate; on a shorter phone it is already clear and stays in the middle. */
+@media (max-width: 39.999rem) {
+  .showcase-card[data-pool] .showcase-words {
+    top: min(50%, calc(0.546 * max(var(--card-h), 150vw) - 3.25rem));
+  }
 }
 
 /* ——— The row widens without moving the layout ———

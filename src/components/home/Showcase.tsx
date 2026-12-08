@@ -13,7 +13,8 @@ import { ShowcasePointer } from "./ShowcasePointer";
  * set sideways in the middle of the card. Hovering or focusing a card opens it: it widens a little
  * while the others narrow, its photograph comes up to full colour, the sideways words fade and the
  * write-up (name, facts and, on a proposal, its label) rises into the middle of the card, the same
- * place on every card, with no shade behind it (SPOTS). The pointer leaving the row closes it again.
+ * place on every card, with no shade behind it (SPOTS; one card, Ampang's gate, has a soft light
+ * pool instead). The pointer leaving the row closes it again.
  * Touch screens have no hover: on a large one held on its side the row holds while the page scrolls
  * and the cards open one after another, left to right; on phones and upright tablets the cards are
  * stacked and the one at the middle of the screen opens as it passes. On large landscape screens the
@@ -32,26 +33,39 @@ const GROW = 2;
 /**
  * How each photograph is framed so that the write-up, which stands in the middle of every card, falls
  * on a part of the open, full-colour picture where it reads by itself (no shade, panel or gradient
- * behind it). `x` and `y` are the point of the picture the crop keeps in view (0 its left or top edge,
- * 1 its right or bottom), as for object-position: a picture can only move as far as its edges allow,
- * so a tall picture in a tall card keeps its middle where it is. `ink` sets the words in ink on a
- * pale picture; otherwise they are Milky White, as on the resting cards. Each crop is the one that
+ * behind it, but for `pool`, below). `x` and `y` are the point of the picture the crop keeps in
+ * view (0 its left or top edge, 1 its right or bottom), as for object-position: a picture can only
+ * move as far as its edges allow, so a tall picture in a tall card keeps its middle where it is.
+ * `ink` sets the words in ink on a pale picture; otherwise they are Milky White, as on the resting
+ * cards. Each crop is the one that
  * measured best, every line against the brightest (white words) or darkest (ink words) pixel behind
  * it at every card size; AA is 4.5:1 for the facts and the label, 3:1 for the name (large text, 26px
  * and up). Kota Warisan, on the patterned panel above the bed, clears it everywhere by about two
  * times. Three do not, at the middle of any crop of these photographs (docs/VISUAL-DIRECTION.md has
  * the figures): Seri Wirani by a few dark pixels of the garden fence, Warung Soho's label on the
- * counter top, and Ampang, whose middle is the lit glass of its doors. `row` is the row of four on
+ * counter top, and Ampang, whose front gate (round 10) has its lantern, lattice, gate and house
+ * plate all round the middle of the white wall, with only a narrow strip of plain wall between
+ * them. That one card alone has `pool`: a soft pool of Milky White behind its write-up, the hero
+ * statement's pool turned light, so the name reads as a label over the picture and not as part of
+ * the plate beneath it (styles/home/showcase.css). `row` is the row of four on
  * large landscape screens, `pair` the two across of tablets (and the resting crop of a phone on its
  * side, where the cards stay at rest: styles/home/showcase.css), `phone` one across; each falls back
  * to `pair`, then `row`. A photograph not listed has ink words in the middle of a centred crop.
  */
 type Spot = { x: number; y: number; ink?: true };
 type Regime = "row" | "pair" | "phone";
-const SPOTS: Record<string, { row: Spot } & Partial<Record<Regime, Spot>>> = {
-  // The doors held in the middle; white words on their glass, ink reading no better.
-  "ampang-arched-doors": {
-    row: { x: 0.5, y: 0.5 },
+const SPOTS: Record<string, { row: Spot; pool?: true } & Partial<Record<Regime, Spot>>> = {
+  // The white wall of the front gate: ink words over the pool. Each crop puts the middle of the card
+  // on the strip of plain wall between the house plate and the gate (52% across the picture), so the
+  // resting card's sideways name stands on it, clear of both, and the resting strip in the row shows
+  // the plate whole rather than cut at its edge. On a short phone, whose card is wider than the
+  // picture's 2:3 and so crops it top and bottom, the crop holds the top, so the write-up stands above
+  // the plate rather than on it.
+  "ampang-front-gate": {
+    row: { x: 0.5625, y: 0.5, ink: true },
+    pair: { x: 1, y: 0.5, ink: true },
+    phone: { x: 0.8, y: 0, ink: true },
+    pool: true,
   },
   // The pale wall under the garden fence, beside the window.
   "seri-wirani-dining": {
@@ -112,6 +126,7 @@ export function Showcase({ projects }: { projects: Project[] }) {
                     href={`/projects/${p.slug}`}
                     className="showcase-card"
                     style={spotStyle(name, aspect) as CSSProperties}
+                    data-pool={name && aspect && SPOTS[name]?.pool ? "" : undefined}
                   >
                     {photo && aspect ? (
                       <div className="showcase-photo" aria-hidden="true">

@@ -16,7 +16,8 @@ export const metadata: Metadata = pageMetadata({
   path: "/privacy",
 });
 
-const UPDATED = { iso: "2026-11-17", en: "17 November 2026", ms: "17 November 2026" };
+// 2 Dec 2026: which answers each enquiry form needs (config/privacy.ts), pending ROUANG's approval.
+const UPDATED = { iso: "2026-12-03", en: "3 December 2026", ms: "3 Disember 2026" };
 
 export default function PrivacyPage() {
   const notice = privacyNotice({

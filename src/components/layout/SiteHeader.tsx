@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Mark, Wordmark } from "@/components/brand/Brand";
+import { ENQUIRY_ANCHOR, isLandingPath } from "@/lib/landing/routes";
 import type { NavItem } from "@/lib/nav";
 import { MobileMenu } from "./MobileMenu";
 
@@ -92,30 +93,50 @@ export function SiteHeader({ whatsapp, nav }: { whatsapp: string | null; nav: Na
     };
   }, [pathname]);
 
-  // Solid background and hide-on-scroll come from the scroll position alone.
+  // A paid landing page keeps only the wordmark (still a link home) and one button to its form.
+  const landing = isLandingPath(pathname);
+
+  // Solid background and hide-on-scroll come from the scroll position alone. On a landing page's
+  // wide screens (1024px and up, where it has no sticky bar) the header stays: its button is then
+  // the only way to the form while the visitor reads. On a landing page's narrower screens it stays
+  // away while the enquiry card is on screen: its button would only repeat the form, and it would
+  // cover the question's progress and a fifth of a screen the keyboard has already halved.
   useEffect(() => {
+    const wide = window.matchMedia("(min-width: 1024px)");
     let lastY = window.scrollY;
     let frame = 0;
+    let formOn = false;
     const update = () => {
       frame = 0;
       const y = window.scrollY;
       setSolid(y > 24);
       const delta = y - lastY;
-      if (Math.abs(delta) > 6) {
-        setHidden(delta > 0 && y > 240);
-        lastY = y;
+      // Never while the keyboard is in the header itself.
+      const hold = landing && formOn && !wide.matches && !ref.current?.contains(document.activeElement);
+      if (Math.abs(delta) > 6 || hold) {
+        setHidden((delta > 0 && y > 240 && !(landing && wide.matches)) || hold);
+        if (Math.abs(delta) > 6) lastY = y;
       }
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
+    const card = landing ? document.querySelector(".lpb-card") : null;
+    const io = card
+      ? new IntersectionObserver(([entry]) => {
+          formOn = entry.isIntersecting;
+          onScroll();
+        })
+      : null;
+    if (card) io?.observe(card);
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       window.removeEventListener("scroll", onScroll);
+      io?.disconnect();
       if (frame) cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [landing]);
 
   // Over the green the header is light text too; once solid, it is a bar of the deep green rather
   // than a black band across it.
@@ -135,54 +156,70 @@ export function SiteHeader({ whatsapp, nav }: { whatsapp: string | null; nav: Na
       } ${solid ? bar : dark ? "text-kapur" : "text-ink"}`}
     >
       <div className="page-x flex h-[var(--header-h)] items-center justify-between gap-6">
-        <Link href="/" className="block shrink-0" aria-label="ROUANG, home">
-          <Wordmark className="h-auto w-[8.75rem] sm:w-[9.5rem]" title="ROUANG" />
+        {/* The wordmark sits in a full 44px target on every page (round 10: was landing pages only). */}
+        <Link href="/" className="flex min-h-11 shrink-0 items-center" aria-label="ROUANG, home">
+          <Wordmark className={`h-auto ${landing ? "w-[7.5rem] sm:w-[9.5rem]" : "w-[8.75rem] sm:w-[9.5rem]"}`} title="ROUANG" />
         </Link>
 
-        <nav aria-label="Primary" className="hidden lg:block">
-          <ul className="flex items-center gap-6 xl:gap-9">
-            {nav.map((item) => {
-              const current = pathname === item.href || pathname.startsWith(`${item.href}/`);
-              return (
-                <li key={item.href}>
-                  {/* The page you are on is set in Medium, the rest in Regular. */}
-                  <Link
-                    href={item.href}
-                    className="link-fade t-meta aria-[current=page]:font-medium"
-                    aria-current={current ? "page" : undefined}
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
-
-        {/* Two ways forward, in order of weight: look at the work, then start a conversation. The hero has
-            no buttons of its own, so these are the primary calls to action. */}
-        <div className="hidden items-center gap-3 lg:flex">
-          <Link
-            href="/projects"
-            className={`sweep t-meta inline-flex items-center gap-3 rounded-full border py-2 pl-4 pr-2.5 ${
-              dark ? "border-kapur/25" : "border-ink/20"
-            }`}
-          >
-            <span className="whitespace-nowrap">See our projects</span>
-            <Mark className="h-5 w-5" />
-          </Link>
-          <Link
-            href="/contact"
-            className={`sweep t-meta inline-flex items-center gap-3 rounded-full border py-2 pl-4 pr-2.5 ${
+        {landing ? (
+          <a
+            href={`#${ENQUIRY_ANCHOR}`}
+            data-cta-location="header"
+            className={`sweep t-meta inline-flex min-h-11 items-center gap-3 rounded-full border py-2 pl-4 pr-4 sm:pr-2.5 ${
               dark ? "border-kapur/60" : "border-ink/45"
             }`}
           >
             <span className="whitespace-nowrap">Discuss your project</span>
-            <Mark className="h-5 w-5" />
-          </Link>
-        </div>
+            <Mark className="hidden h-5 w-5 sm:block" />
+          </a>
+        ) : (
+          <>
+          <nav aria-label="Primary" className="hidden lg:block">
+            <ul className="flex items-center gap-6 xl:gap-9">
+              {nav.map((item) => {
+                const current = pathname === item.href || pathname.startsWith(`${item.href}/`);
+                return (
+                  <li key={item.href}>
+                    {/* The page you are on is set in Medium, the rest in Regular. */}
+                    <Link
+                      href={item.href}
+                      className="link-fade t-meta aria-[current=page]:font-medium"
+                      aria-current={current ? "page" : undefined}
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
 
-        <MobileMenu pathname={pathname} whatsapp={whatsapp} nav={nav} />
+          {/* Two ways forward, in order of weight: look at the work, then start a conversation. The hero has
+              no buttons of its own, so these are the primary calls to action. */}
+          <div className="hidden items-center gap-3 lg:flex">
+            <Link
+              href="/projects"
+              className={`sweep t-meta inline-flex items-center gap-3 rounded-full border py-2 pl-4 pr-2.5 ${
+                dark ? "border-kapur/25" : "border-ink/20"
+              }`}
+            >
+              <span className="whitespace-nowrap">See our projects</span>
+              <Mark className="h-5 w-5" />
+            </Link>
+            <Link
+              href="/contact"
+              className={`sweep t-meta inline-flex items-center gap-3 rounded-full border py-2 pl-4 pr-2.5 ${
+                dark ? "border-kapur/60" : "border-ink/45"
+              }`}
+            >
+              <span className="whitespace-nowrap">Discuss your project</span>
+              <Mark className="h-5 w-5" />
+            </Link>
+          </div>
+
+          <MobileMenu pathname={pathname} whatsapp={whatsapp} nav={nav} />
+          </>
+        )}
       </div>
       <div className={`h-px w-full transition-opacity duration-500 ${solid ? "opacity-100" : "opacity-0"} ${dark ? "bg-kapur/10" : "bg-ink/10"}`} />
     </header>

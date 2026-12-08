@@ -332,8 +332,11 @@ export function EnquiryForm({
         </div>
       </details>
 
-      {/* Spam trap: hidden from people and assistive technology. */}
-      <div aria-hidden="true" className="absolute -left-[10000px] h-px w-px overflow-hidden">
+      {/* Spam trap: not displayed at all, so neither people, assistive technology nor the browser's
+          autofill reach it (a box moved off screen is still rendered, and Chrome fills a "company"
+          field there from a saved address, which the server then turns away). Bots that fill every
+          input by name still fill it. */}
+      <div hidden aria-hidden="true">
         <label>
           Company website
           <input type="text" name="company_website" tabIndex={-1} autoComplete="off" defaultValue="" />

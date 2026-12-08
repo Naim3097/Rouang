@@ -6,16 +6,14 @@
    the two (#636957, Milky White 5.1:1). The light sits behind the sentence, where the text is
    Milky White or large; the smaller, softer text is read where the field is deeper. Measured
    against the pixels behind each line, grain included, at every screen size: small text 5:1 and
-   up, the large follow line 3.5:1 and up. The shades below are the section's own. */
+   up. The sentence is Milky White (round 10; it was the follow tone, 3.5:1 and up). The shades
+   below are the section's own. */
 .studio-scene {
   --studio-light: color-mix(in oklab, var(--color-rikyu) 50%, var(--color-rikyu-deep)); /* #636957 */
   --studio-mid: color-mix(in oklab, var(--color-rikyu) 20%, var(--color-rikyu-deep)); /* #4e5540 */
   --studio-deep: var(--color-rikyu-deep); /* #404732 */
   --studio-deeper: color-mix(in oklab, var(--color-rikyu-deep) 86%, var(--color-ink)); /* #393f2e */
-  /* Behind the house on a large screen, towards the ground of the drawing itself (#303b2b). */
-  --studio-shade: color-mix(in oklab, var(--color-rikyu-deep) 72%, var(--color-ink)); /* #33392a */
-  /* The second voice: the follow line (large, over the light) and the terms (small, on the deeper
-     field, 5.3:1 and up). */
+  /* The second voice: the terms of the vision and mission (small, on the deeper field, 5.3:1 and up). */
   --studio-follow: color-mix(in oklab, var(--color-kapur) 70%, var(--color-rikyu)); /* #d2d4cf */
   /* Running text a step quieter than Milky White (5.4:1 and up where it sits). */
   --studio-soft: color-mix(in oklab, var(--color-kapur) 80%, var(--color-rikyu)); /* #dddeda */
@@ -75,6 +73,47 @@
   font-size: clamp(5.75rem, 3.5rem + 12vw, 15.5rem);
   line-height: 0.9;
   letter-spacing: -0.05em;
+}
+
+/* Phones (round 10, as the client asked): the whole section on the centre line, as the hero above
+   it is: the label, the eyebrow, the sentence and its last word, the house beneath, then the
+   wordmark, the two paragraphs, the vision and mission (each term above its line) and the button.
+   Lines are balanced so a centred paragraph has no short last line. Tablets and desktops keep the
+   left-aligned layout, the wordmark over the paragraphs included. */
+@media (max-width: 47.999rem) {
+  .studio-word,
+  .studio-idea {
+    text-align: center;
+  }
+
+  .studio-word > .label-pill,
+  .studio-line-2,
+  .studio-logo,
+  .studio-idea p {
+    margin-inline: auto;
+  }
+
+  .studio-sentence {
+    align-items: center;
+  }
+
+  .studio-line-1,
+  .studio-line-2 {
+    text-wrap: balance;
+  }
+
+  /* The optical nudge that lines the b up with the left edge of the sentence has no edge to meet here.
+     Centred instead: the tight tracking leaves the word drawn about 0.045em right of its box, so a
+     little room on the right brings the drawn word back onto the centre line. */
+  .studio-built {
+    margin-left: 0;
+    padding-right: 0.09em;
+  }
+
+  .studio-idea p,
+  .studio-idea dd {
+    text-wrap: pretty;
+  }
 }
 
 /* ——— The house beside "built" (StudioHouse.tsx) ———
@@ -577,7 +616,8 @@
 
     /* Two screens wide, so it can travel out to the left: the light behind the sentence in the
        first, a quieter one in the second, where the studio settles (no lighter than #4e5540, so the
-       small terms there keep 4.9:1). */
+       small terms there keep 4.9:1). The house stands on the field itself: the dark pool that was
+       drawn behind it was taken out in round 10, as the client asked. */
     .studio-field {
       --glow: 30% 72% at 12% 46%;
       right: auto;
@@ -591,13 +631,6 @@
           transparent
         ),
         radial-gradient(ellipse var(--glow), var(--studio-light), var(--falloff)),
-        radial-gradient(
-          ellipse 18% 66% at 35.5% 55%,
-          var(--studio-shade) 30%,
-          color-mix(in srgb, var(--studio-shade) 55%, transparent) 62%,
-          color-mix(in srgb, var(--studio-shade) 18%, transparent) 84%,
-          transparent
-        ),
         linear-gradient(100deg, var(--studio-deep) 40%, var(--studio-deeper));
       animation: studio-field linear both;
       animation-timeline: --studio;

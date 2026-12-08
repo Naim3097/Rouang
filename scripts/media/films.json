@@ -4,61 +4,63 @@
     {
       "project": "ampang",
       "file": "ROUANG_1.mp4",
-      "start": 258.1,
-      "end": 262.1,
+      "start": 258.6,
+      "end": 260.35,
       "speed": 0.5,
       "shape": "wide",
       "out": "ampang-master-bedroom-wide",
+      "loop": "pingpong",
       "grade": 0.5,
-      "crossfade": 1,
-      "note": "Case-study opener on large screens: a slow push onto the master bedroom's backlit headboard wall"
+      "note": "Case-study opener on large screens: a slow push onto the master bedroom's backlit headboard wall. 2 Dec 2026: re-looped without the crossfade's double exposure; 3 Dec 2026: the move now eases to a stop over 1.2 s before each turn rather than reversing at speed. The files in public/ were re-derived from the clean frames of the previous (crossfaded) cut, as the source film was not on hand, so they are a second-generation encode; re-run from the source for a first-generation encode of the same span."
     },
     {
       "project": "ampang",
       "file": "ROUANG_1.mp4",
-      "start": 258.1,
-      "end": 262.1,
+      "start": 258.6,
+      "end": 260.35,
       "speed": 0.5,
       "shape": "narrow",
       "focusX": 0.48,
       "out": "ampang-master-bedroom-narrow",
+      "loop": "pingpong",
       "grade": 0.5,
-      "crossfade": 1,
-      "note": "The same shot cropped 9:16 for phones"
+      "note": "The same shot cropped 9:16 for phones. 2 Dec 2026: re-looped without the crossfade's double exposure; 3 Dec 2026: the move now eases to a stop over 1.2 s before each turn rather than reversing at speed. The files in public/ were re-derived from the clean frames of the previous (crossfaded) cut, as the source film was not on hand, so they are a second-generation encode; re-run from the source for a first-generation encode of the same span."
     },
     {
       "project": "ampang",
       "file": "ROUANG_1.mp4",
-      "start": 190.1,
-      "end": 195.9,
+      "start": 190.6,
+      "end": 193.2,
       "shape": "tile",
       "focusX": 0.47,
       "out": "ampang-wardrobe-island",
+      "loop": "pingpong",
       "grade": 0.5,
-      "note": "Walk-in wardrobe: the fluted, lit island under the crystal chandelier"
+      "note": "Walk-in wardrobe: the fluted, lit island under the crystal chandelier. 2 Dec 2026: re-looped without the crossfade's double exposure; 3 Dec 2026: the move now eases to a stop over 1.2 s before each turn rather than reversing at speed. The files in public/ were re-derived from the clean frames of the previous (crossfaded) cut, as the source film was not on hand, so they are a second-generation encode; re-run from the source for a first-generation encode of the same span."
     },
     {
       "project": "ampang",
       "file": "ROUANG_1.mp4",
-      "start": 38.5,
-      "end": 44,
+      "start": 39.5,
+      "end": 43.02,
       "shape": "tile",
       "focusX": 0.55,
       "out": "ampang-foyer-to-living",
+      "loop": "dip",
       "grade": 0.5,
-      "crossfade": 1,
-      "note": "From the foyer into the formal living room (the framed picture on the side table is a landscape print)"
+      "note": "From the foyer into the formal living room (the framed picture on the side table is a landscape print). 2 Dec 2026: re-looped without the crossfade's double exposure. The files in public/ were re-derived from the clean frames of the previous cut, as the source film was not on hand; re-run from the source for a first-generation encode of the same span."
     },
     {
       "project": "ampang",
       "file": "ROUANG_1.mp4",
-      "start": 266.7,
-      "end": 269.5,
+      "start": 266.95,
+      "end": 268.25,
       "speed": 0.5,
       "shape": "tile",
       "out": "ampang-dressing-alcove",
+      "loop": "pingpong",
       "grade": 0.5,
-      "note": "The master dressing alcove through its arched walnut frame"
+      "note": "The master dressing alcove through its arched walnut frame. 2 Dec 2026: re-looped without the crossfade's double exposure; 3 Dec 2026: the move now eases to a stop over 1.2 s before each turn rather than reversing at speed. The files in public/ were re-derived from the clean frames of the previous (crossfaded) cut, as the source film was not on hand, so they are a second-generation encode; re-run from the source for a first-generation encode of the same span."
     },
     {
       "project": "rembayung",

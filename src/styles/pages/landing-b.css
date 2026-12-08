@@ -1,0 +1,1080 @@
+/* landing-b (December 2026). The Google Ads landing page, variant B, now the only one
+   (app/home-renovation-klang-valley, components/landing/b). Imported by globals.css, after the other
+   pages. Only what the shared utilities cannot say: the film hero and its scrim, the hero's first
+   question, the three points, the work strip, the enquiry's spacing and the one-question-at-a-time
+   form (lpb-*), then the landing chrome that components/landing draws on any paid page: the sticky
+   bar and the compact footer (lp-*). No new colours: Chinese Black, Milky White, their steps and the
+   Rikyū green, as everywhere. */
+
+/* ——— Hero ———
+   The film, edge to edge, and the words. On a wide screen the words sit over the film's left side
+   under a scrim. Held upright (a phone, a tablet) the hero stacks: the film clean at the top, with
+   only the header and its caption on it, and the words below on Chinese Black, the film running into
+   them through a short fade. Its first frame is a still (the page's LCP image) and the film fades in
+   over it. */
+/* A screen tall less a sliver: the next section shows at the foot, which says the page goes on,
+   and the film's still never covers the whole screen, which browsers would otherwise pass over as a
+   background when they time the page's largest paint (LCP), and time the film's first frame instead. */
+.lpb-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  min-height: calc(100svh - 1.75rem);
+}
+
+.lpb-hero-media {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The scrim, measured against the film's brightest frames (a white, backlit bedroom): wherever
+   small text sits on the film it is at least 60% Chinese Black, which keeps Milky White at 4.5:1 or
+   more even over pure white; behind the large headline at least 50% (3:1). Lighter where only the
+   room shows. Held upright, only the header sits on the film: the scrim keeps its button legible
+   (4.5:1 or more over the brightest frame) and the room below it is clear. */
+.lpb-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgb(20 20 20 / 0.8) 0, rgb(20 20 20 / 0.66) var(--header-h), rgb(20 20 20 / 0) calc(var(--header-h) + 5rem));
+}
+
+@media (orientation: landscape) {
+  .lpb-scrim {
+    background:
+      linear-gradient(to right, rgb(20 20 20 / 0.86) 0%, rgb(20 20 20 / 0.78) 40%, rgb(20 20 20 / 0.42) 68%, rgb(20 20 20 / 0.18) 100%),
+      linear-gradient(to bottom, rgb(20 20 20 / 0.72) 0, rgb(20 20 20 / 0.55) var(--header-h), rgb(20 20 20 / 0) 10rem),
+      linear-gradient(to top, rgb(20 20 20 / 0.6) 0, rgb(20 20 20 / 0) 9rem);
+  }
+}
+
+.lpb-hero-body {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 100%;
+  padding-top: calc(var(--header-h) + 1.5rem);
+  /* Room for the caption line at the foot (HeroFilm). */
+  padding-bottom: 5rem;
+}
+
+/* Without the film: the green, the words a little higher and nothing under them. */
+.lpb-hero-green .lpb-hero-body {
+  justify-content: center;
+  padding-bottom: clamp(3rem, 7vw, 6rem);
+}
+
+@media (min-width: 64rem) {
+  .lpb-hero-green {
+    min-height: min(100svh, 52rem);
+  }
+}
+
+/* The green's halftone stays clear of the header, so the header's button never sits on its dots. */
+.lpb-hero-green .pattern-halftone {
+  -webkit-mask-image:
+    linear-gradient(100deg, transparent 18%, rgb(0 0 0 / 0.65) 60%, #000 100%),
+    linear-gradient(to bottom, transparent var(--header-h), #000 calc(var(--header-h) + 3rem));
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(100deg, transparent 18%, rgb(0 0 0 / 0.65) 60%, #000 100%),
+    linear-gradient(to bottom, transparent var(--header-h), #000 calc(var(--header-h) + 3rem));
+  mask-composite: intersect;
+}
+
+.lpb-hero-copy {
+  max-width: 44rem;
+}
+
+/* The page title's own line height (t-headline-hero); a little larger than an inner page's title on
+   a wide screen, and never larger than Display, which is the home page's statement alone. */
+.lpb-hero-title {
+  font-size: min(clamp(2.125rem, 1.55rem + 2.4vw, 4.25rem), var(--fs-display));
+}
+
+/* The message-matched eyebrow (Eyebrow.tsx): every variant in one cell, only one shown, so the
+   line keeps the height of the longest and nothing moves when it changes. */
+.lpb-eyebrow {
+  display: grid;
+}
+
+.lpb-eyebrow > span {
+  grid-area: 1 / 1;
+  align-self: end;
+  visibility: hidden;
+}
+
+.lpb-eyebrow > [data-shown] {
+  visibility: visible;
+}
+
+/* The form's first question. Two by two at every size; each a 56px target. The question is the
+   page's first step, so it is set in Regular, a step stronger than a lead. */
+.lpb-start {
+  margin-top: clamp(1.75rem, 4vw, 2.75rem);
+}
+
+.lpb-start > p {
+  font-weight: 400;
+}
+
+.lpb-start-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 0.5rem;
+  max-width: 38rem;
+  margin-top: 0.875rem;
+}
+
+/* A pill, as every choice and button on the site; a label that wraps (on a phone) keeps clear of
+   the round ends. */
+.lpb-start-choice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.5rem;
+  padding: 0.625rem 1.125rem;
+  border: 1px solid rgb(243 243 243 / 0.72);
+  border-radius: 999px;
+  background: rgb(20 20 20 / 0.38);
+  color: var(--color-kapur);
+  font-size: var(--fs-body);
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transition:
+    background-color var(--dur-quick) var(--ease-brand),
+    color var(--dur-quick) var(--ease-brand),
+    border-color var(--dur-quick) var(--ease-brand),
+    scale var(--dur-quick) var(--ease-brand);
+}
+
+@media (hover: hover) {
+  .lpb-start-choice:hover {
+    background: var(--color-kapur);
+    border-color: var(--color-kapur);
+    color: var(--color-ink);
+  }
+}
+
+.lpb-start-choice:active {
+  scale: 0.98;
+}
+
+/* On the green the buttons sit on the darker Rikyū, not on a scrim. */
+[data-tone-variant="green"] .lpb-start-choice {
+  background: rgb(64 71 50 / 0.45);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Three short facts, one to a line at every size (the founder's is too long to share a line with
+   the others); a fact that wraps breaks into two even lines. */
+.lpb-trust {
+  display: flex;
+  flex-direction: column;
+  row-gap: 0.25rem;
+  margin-top: 1.25rem;
+  max-width: 38rem;
+}
+
+.lpb-trust > li {
+  text-wrap: balance;
+}
+
+/* The caption line at the hero's foot: what the film shows and ROUANG's part in it, and the film's
+   pause control at the right end (its place is kept whether or not it shows, so nothing moves). */
+.lpb-hero-caption {
+  position: absolute;
+  z-index: 2;
+  inset-inline: var(--page-gutter);
+  bottom: 1rem;
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-right: 3.5rem;
+  color: var(--color-kapur);
+}
+
+/* The caption's words never take a tap meant for what lies under them (only its control is a button). */
+.lpb-hero-caption p {
+  pointer-events: none;
+}
+
+.lpb-film-toggle {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  translate: 0 -50%;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid rgb(243 243 243 / 0.6);
+  border-radius: 999px;
+  background: rgb(20 20 20 / 0.4);
+  color: var(--color-kapur);
+}
+
+/* The facts' own strip, directly under the hero, where the hero leaves them out (a phone). */
+.lpb-trust-strip {
+  display: none;
+}
+
+/* The film's caption, repeated in the strip only where the film has no room for it (a narrow phone
+   held sideways, below). */
+.lpb-strip-caption {
+  display: none;
+}
+
+/* ——— Hero on a phone: type ———
+   One focal headline (three lines at every phone width), a lighter supporting line, then the
+   question, the strongest line after the headline. */
+@media (max-width: 47.99rem) {
+  .lpb-hero-title {
+    font-size: min(var(--fs-h1), 8.4vw);
+  }
+
+  .lpb-hero-title > .t-label {
+    margin-bottom: 0.75rem;
+  }
+
+  /* Regular at the body size: Light is kept for 18px and up. A step quieter on the film's black
+     ground; full Milky White on the green, which is not dark enough for less. */
+  .lpb-hero-title > .t-follow {
+    margin-top: 0.5rem;
+    font-size: var(--fs-body);
+    font-weight: 400;
+    line-height: 1.45;
+    letter-spacing: 0;
+  }
+
+  .lpb-hero:not(.lpb-hero-green) .lpb-hero-title > .t-follow {
+    color: rgb(243 243 243 / 0.8);
+  }
+
+  .lpb-start {
+    margin-top: 1.25rem;
+  }
+
+  .lpb-start > p {
+    font-size: var(--fs-h3);
+    line-height: 1.3;
+  }
+
+  .lpb-start-grid {
+    margin-top: 0.625rem;
+  }
+}
+
+/* ——— Hero held upright: stacked ———
+   The film's row takes what the words leave, at least 10.5rem; the words take what they need. */
+@media (orientation: portrait) {
+  .lpb-hero:not(.lpb-hero-green) {
+    display: grid;
+    grid-template-rows: minmax(10.5rem, 1fr) auto;
+    background: var(--color-ink);
+  }
+
+  /* The film's row: an absolutely placed grid child takes its grid area as its box, both lines given. */
+  .lpb-hero:not(.lpb-hero-green) > picture,
+  .lpb-hero:not(.lpb-hero-green) > .lpb-hero-media,
+  .lpb-hero:not(.lpb-hero-green) > .lpb-scrim,
+  .lpb-hero:not(.lpb-hero-green) > .lpb-hero-caption {
+    grid-area: 1 / 1 / 2 / 2;
+  }
+
+  .lpb-hero:not(.lpb-hero-green) > picture {
+    position: absolute;
+    inset: 0;
+  }
+
+  .lpb-hero:not(.lpb-hero-green) .lpb-hero-media {
+    object-position: 50% 52%;
+  }
+
+  /* The still is drawn 2px taller than the film, the extra under the words' ground: the film's row
+     is a fractional height, and the film's first frame would otherwise measure one row larger than
+     the still and be timed as the page's LCP once it plays. */
+  .lpb-hero:not(.lpb-hero-green) img.lpb-hero-media {
+    height: calc(100% + 2px);
+  }
+
+  .lpb-hero:not(.lpb-hero-green) .lpb-hero-caption {
+    bottom: 0.25rem;
+  }
+
+  .lpb-hero:not(.lpb-hero-green) .lpb-hero-body {
+    grid-area: 2 / 1 / 3 / 2;
+    padding-top: 0.375rem;
+    padding-bottom: 1.25rem;
+    background: var(--color-ink);
+  }
+
+  /* The film runs into the words' ground: clear, to two thirds, to the ground, over 4.5rem. */
+  .lpb-hero:not(.lpb-hero-green) .lpb-hero-body::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: 100%;
+    height: 4.5rem;
+    background: linear-gradient(to bottom, rgb(20 20 20 / 0), rgb(20 20 20 / 0.66) 2rem, rgb(20 20 20 / 0.88) 3.25rem, var(--color-ink));
+    pointer-events: none;
+  }
+
+  /* On the plain ground the answers need no frosted glass (cheaper on a low-end phone too). */
+  .lpb-hero:not(.lpb-hero-green) .lpb-start-choice {
+    background: rgb(243 243 243 / 0.04);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* A phone held upright: the hero a little less than a screen tall, and its words' ground as much
+   shorter at its foot, so the film and the answers stay where they are and the strip's first fact
+   sits whole above the fold, clear of the screen's edge (and of Safari's toolbar). */
+@media (orientation: portrait) and (max-width: 47.99rem) {
+  .lpb-hero:not(.lpb-hero-green) {
+    min-height: calc(100svh - 2.5rem);
+  }
+
+  .lpb-hero:not(.lpb-hero-green) .lpb-hero-body {
+    padding-bottom: 0.5rem;
+  }
+}
+
+/* A short phone screen (an iPhone under Safari's bars, a small Android): the supporting line gives
+   its room to the film. What it says, one company from design to handover, is the third of the
+   points under "The difference". */
+@media (orientation: portrait) and (max-width: 47.99rem) and (max-height: 46rem) {
+  .lpb-hero:not(.lpb-hero-green) .lpb-hero-title > .t-follow {
+    display: none;
+  }
+}
+
+/* The shortest screens a phone's browser shows (an iPhone SE under Safari's bars, 375x553; a 360x640
+   Android under Chrome's, about 360x560): the words a step more compact, with answers from 48px (the
+   home page's chip, and the form's own) and set closer, and the shade under the header kept short,
+   so the film's row keeps a clear band of the room (about 70 rows at 375x553, none before). */
+@media (orientation: portrait) and (max-width: 47.99rem) and (max-height: 37.5rem) {
+  .lpb-hero:not(.lpb-hero-green) .lpb-scrim {
+    background: linear-gradient(to bottom, rgb(20 20 20 / 0.8) 0, rgb(20 20 20 / 0.62) var(--header-h), rgb(20 20 20 / 0) calc(var(--header-h) + 2.5rem));
+  }
+
+  .lpb-hero:not(.lpb-hero-green) .lpb-hero-body {
+    padding-top: 0;
+  }
+
+  .lpb-hero-title {
+    font-size: min(var(--fs-h1), 7.4vw);
+  }
+
+  .lpb-hero-title > .t-label {
+    margin-bottom: 0.375rem;
+  }
+
+  .lpb-start {
+    margin-top: 0.875rem;
+  }
+
+  .lpb-start-grid {
+    gap: 0.375rem;
+    margin-top: 0.5rem;
+  }
+
+  .lpb-start-choice {
+    min-height: 3rem;
+    padding-block: 0.375rem;
+    line-height: 1.2;
+  }
+}
+
+/* A tablet held upright: the wide cut, the bed and the arch centred in the film's row, and the
+   words with more air. A screen tall: the still is only the film's row, never the whole screen. */
+@media (orientation: portrait) and (min-width: 48rem) {
+  .lpb-hero:not(.lpb-hero-green) {
+    min-height: 100svh;
+  }
+
+  .lpb-hero:not(.lpb-hero-green) .lpb-hero-media {
+    object-position: 46% 55%;
+  }
+
+  .lpb-hero:not(.lpb-hero-green) .lpb-hero-body {
+    padding-top: 0.75rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .lpb-hero:not(.lpb-hero-green) .lpb-hero-body::before {
+    height: 6rem;
+  }
+
+  .lpb-hero:not(.lpb-hero-green) .lpb-hero-caption {
+    bottom: 0.75rem;
+  }
+}
+
+/* A wide screen: the hero a full screen tall on Chinese Black, and the film a sliver shorter, fading
+   into the ground at its foot under the caption. The film's still still never covers the whole
+   screen (see .lpb-hero), and nothing of the next section shows as a blank light band. */
+@media (orientation: landscape) and (min-height: 32.0625rem) {
+  .lpb-hero:not(.lpb-hero-green) {
+    min-height: 100svh;
+    background: var(--color-ink);
+  }
+
+  .lpb-hero:not(.lpb-hero-green) .lpb-hero-media {
+    height: calc(100% - 1.75rem);
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 4rem), transparent);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 4rem), transparent);
+  }
+}
+
+/* ——— Hero on a phone held sideways ———
+   A screen under 32rem tall: the words in a narrower column at the left, compact enough that the
+   four answers fit the first screen; the film held to the screen's height and framed lower, so the
+   bed and the arch show beside the words, fading into the ground below; the caption in a pill at the
+   right. The green takes the same type. */
+@media (orientation: landscape) and (max-height: 32rem) {
+  /* As held upright: a little less than a screen tall, so the strip's first line sits clear of the
+     fold (the words' column takes the 12px from its foot). */
+  .lpb-hero:not(.lpb-hero-green) {
+    min-height: calc(100svh - 2.5rem);
+    background: var(--color-ink);
+  }
+
+  .lpb-hero:not(.lpb-hero-green) .lpb-hero-media {
+    height: 100svh;
+    object-position: 50% 72%;
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 5rem), transparent);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 5rem), transparent);
+  }
+
+  .lpb-hero-copy {
+    max-width: 29rem;
+  }
+
+  .lpb-hero-title {
+    font-size: 1.75rem;
+  }
+
+  .lpb-hero-title > .t-follow {
+    display: none;
+  }
+
+  .lpb-hero-title > .t-label {
+    margin-bottom: 0.625rem;
+  }
+
+  .lpb-start {
+    margin-top: 0.875rem;
+  }
+
+  .lpb-start > p {
+    font-size: var(--fs-body);
+  }
+
+  .lpb-start-grid {
+    margin-top: 0.5rem;
+  }
+
+  .lpb-start-choice {
+    min-height: 3rem;
+    padding-block: 0.375rem;
+  }
+
+  .lpb-hero-body,
+  .lpb-hero-green .lpb-hero-body {
+    justify-content: flex-start;
+    padding-top: calc(var(--header-h) + 0.25rem);
+    padding-bottom: 1rem;
+  }
+
+  .lpb-hero-caption {
+    left: auto;
+    right: var(--page-gutter);
+    padding-right: 3.25rem;
+  }
+
+  .lpb-hero-caption p {
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    background: rgb(20 20 20 / 0.6);
+  }
+
+  .lpb-hero:not(.lpb-hero-green) .lpb-hero-body {
+    padding-bottom: 0.25rem;
+  }
+}
+
+/* A narrower phone held sideways (an iPhone SE, 667x375; most Androids): the caption's pill would
+   sit on the answers' second row. Only the film's pause control stays on the film, at its corner;
+   the caption is read there by a screen reader as before and shown, the same words, as the first
+   line of the strip directly under the film. */
+@media (orientation: landscape) and (max-height: 32rem) and (max-width: 52.5rem) {
+  .lpb-hero-caption {
+    width: 2.75rem;
+    padding-right: 0;
+  }
+
+  .lpb-hero-caption p {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .lpb-strip-caption {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: rgb(243 243 243 / 0.85);
+  }
+}
+
+/* The lowest of them (360px tall): the answers a little shorter (a two-line answer set closer), so
+   that caption line sits clear of the fold too. */
+@media (orientation: landscape) and (max-height: 23rem) {
+  .lpb-start-choice {
+    min-height: 2.75rem;
+    line-height: 1.2;
+  }
+}
+
+/* ——— Hero on a phone: the facts move to their strip ——— */
+@media (orientation: portrait) and (max-width: 47.99rem), (orientation: landscape) and (max-height: 32rem) {
+  .lpb-hero:not(.lpb-hero-green) .lpb-trust {
+    display: none;
+  }
+
+  /* The hero's own ground carried on: its first fact sits whole in the sliver the hero leaves at
+     the foot of the first screen, and says the page goes on. */
+  .lpb-trust-strip {
+    display: block;
+    padding-block: 0.5rem 1.75rem;
+    color: rgb(243 243 243 / 0.84);
+  }
+
+  /* A clear line's space between the facts: the first sits whole at the foot of the first screen and
+     nothing of the second shows under it as a cropped line. */
+  .lpb-trust-list {
+    display: grid;
+    row-gap: 0.75rem;
+  }
+
+  .lpb-trust-list > li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.625rem;
+    text-wrap: pretty;
+  }
+
+  .lpb-trust-list > li::before {
+    content: "";
+    flex: none;
+    width: 0.3125rem;
+    height: 0.3125rem;
+    border-radius: 999px;
+    background: var(--color-rikyu);
+    translate: 0 -0.15em;
+  }
+}
+
+/* ——— The difference ——— */
+.lpb-points {
+  display: grid;
+  margin-top: 1.25rem;
+  border-top: 1px solid rgb(20 20 20 / 0.15);
+}
+
+.lpb-points > li {
+  padding-block: 1.5rem;
+  border-bottom: 1px solid rgb(20 20 20 / 0.15);
+}
+
+/* On a phone, the site's numbered row: the number beside the point's title, the text under the
+   title (as /services' capability rows). */
+@media (max-width: 47.99rem) {
+  .lpb-points {
+    margin-top: 2.5rem;
+  }
+
+  .lpb-points > li {
+    display: grid;
+    grid-template-columns: 1.75rem minmax(0, 1fr);
+    column-gap: 0.75rem;
+    align-items: baseline;
+    padding-block: 1.25rem;
+  }
+
+  .lpb-points > li > span {
+    grid-area: 1 / 1;
+  }
+
+  .lpb-points > li > h3 {
+    grid-area: 1 / 2;
+    margin-top: 0;
+  }
+
+  .lpb-points > li > p {
+    grid-column: 2;
+  }
+}
+
+@media (min-width: 48rem) {
+  .lpb-points {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--grid-gap);
+  }
+
+  .lpb-points > li {
+    padding-block: 1.75rem 0;
+    border-bottom: 0;
+  }
+}
+
+/* ——— Work: the strip ———
+   Upright 4:5 frames in one row, the first aligned with the page margin and each snapping to it.
+   A frame is three-quarters of a phone's width, so the next one always shows at the edge. */
+.lpb-work-y {
+  padding-block: var(--section-space);
+}
+
+.lpb-gallery {
+  margin-top: clamp(2.25rem, 5vw, 3.5rem);
+}
+
+.lpb-strip {
+  display: flex;
+  column-gap: clamp(0.75rem, 1.6vw, 1.5rem);
+  margin: 0;
+  padding: 0 var(--page-gutter);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--page-gutter);
+  scrollbar-width: none;
+  list-style: none;
+}
+
+.lpb-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.lpb-strip:focus-visible {
+  outline: 2px solid var(--color-kapur);
+  outline-offset: -2px;
+}
+
+.lpb-slide {
+  flex: 0 0 76vw;
+  scroll-snap-align: start;
+}
+
+@media (min-width: 40rem) {
+  .lpb-slide {
+    flex-basis: 42vw;
+  }
+}
+
+/* A wide screen: three frames and a fourth showing by half, which reads as more to come rather than
+   as a crop, each sized from the width the strip has (about 331px at 1280 and 373px at 1440). */
+@media (min-width: 64rem) {
+  .lpb-slide {
+    flex-basis: calc((100vw - var(--page-gutter) - 3 * clamp(0.75rem, 1.6vw, 1.5rem)) / 3.5);
+  }
+}
+
+/* A phone held sideways: each frame no taller than the screen leaves under the header. */
+@media (orientation: landscape) and (max-height: 32rem) {
+  .lpb-slide {
+    flex-basis: min(42vw, calc((100svh - 7.5rem) * 0.8));
+  }
+}
+
+.lpb-frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--color-ink-raised);
+}
+
+/* On the render itself, so the picture is never seen without it. */
+.lpb-proposal {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 2;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: var(--color-kapur);
+  color: var(--color-ink);
+}
+
+.lpb-gallery-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.lpb-arrow {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid rgb(243 243 243 / 0.55);
+  border-radius: 999px;
+  color: var(--color-kapur);
+  transition:
+    background-color var(--dur-quick) var(--ease-brand),
+    color var(--dur-quick) var(--ease-brand),
+    opacity var(--dur-quick) var(--ease-brand);
+}
+
+@media (hover: hover) {
+  .lpb-arrow:hover:not(:disabled) {
+    background: var(--color-kapur);
+    color: var(--color-ink);
+  }
+}
+
+.lpb-arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* ——— Enquiry ———
+   Less space above than a section usually takes on phones: the buttons on the page jump here, and
+   the form should start as close to the top of the screen as its heading allows. */
+.lpb-enquiry-y {
+  padding-block: clamp(3.5rem, 8vw, 9rem);
+}
+
+/* The title's follow line on the deeper grey. Rikyū Grey measures 3:1 on Milky White but only 2.7:1
+   on its deeper step (kapur-deep), under the minimum for large text. On that ground the follow line
+   takes a point a fifth of the way along the kit's own Rikyū gradient, towards its deep end: 3.3:1,
+   and still the same green. */
+.lpb-follow-deep {
+  color: color-mix(in srgb, var(--color-rikyu) 80%, var(--color-rikyu-deep));
+}
+
+/* ——— Enquiry: one question per screen ——— */
+.lpb-card {
+  position: relative;
+  background: var(--color-kapur);
+  border-radius: var(--radius-panel);
+  padding: clamp(1.25rem, 4.5vw, 3rem);
+  /* Brought into view below the header by the page's own scroll-padding (globals.css); the sliding
+     question never widens the page. */
+  overflow-x: clip;
+}
+
+/* Under 1024px the header steps away while the form is on screen (SiteHeader), so the card lands 16px
+   from the top rather than under a header that is not there: the progress line, the question and,
+   on the last question, Send all on the first screen. */
+@media (max-width: 63.99rem) {
+  .lpb-card {
+    scroll-margin-top: calc(-1 * var(--header-h));
+  }
+}
+
+/* Once the form is under way on a phone, the card is at least a screen tall: nothing of the page below
+   (the questions' heading) shows under a short question, one step from the contact details. Back and
+   Next sit at the card's foot, in the same place for the thumb on every question, and the room a
+   short question leaves collects above them. */
+@media (max-width: 39.99rem) {
+  .lpb-card:has(.lpb-form:not([data-step="0"])) {
+    min-height: calc(100svh - 2rem);
+  }
+
+  .lpb-card:has(.lpb-form[data-step]:not([data-step="0"])) {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .lpb-form[data-step]:not([data-step="0"]) {
+    flex: 1 0 auto;
+  }
+
+  .lpb-form[data-step]:not([data-step="0"]) > .lpb-step-nav {
+    margin-top: auto;
+  }
+
+  .lpb-form {
+    gap: 1.25rem;
+  }
+}
+
+.lpb-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* The first answer beside the count (StepForm): set solid, so the line keeps the count's height. */
+.lpb-progress .lpb-echo {
+  line-height: 1;
+}
+
+.lpb-progress-track {
+  position: relative;
+  height: 2px;
+  margin-top: 0.75rem;
+  background: rgb(20 20 20 / 0.14);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.lpb-progress-track > span {
+  display: block;
+  height: 100%;
+  background: var(--color-ink);
+  border-radius: inherit;
+  transition: width var(--dur-base) var(--ease-brand);
+}
+
+.lpb-step {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* The question itself: larger than a label, the size of a card title and a step above. */
+.lpb-legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 1.25rem;
+  padding: 0;
+  font-size: var(--fs-quote);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.lpb-legend + * {
+  clear: both;
+}
+
+.lpb-options {
+  display: grid;
+  gap: 0.5rem;
+}
+
+/* As many columns as fit an answer whole (a budget range on one line): one in the desktop card, two
+   on a tablet; rows of one height. */
+@media (min-width: 40rem) {
+  .lpb-options {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    grid-auto-rows: 1fr;
+  }
+}
+
+.lpb-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3.5rem;
+  padding: 0.625rem 1.125rem 0.625rem 1.5rem;
+  border: 1px solid rgb(20 20 20 / 0.6);
+  border-radius: 999px;
+  font-size: var(--fs-body);
+  line-height: 1.3;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-quick) var(--ease-brand),
+    color var(--dur-quick) var(--ease-brand),
+    border-color var(--dur-quick) var(--ease-brand);
+}
+
+@media (hover: hover) {
+  .lpb-option:hover {
+    background: rgb(20 20 20 / 0.05);
+  }
+}
+
+.lpb-option > span:not(.lpb-dot) {
+  text-wrap: balance;
+}
+
+/* On a phone the six budget answers fit the first screen after a hero tap: 48px, the home page's chip. */
+@media (max-width: 39.99rem) {
+  .lpb-option {
+    min-height: 3rem;
+    padding-block: 0.5rem;
+  }
+}
+
+[aria-invalid="true"] .lpb-option {
+  border-color: var(--color-ink);
+}
+
+.lpb-option:has(:checked) {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-kapur);
+}
+
+.lpb-option:has(:focus-visible) {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+/* The radio's own mark, drawn: an empty ring, filled once chosen. */
+.lpb-dot {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+}
+
+.lpb-option:has(:checked) .lpb-dot::after {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: currentColor;
+}
+
+.lpb-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.75rem;
+  clear: both;
+}
+
+.lpb-send {
+  margin-top: 0;
+}
+
+/* Back and Next come after the question in the form (StepForm), 1.75rem under its answers with the
+   form's own gap (1.25rem on a phone). */
+.lpb-form > .lpb-step-nav {
+  margin-top: 0.25rem;
+}
+
+@media (max-width: 39.99rem) {
+  .lpb-form > .lpb-step-nav {
+    margin-top: 0.5rem;
+  }
+}
+
+.lpb-nav[hidden] {
+  display: none;
+}
+
+/* Back, and Next on a chosen answer: quiet, but the height of the solid button beside it. */
+.lpb-quiet {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.375rem;
+  padding-inline: 1.5rem;
+  border: 1px solid rgb(20 20 20 / 0.6);
+  border-radius: 999px;
+}
+
+/* A new question slides in from the side it comes from; with reduced motion it is simply there. */
+@media (prefers-reduced-motion: no-preference) {
+  .lpb-form[data-dir="next"] .lpb-step:not([hidden]) {
+    animation: lpb-in-next var(--dur-base) var(--ease-brand) both;
+  }
+
+  .lpb-form[data-dir="back"] .lpb-step:not([hidden]) {
+    animation: lpb-in-back var(--dur-base) var(--ease-brand) both;
+  }
+}
+
+@keyframes lpb-in-next {
+  from {
+    opacity: 0;
+    translate: 1.5rem 0;
+  }
+}
+
+@keyframes lpb-in-back {
+  from {
+    opacity: 0;
+    translate: -1.5rem 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lpb-progress-track > span {
+    transition: none;
+  }
+}
+
+/* ——— Text: no lone last words ———
+   The site's body text breaks its last lines evenly (t-body); the same for every paragraph on this
+   page and in the form card. */
+section[aria-labelledby^="lpb-"] p:not(.t-label),
+.lpb-card p:not(.t-label) {
+  text-wrap: pretty;
+}
+
+/* A short line of several items (the six steps, the answers in the thank-you): lines of even length. */
+section[aria-labelledby^="lpb-"] p.lpb-balance,
+.lpb-card p.lpb-balance {
+  text-wrap: balance;
+}
+
+/* ——— Landing chrome (components/landing: StickyCta, LandingFooter) ——— */
+
+/* The header over the hero before the page's script has set its tone (SiteHeader): its words and
+   its button's ring light, as they will be over the hero, rather than Chinese Black on the dark film
+   or the green for the first seconds on a slow phone. */
+body:has(.lpb-hero) [data-site-header]:not([data-header-tone]) {
+  color: var(--color-kapur);
+}
+
+body:has(.lpb-hero) [data-site-header]:not([data-header-tone]) a.sweep {
+  border-color: rgb(243 243 243 / 0.6);
+}
+
+/* The sticky call to action: clear of the phone's home indicator, and of the screen's edge
+   everywhere else. */
+.lp-sticky {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+/* Where the bar can show (under 1024px), a control the keyboard moves to is brought into view above
+   it, never under it (WCAG 2.4.11): the bar is 54px with 12px under it, or the home indicator. */
+@media (max-width: 63.99rem) {
+  html:has([data-sticky-cta]) {
+    scroll-padding-bottom: calc(max(0.75rem, env(safe-area-inset-bottom)) + 4.25rem);
+  }
+}
+
+/* The compact footer's links and consent button: small words, but the same 44px target as the rest
+   of the page. */
+.lp-footer a,
+.lp-footer button {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+}
