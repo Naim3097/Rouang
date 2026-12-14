@@ -1,8 +1,12 @@
 /**
- * Variant B's shared state between the hero and the enquiry form, two client components far apart
- * on the page with server-rendered sections between them. The hero's four buttons answer the form's
- * first question: a tap records the answer here, and the form (StepForm), which subscribes, takes it
- * up and opens at its next question. No reload, no URL change, no context provider around the page.
+ * Variant B's shared state between "What are you planning?" (PlanChoices), the work section's tabs
+ * and the enquiry form, client components far apart on the page with server-rendered sections
+ * between them. The four answers are the form's first question: a tap records the answer here, the
+ * form (StepForm), which subscribes, takes it up and opens at its next question, and the work section
+ * opens at the project nearest it. No reload, no URL change, no context provider around the page.
+ *
+ * `glide` says whether the form should also be brought on screen: yes for "Continue my enquiry" (and
+ * a tap made before the script ran), no for the tap itself, which only keeps the answer.
  *
  * `n` counts the taps, so the form acts once per tap, even when the same answer is tapped twice.
  * `started` makes form_start fire once per page view, whichever of the two the visitor begins in.
@@ -10,7 +14,7 @@
  * start (the sticky bar and the closing panel step away).
  */
 
-export type Plan = { projectType: string; n: number };
+export type Plan = { projectType: string; n: number; glide: boolean };
 
 let plan: Plan | null = null;
 let started = false;
@@ -32,9 +36,9 @@ export function getServerPlan() {
   return null;
 }
 
-/** The hero's tap: the first answer, handed to the form. */
-export function choosePlan(projectType: string) {
-  plan = { projectType, n: (plan?.n ?? 0) + 1 };
+/** The first answer, handed to the form; with `glide`, the form brought on screen too. */
+export function choosePlan(projectType: string, glide: boolean) {
+  plan = { projectType, n: (plan?.n ?? 0) + 1, glide };
   for (const l of listeners) l();
 }
 
@@ -42,10 +46,13 @@ export function getSent() {
   return sent;
 }
 
-/** The enquiry was stored (StepForm's success). */
-export function markSent() {
-  if (sent) return;
-  sent = true;
+/**
+ * The enquiry was stored (StepForm's success), or handed to WhatsApp; `false` when the visitor goes
+ * back to change the answers they handed over.
+ */
+export function markSent(value = true) {
+  if (sent === value) return;
+  sent = value;
   for (const l of listeners) l();
 }
 
@@ -57,7 +64,7 @@ export function startOnce() {
 }
 
 /**
- * Before the page's script has run, the hero's answers are plain links into the form, one fragment
+ * Before the page's script has run, the four answers are plain links into the form, one fragment
  * per answer (`#plan-0` for the first), so that a tap made then is not lost: the form reads the
  * fragment once it runs (StepForm, heroPlanFromHash()). The anchors sit at the top of the enquiry.
  */

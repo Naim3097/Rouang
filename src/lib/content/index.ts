@@ -98,12 +98,15 @@ export function publicImage<T extends Image | PendingImage | null>(img: T): T | 
 }
 
 /**
- * A named photograph from a project's gallery ("rembayung-long-hall"), only if that project is
- * visible in this environment and the photograph is cleared. Used wherever a page borrows a
- * project's imagery, so nothing from an unpublished project can leak onto a live page.
+ * A named photograph from a project's gallery ("rembayung-long-hall"), its collection (the pictures
+ * behind "View more") or its opening, card and feature pictures, only if that project is visible in
+ * this environment and the photograph is cleared. Used wherever a page borrows a project's imagery,
+ * so nothing from an unpublished project can leak onto a live page.
  */
 export function projectImage(project: Project | null | undefined, file: string): Image | null {
-  const item = project?.gallery.find((g) => !("pending" in g) && g.src.endsWith(`/${file}.jpg`));
+  if (!project) return null;
+  const all = [...project.gallery, ...(project.collection?.items ?? []), project.hero, project.card, project.feature];
+  const item = all.find((g) => !!g && !("pending" in g) && g.src.endsWith(`/${file}.jpg`));
   const img = item ? publicImage(item) : null;
   return img && !("pending" in img) ? img : null;
 }

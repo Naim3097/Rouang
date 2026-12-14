@@ -1,0 +1,22 @@
+{
+  "source": "ROUANG_1.mp4",
+  "seconds": 13.5,
+  "cuts": {
+    "wide": {
+      "src": "/films/landing/ampang-rooms-wide.mp4",
+      "poster": "/films/landing/ampang-rooms-wide.jpg",
+      "width": 1920,
+      "height": 1080,
+      "kb": 3373,
+      "posterKb": 132
+    },
+    "narrow": {
+      "src": "/films/landing/ampang-rooms-narrow.mp4",
+      "poster": "/films/landing/ampang-rooms-narrow.jpg",
+      "width": 608,
+      "height": 1080,
+      "kb": 1278,
+      "posterKb": 53
+    }
+  }
+}

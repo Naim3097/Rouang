@@ -11,7 +11,7 @@ const variantClass: Record<Variant, string> = {
 };
 
 /** The mark sits in the open ring at the end of the pill, as drawn in the kit (p.14). */
-function Ring() {
+export function ButtonRing() {
   return (
     <span className="btn-ring" aria-hidden="true">
       <Mark className="h-[1.85rem] w-[1.85rem]" />
@@ -29,7 +29,7 @@ export function ButtonLink({ variant = "light", className = "", children, ...pro
   return (
     <Link className={`${variantClass[variant]} ${className}`} {...props}>
       <span>{children}</span>
-      <Ring />
+      <ButtonRing />
     </Link>
   );
 }
@@ -40,7 +40,7 @@ export function Button({ variant = "dark", className = "", children, ...props }:
   return (
     <button className={`${variantClass[variant]} ${className}`} {...props}>
       <span>{children}</span>
-      <Ring />
+      <ButtonRing />
     </button>
   );
 }

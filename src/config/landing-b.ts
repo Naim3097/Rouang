@@ -2,7 +2,7 @@
  * Google Ads landing page, variant B (/home-renovation-klang-valley): its words, in one place. The
  * only paid page since variant A (/renovation-contractor-klang-valley) was retired on 2 Dec 2026.
  *
- * B makes one promise and lets the film, the work and a one-question-at-a-time form carry the rest.
+ * B makes one promise and lets Rembayung, the work and a one-question-at-a-time form carry the rest.
  * The promise is the company's own process (config/process-steps.json): after a first discussion, a
  * paid design stage; the quotation from that developed design; and construction, managed by the same
  * company through to handover.
@@ -40,42 +40,67 @@ export const landingBMeta = {
 } as const;
 
 /**
- * Message match: the ad group in the final URL (?ag=…) swaps the eyebrow, and only the eyebrow.
- * Anything else, or nothing, gives the default.
+ * Message match: the ad group in the final URL (?ag=…) swaps the name of the service in the line
+ * under the hero's title, and only that. Anything else, or nothing, gives the default. The line is
+ * built here for each hero (AdMatch.tsx shows the one that applies).
  */
-export const eyebrows = {
-  default: `Home renovation in ${AREAS_SHOWN}`,
-  byAdGroup: {
-    "full-home": `Full home renovation in ${AREAS_SHOWN}`,
-    "renovation-interior": `Renovation and interior works in ${AREAS_SHOWN}`,
-  } as Record<string, string>,
+const SERVICES: { default: string; byAdGroup: Record<string, string> } = {
+  default: "Home renovation",
+  byAdGroup: { "full-home": "Full home renovation", "renovation-interior": "Renovation and interior works" },
 };
 
+export type MatchedLine = { default: string; byAdGroup: Record<string, string> };
+
+/** One line per ad group, from a sentence about the service. */
+export function matched(sentence: (service: string) => string): MatchedLine {
+  return {
+    default: sentence(SERVICES.default),
+    byAdGroup: Object.fromEntries(Object.entries(SERVICES.byAdGroup).map(([k, v]) => [k, sentence(v)])),
+  };
+}
+
+/**
+ * 1. The hero (December 2026, the client's second brief): Rembayung first, as the page's title. A
+ * question many visitors from Kuala Lumpur can answer with a picture in their head, then the answer,
+ * then what that means for them, matched to the ad. One button to the form and one to the work.
+ *
+ * Only what the case study states: ROUANG designed the interior (content/projects/rembayung.md,
+ * scope "Interior design"). Nothing says ROUANG built or fitted it out (the role "Design & Fit-Out"
+ * awaits confirmation, docs/CONFIRMATIONS.md), and the restaurant's founder is not named: on a paid
+ * page his name would read as an endorsement, which no one has given. Shown only while Rembayung is
+ * visible here (a draft is not, in production); otherwise the hero is the green, with the promise as
+ * its title.
+ */
 export const heroB = {
+  lead: "Ever wondered who designed Rembayung’s interior?",
+  /** Faded up a moment after the question (landing-b.css), at once with reduced motion. */
+  follow: "We did.",
+  /** The promise, in the company's own order (process steps 2 to 5), not "before any work" (the design stage is paid work) and not "priced". */
+  promise: matched((service) => `${service} in ${AREAS_SHOWN}: see your home designed and quoted before construction begins, then built by one company.`),
   /**
-   * The promise, in the company's own order (process steps 2 to 5): the design, then the quotation
-   * for the works, then construction. Not "before any work" (the design stage is paid work) and not
-   * "priced" (a quotation, not a price that cannot change).
+   * The picture with the restaurant's name on its pavilion, so it is known at a glance: the case
+   * study's hero, cropped clear of a stepladder and a carton at its right edge. Edge to edge on a
+   * wide screen, with the words over its darker left side; on a phone a band at the top, the
+   * pavilion in it, and the words under it.
    */
-  lead: "See your home designed and quoted before construction begins.",
-  /** One company, as the profile has it ("design and construction together"); not "one team", which no source confirms. */
-  follow: "Designed and built by one company.",
-  /** The form's first question, asked in the hero: one tap answers it and opens the form at the next. */
-  question: "What are you planning?",
-  /** The film is Ampang's, shown only while that project is visible here (getProjects()). */
-  filmProject: "ampang",
+  picture: { project: "rembayung", photo: "rembayung-pavilion-hall-hero", focus: "62% 50%", focusNarrow: "57% 62%" },
+  action: "Discuss your project",
+  secondary: "See our work",
+  /** Without Rembayung: the promise as the title, on the green. "One company", as the profile has it; not "one team", which no source confirms. */
+  fallback: {
+    lead: "See your home designed and quoted before construction begins.",
+    follow: "Designed and built by one company.",
+    line: matched((service) => `${service} in ${AREAS_SHOWN}.`),
+  },
 };
 
 /**
- * Three short facts about the company: under the hero's buttons on a wide screen, and in a slim
- * strip directly under the hero on a phone. Each part only while its fact stands: the CIDB number
- * (no grade, which is not known); the co-founder's experience as people.ts gives it ("more than 13
- * years of experience in architectural design, project coordination and construction delivery"),
- * shortened without dropping its construction half, never "architect" (a protected title) and not
- * "architectural design", which on a sales page would read as a service ROUANG offers; and the paid
- * design stage (process step 2, after the first discussion), said here because a visitor who
- * answers in the hero goes straight to the form, past every other mention of it. The areas are the
- * eyebrow's.
+ * Three short facts about the company, under the hero's buttons. Each only while its fact stands: the
+ * CIDB number (no grade, which is not known); the co-founder's experience as people.ts gives it
+ * ("more than 13 years of experience in architectural design, project coordination and construction
+ * delivery"), shortened without dropping its construction half, never "architect" (a protected
+ * title) and not "architectural design", which on a sales page would read as a service ROUANG
+ * offers; and the paid design stage (process step 2, after the first discussion).
  */
 export function trustLine(): string[] {
   return [
@@ -86,71 +111,248 @@ export function trustLine(): string[] {
 }
 
 /**
- * 01. The idea the page is built on, and how a project runs: the quotation follows a developed
- * design. The three points are the company's own stages, so the page tells them once, here, with
- * the profile's six steps under them in small print.
+ * 2. What are you planning? The form's first question, straight after the hero, as four large
+ * choices. A tap keeps the answer (the form opens at its next question whenever the visitor gets
+ * there) and offers two ways on: the next question now, or the work first, opened at the project
+ * nearest the answer. The answers and their order are config/enquiry.ts's (leadProjectTypes).
+ */
+export const planB = {
+  lead: "What are you planning?",
+  follow: "One tap starts your enquiry.",
+  /** Under each answer: what it covers, in the visitor's terms, claiming nothing about past work. */
+  notes: {
+    "Full home renovation": "The whole house, reworked inside and out.",
+    "Renovation and interior works": "Selected rooms, or the interiors throughout.",
+    "New build": "A new house, from the first design.",
+    "Not sure yet": "Tell us what you have in mind.",
+  } as Record<string, string>,
+  /** After a tap, in a polite live region: the answer, then this. */
+  kept: "Kept as the first answer of your enquiry.",
+  next: "Continue my enquiry",
+  explore: "See our work first",
+  /**
+   * The project the work section opens at after each answer. Seri Wirani is a renovation and
+   * extension of a whole house; Ampang's work is its interiors. For a new build, Kota Warisan: not a
+   * new build itself (a refurbishment and extension), but a whole house designed room by room, which
+   * is where a new build starts; the button says only "See our work first", never "similar".
+   */
+  showFirst: {
+    "Full home renovation": "seri-wirani-bangi",
+    "Renovation and interior works": "ampang",
+    "New build": "kota-warisan-sepang",
+    "Not sure yet": "ampang",
+  } as Record<string, string>,
+};
+
+/**
+ * 3. Work: four projects to explore without leaving the page, one at a time (tabs held at the top
+ * of the screen while the visitor is in the section), each with what stands out in it, a strip of
+ * its pictures and footage, a button to the form and one on to the next project. The homes first,
+ * the finished one at their head; Rembayung last, the restaurant the hero began with. Every picture
+ * goes through projectImage() or the project's own loops, so a project that is not visible here (a
+ * draft in production) takes its tab with it. Renders always carry "Design proposal" on the picture;
+ * footage is always real.
+ *
+ * The points are the case studies' own (materials, concept, challenges, standfirsts), shortened;
+ * nothing here is new.
+ */
+export type SlidePick = { photo: string; focus?: string; room: string } | { loop: number; room: string };
+
+export type WorkPick = {
+  project: string;
+  /** On the panel, after the place and the role: where the project stands. */
+  status: string;
+  /** Under the name on the tab, where it differs from the status. */
+  note?: string;
+  /** The project's scope (what the case study confirms) in place of its role, where the role is unconfirmed. */
+  scopeOnly?: boolean;
+  points: { title: string; body: string }[];
+  slides: SlidePick[];
+  /** The project's full film (its `reel`), played in the panel on request. */
+  reel?: boolean;
+};
+
+export const workB = {
+  lead: "Explore our work.",
+  follow: "From the first drawing to the finished room.",
+  /** The tabs' name, for a screen reader. */
+  tabsLabel: "Projects",
+  action: "Discuss a project like this",
+  /** "Next: Seri Wirani". */
+  next: "Next",
+  projects: [
+    {
+      project: "ampang",
+      status: "Completed",
+      points: [
+        { title: "Arches throughout.", body: "Arched, black-framed doors and openings, from the front door to the dressing room." },
+        { title: "Black, brass and marble.", body: "Black joinery with turned brass handles, a black and white marble inlay in the foyer, veined marble in the kitchen." },
+        { title: "A walk-in wardrobe.", body: "A fluted, lit island under a crystal chandelier, and a red velvet seat in an arched recess." },
+      ],
+      slides: [
+        { photo: "ampang-8070", room: "Kitchen" },
+        { loop: 0, room: "Living room" },
+        { photo: "ampang-8040", room: "Dining room" },
+        { photo: "ampang-powder-room", room: "Powder room" },
+        { loop: 1, room: "Walk-in wardrobe" },
+        { photo: "ampang-8449", room: "Master bedroom" },
+        { loop: 2, room: "Dressing alcove" },
+        { photo: "ampang-8525", room: "Master bathroom" },
+        { photo: "ampang-arched-doors", room: "Arched doors" },
+        { photo: "ampang-velvet-seat", room: "Velvet seat" },
+        { photo: "ampang-7679", room: "Facade" },
+      ],
+      reel: true,
+    },
+    {
+      project: "seri-wirani-bangi",
+      status: "Under construction",
+      points: [
+        { title: "Privacy, with daylight.", body: "A recessed glass-block feature in warm timber lets filtered light into the street front." },
+        { title: "An extension that fits.", body: "New canopies, openings and screens only at selected points, so the pitched roof stays legible." },
+        { title: "Shade from the sun.", body: "Deep overhangs, slatted screens and planted edges shade the walls." },
+      ],
+      slides: [
+        { photo: "seri-wirani-ext-02", room: "From the street corner" },
+        { loop: 1, room: "On site: the extension’s structure" },
+        { photo: "seri-wirani-int-07", room: "Dining room" },
+        { photo: "seri-wirani-int-10", room: "Living room and stair" },
+        { loop: 0, room: "On site: new openings" },
+        { photo: "seri-wirani-ext-07", room: "Glass-block screen" },
+        { photo: "seri-wirani-ext-06", room: "Garden side" },
+        { loop: 2, room: "On site: inside, during the works" },
+        { photo: "seri-wirani-int-11", room: "Kitchen" },
+      ],
+    },
+    {
+      project: "kota-warisan-sepang",
+      status: "Design proposal",
+      points: [
+        // "{n}" is the number of visualisations the case study holds.
+        { title: "Every room, visualised.", body: "The house inside and out in {n} visualisations, room by room." },
+        { title: "White walls and arches.", body: "Mouldings and arches give the pale rooms their structure, with fine black frames at doors and windows." },
+        { title: "Timber and pale stone.", body: "Timber floors through the shared rooms and the master suite; pale stone on the kitchen backsplash and island." },
+      ],
+      slides: [
+        { photo: "kota-warisan-front", room: "The front of the house" },
+        { photo: "kota-warisan-living-03", room: "Living room" },
+        { photo: "kota-warisan-dining-02", room: "Dining room" },
+        { photo: "kota-warisan-kitchen-02", room: "Kitchen" },
+        { photo: "kota-warisan-family-hall-01", room: "Family hall" },
+        { photo: "kota-warisan-master-bedroom-02", room: "Master bedroom" },
+        { photo: "kota-warisan-wardrobe-02", room: "Wardrobe" },
+        { photo: "kota-warisan-master-bathroom-03", room: "Master bathroom" },
+        { photo: "kota-warisan-corridor-01", room: "Corridor" },
+      ],
+    },
+    {
+      // The restaurant the hero begins with. Its scope, not its role ("Design & Fit-Out", unconfirmed).
+      project: "rembayung",
+      status: "Opened January 2026",
+      note: "Restaurant",
+      scopeOnly: true,
+      points: [
+        { title: "One hall, many rooms.", body: "Slatted timber screens, open frames and booths divide one tall hall into smaller dining rooms and bays." },
+        { title: "Batik throughout.", body: "Laid over timber frames overhead, set into the screens and folded on open shelves." },
+        { title: "Timber, rattan and terracotta.", body: "Timber, cane and bentwood furniture and woven rattan pendants, over terracotta tiles and polished concrete." },
+      ],
+      slides: [
+        { photo: "rembayung-long-hall", room: "The long hall" },
+        { loop: 1, room: "The planted banquette" },
+        { photo: "rembayung-a-frame-ceiling", room: "The timber-lined roof" },
+        { loop: 0, room: "Rattan, timber and batik" },
+        { photo: "rembayung-batik-shelves", room: "Batik on open shelves" },
+        { photo: "rembayung-screen-frames", room: "Screens and pendants" },
+        { photo: "rembayung-upper-dining", room: "Upstairs dining" },
+        { loop: 2, room: "The glazed gable at night" },
+        { photo: "rembayung-batik-frame", room: "Batik overhead" },
+      ],
+    },
+  ] satisfies WorkPick[] as WorkPick[],
+};
+
+/**
+ * 4. How a project runs: the idea the page is built on (the quotation follows a developed design),
+ * the company's own stages, and the two founders. The three points are the company's own stages, so
+ * the page tells them once, here, with the profile's six steps under them in small print.
  *
  * Nothing here promises a cost: the visitor sees the quotation for the design before construction
  * starts, not a price that cannot change. The contrast is put as a condition ("a quotation made from
  * a rough sketch…"), not as a claim about what other firms usually do, which no source supports; and
  * nothing says a client who pays for the design is then free not to build, which is not confirmed.
+ * No testimonials: none has been supplied with the client's consent (docs/CONFIRMATIONS.md).
  */
-export const difference = {
-  label: "The difference",
+export const howB = {
   lead: "A quotation from a design,",
   follow: "not a sketch.",
   /** The other way, as a condition and naming no one: the section's lead, under its title. */
   usual: "A quotation made from a rough sketch leaves the design to be settled as the works go on.",
-  ours: {
-    label: "With ROUANG",
-    // Process steps 2 to 6 (config/process-steps.json).
-    points: [
-      // The profile's words (process step 3: the concept developed into a full design), not a list
-      // of what the design covers, which no source gives.
-      { title: "Design first.", body: "Your home is designed in a paid design stage and developed with you into a full design before anything is built." },
-      { title: "A quotation from that design.", body: "You see what will be built, and its quotation, before construction starts." },
-      { title: "One company sees it through.", body: "ROUANG manages the construction of your design, through to handover." },
-    ],
-  },
+  /** For a screen reader: names the three points. */
+  pointsLabel: "How a project runs with ROUANG",
+  // Process steps 2 to 6 (config/process-steps.json).
+  points: [
+    // The profile's words (process step 3: the concept developed into a full design), not a list
+    // of what the design covers, which no source gives.
+    { title: "Design first.", body: "Your home is designed in a paid design stage and developed with you into a full design before anything is built." },
+    { title: "A quotation from that design.", body: "You see what will be built, and its quotation, before construction starts." },
+    { title: "One company sees it through.", body: "ROUANG manages the construction of your design, through to handover." },
+  ],
   sixSteps: "In six steps:",
+  /**
+   * The founders, as people.ts gives them: the role, and one line condensed from the biography
+   * without adding to it (Zhafiri's without "architectural design", as in the hero's facts).
+   */
+  founders: {
+    title: "The people behind ROUANG.",
+    lines: {
+      "Zhafiri Zainol": "More than 13 years in design, project coordination and construction delivery.",
+      "Shaidee Hafizi Khalid": "Experience across design and construction, business development and client management.",
+    } as Record<string, string>,
+  },
+  action: "Discuss your project",
 } as const;
 
-/**
- * 02. Work: a swipeable strip of ROUANG's homes, in this order. Ampang's real photographs and
- * footage first (its role, interior design, on every caption, with what the frame shows), then the
- * two design proposals, each picture labelled "Design proposal". It opens on the arched doors, the
- * house's signature and its sharpest picture, with a loop second, so the first swipe brings movement.
- * Every picture goes through projectImage() or the project's own loops, so a project that is not
- * visible here (a draft in production) takes its slides with it.
- */
-export type SlidePick = { project: string; photo: string; focus?: string; room?: string } | { project: string; loop: number; room?: string };
-
-export const workB = {
-  label: "Work",
-  lead: "Homes we have worked on.",
-  /** The one-line subtitle, true to what the strip holds. */
-  follow: (real: boolean, proposals: boolean) =>
-    real && proposals ? "Finished rooms and design proposals." : proposals ? "Design proposals." : "Finished rooms.",
-  slides: ([
-    { project: "ampang", photo: "ampang-arched-doors", room: "Arched doors" },
-    { project: "ampang", loop: 0, room: "Living room" },
-    { project: "ampang", loop: 1, room: "Walk-in wardrobe" },
-    { project: "ampang", photo: "ampang-powder-room", room: "Powder room" },
-    { project: "ampang", loop: 2, room: "Dressing alcove" },
-    { project: "ampang", photo: "ampang-velvet-seat", room: "Velvet seat" },
-    { project: "seri-wirani-bangi", photo: "seri-wirani-kitchen", focus: "55% 50%" },
-    { project: "seri-wirani-bangi", photo: "seri-wirani-dining-kitchen", focus: "50% 50%" },
-    { project: "kota-warisan-sepang", photo: "kota-warisan-guest-room", focus: "46% 50%" },
-    { project: "kota-warisan-sepang", photo: "kota-warisan-guest-dressing", focus: "50% 50%" },
-  ] satisfies SlidePick[]) as SlidePick[],
-};
-
-/** 03. The enquiry: one question per screen. */
+/** 6. The enquiry: one question per screen, the page's last section. */
 export const enquiryB = {
-  label: "Enquiry",
   lead: "Tell us about your home.",
   follow: "Six quick questions.",
   intro: "We’ll reply to arrange a first conversation.",
+  /**
+   * How the form sends. "whatsapp" (December 2026, the client's instruction, for now): the last
+   * button opens WhatsApp with every answer written into the message, to the studio's number
+   * (studio.ts); nothing is stored on the server. "server": the enquiry is stored and notified
+   * (lib/enquiry/action.ts). Without a WhatsApp number the form falls back to the server.
+   */
+  sendBy: "whatsapp" as "whatsapp" | "server",
+  /** The form's WhatsApp hand-off (StepForm, WhatsAppSend). */
+  whatsappSend: {
+    action: "Send on WhatsApp",
+    greeting: "Hello ROUANG, I’d like to discuss my project.",
+    labels: {
+      projectType: "Project",
+      budget: "Budget",
+      timeline: "Start",
+      propertyType: "Property",
+      location: "Area",
+      name: "Name",
+      phone: "Phone",
+      email: "Email",
+      details: "Notes",
+    },
+    privacy: {
+      en: "Your answers open in WhatsApp as a message to ROUANG. Nothing is sent until you press send there.",
+      ms: "Jawapan anda dibuka dalam WhatsApp sebagai mesej kepada ROUANG. Tiada apa-apa dihantar sehingga anda menekan butang hantar di sana.",
+    },
+    done: {
+      title: "Your message is ready in WhatsApp.",
+      body: "Press send in WhatsApp and it reaches ROUANG. We’ll reply there to arrange a first conversation. If WhatsApp did not open, open it here.",
+      again: "Open WhatsApp",
+      edit: "Change my answers",
+    },
+  },
+  /** Beside the form, once the number is confirmed (studio.ts): counted as whatsapp_click. */
+  whatsapp: "Rather write it yourself? Message us on WhatsApp.",
+  whatsappAction: "Message us on WhatsApp",
 } as const;
 
 /** The form's questions, in order. The answers and their lists are config/enquiry.ts's. */
@@ -168,9 +370,8 @@ export const questionsCopy = {
 } as const;
 export type QuestionsCopy = typeof questionsCopy;
 
-/** 04. Four short answers before the visitor enquires (the areas answer only while studio.ts confirms them). */
+/** 5. Four short answers just before the form (the areas answer only while studio.ts confirms them). */
 export const faqB = {
-  label: "Questions",
   title: "Before you enquire",
   items: [
     {
@@ -196,8 +397,3 @@ export const faqB = {
   ] satisfies Line<{ q: string; a: string }>[],
 };
 
-export const closeB = {
-  lead: "Ready to see your home designed?",
-  follow: "Start with one question.",
-  action: "Discuss your project",
-} as const;

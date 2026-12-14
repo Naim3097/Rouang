@@ -110,10 +110,10 @@ export function Gallery({ slides, label, children }: { slides: Slide[]; label: s
       <div className="lpb-gallery-controls page-x">
         <div className="flex gap-2">
           <button type="button" onClick={() => move(-1)} disabled={edge.start} aria-label="Previous pictures" className="lpb-arrow">
-            <Arrow flip />
+            <Chevron flip />
           </button>
           <button type="button" onClick={() => move(1)} disabled={edge.end} aria-label="Next pictures" className="lpb-arrow">
-            <Arrow />
+            <Chevron />
           </button>
         </div>
         {/* The link onwards (a server-rendered Link), at the other end of the row. */}
@@ -123,10 +123,10 @@ export function Gallery({ slides, label, children }: { slides: Slide[]; label: s
   );
 }
 
-function Arrow({ flip = false }: { flip?: boolean }) {
+function Chevron({ flip = false }: { flip?: boolean }) {
   return (
     <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" className={flip ? "-scale-x-100" : undefined}>
-      <path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.25" />
+      <path d="M8 4.5l5.5 5.5L8 15.5" fill="none" stroke="currentColor" strokeWidth="1.25" />
     </svg>
   );
 }

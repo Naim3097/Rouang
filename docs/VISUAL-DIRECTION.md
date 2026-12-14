@@ -625,6 +625,57 @@ needs. The rooms still come up over each other as cards (round 12).
   removed. Black bands baked into seven renders are cut away from the originals first, and a crop's
   `focus` keeps each bath and roofline in its frame.
 
+## 14 Dec 2026: the landing page, rebuilt as one journey
+
+The client's two briefs that day: the landing page (/home-renovation-klang-valley) was not
+impactful enough; feature Rembayung ("Ever wondered who's behind Rembayung's interior design?");
+show the projects on the page, explorable without leaving it; put "What are you planning?" straight
+after the hero; never make a visitor scroll back up to change project; calls to action throughout;
+and no AI clichés (labels over headings, arrows, underlined links, emojis). Conversion before looks.
+
+The order, each step earning the next:
+
+1. **Hero: Rembayung.** The title is the question, "Ever wondered who designed Rembayung's
+   interior?", and its answer, "We did.", fades up a moment later. Under it the promise, with the
+   service the ad named (?ag=, AdMatch.tsx): "Home renovation in Kuala Lumpur and Selangor: see your
+   home designed and quoted before construction begins, then built by one company." Two buttons
+   (Discuss your project; See our work) and the three facts. The picture is the pavilion with the
+   restaurant's name (the case study's hero crop, clear of a stepladder): on a wide screen it fills
+   the right 72% of the hero, top to bottom, fading into Chinese Black under the words, so the name
+   is never under them; on a phone it is a band at the top and the words follow. It is the page's
+   LCP at every size checked. Only "interior design"; the founder is not named.
+2. **What are you planning?** The form's first question as four cards, each with a line on what it
+   covers. A tap marks the card and keeps the answer, and does not move the page; two buttons appear:
+   Continue my enquiry (the form, at its second question) and See our work first (the work, opened at
+   the project nearest the answer: Seri Wirani for a full renovation, Ampang for interiors or not
+   sure, Kota Warisan for a new build, as a whole house designed room by room).
+3. **Explore our work.** Four projects in tabs: Ampang, Seri Wirani, Kota Warisan, then Rembayung.
+   The row of tabs sticks to the top of the screen while any project is in view, under the header
+   (or at the very top while a phone's header is away); choosing a tab deep in a project brings the
+   new one's top under the row. Each project ends with "Discuss a project like this" and the next
+   project's name, which opens it at its top. Pictures first, then the standfirst and three points,
+   then Ampang's full film.
+4. **How it works.** "A quotation from a design, not a sketch", the three stages, the six steps in
+   small print, then the two founders with their portraits, role and one line each, and a button.
+5. **Before you enquire.** The four questions, now just before the form.
+6. **The form**, sent by WhatsApp for now (the client's instruction, 14 Dec): after the six
+   questions, "Send on WhatsApp" opens WhatsApp to the studio's number with every answer written
+   into the message (project, budget, start, property, area, name, phone, email, notes, each on its
+   own line); the card then says the message is ready, with Open WhatsApp and Change my answers.
+   A WhatsApp button beside it (under it on a phone) is for writing the message yourself.
+   `enquiryB.sendBy` in config/landing-b.ts switches back to the server. The closing panel is
+   gone: the page ends on the form.
+
+Navigation: on a wide screen the header carries the page's own sections (Our work, How it works,
+Questions), the one being read set in Medium, beside its button. On a phone the sticky bar keeps a
+way to the form on screen, stepping aside over the four answers and the form.
+
+Removed: the room-by-room Ampang film in the hero (scripts/media/landing-film.cjs can cut it again
+from ROUANG_1.mp4), the Rembayung section (now the hero and the fourth tab), every label over a
+heading (the message-matched eyebrow became the promise line), the 01/02/03 numbers, the arrows (the
+picture strip's buttons are plain chevrons) and the underlined links (the form's inline links are
+set in Medium instead).
+
 ## Motion from real footage
 
 The site's project films are short silent loops cut from real footage of the finished rooms, never

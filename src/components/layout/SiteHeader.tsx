@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Mark, Wordmark } from "@/components/brand/Brand";
+import { LandingSectionNav } from "@/components/landing/LandingSectionNav";
 import { ENQUIRY_ANCHOR, isLandingPath } from "@/lib/landing/routes";
 import type { NavItem } from "@/lib/nav";
 import { MobileMenu } from "./MobileMenu";
@@ -93,7 +94,8 @@ export function SiteHeader({ whatsapp, nav }: { whatsapp: string | null; nav: Na
     };
   }, [pathname]);
 
-  // A paid landing page keeps only the wordmark (still a link home) and one button to its form.
+  // A paid landing page keeps only the wordmark (still a link home), one button to its form and, on a
+  // wide screen, links to its own sections (LandingSectionNav).
   const landing = isLandingPath(pathname);
 
   // Solid background and hide-on-scroll come from the scroll position alone. On a landing page's
@@ -148,6 +150,8 @@ export function SiteHeader({ whatsapp, nav }: { whatsapp: string | null; nav: Na
       ref={ref}
       data-site-header
       data-header-tone={tone ?? undefined}
+      // Read by landing-b.css: the work section's tabs rise to the top of the screen while the header is away.
+      data-hidden={hidden ? "" : undefined}
       onFocusCapture={() => setHidden(false)}
       // With reduced motion the header no longer slides: it goes and comes back at once, and only
       // its colours ease.
@@ -162,6 +166,8 @@ export function SiteHeader({ whatsapp, nav }: { whatsapp: string | null; nav: Na
         </Link>
 
         {landing ? (
+          <div className="flex items-center gap-8 xl:gap-10">
+          <LandingSectionNav />
           <a
             href={`#${ENQUIRY_ANCHOR}`}
             data-cta-location="header"
@@ -172,6 +178,7 @@ export function SiteHeader({ whatsapp, nav }: { whatsapp: string | null; nav: Na
             <span className="whitespace-nowrap">Discuss your project</span>
             <Mark className="hidden h-5 w-5 sm:block" />
           </a>
+          </div>
         ) : (
           <>
           <nav aria-label="Primary" className="hidden lg:block">

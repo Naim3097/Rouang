@@ -9,7 +9,9 @@ import { GOOGLE_ADS, hasAdsConsent } from "./ads";
  * - form_start {location, variant}: the first answer in the form;
  * - form_step {step, location, variant}: the form moved to a step;
  * - generate_lead {variant, budget_band, project_type}: only once the server confirms the enquiry
- *   was stored (or, without a database, that the notification was accepted);
+ *   was stored (or, without a database, that the notification was accepted); while the form sends
+ *   by WhatsApp (config/landing-b.ts, enquiryB.sendBy), once the answers pass and WhatsApp is
+ *   opened with them, with method "whatsapp": the message itself is sent in WhatsApp, unseen here;
  * - whatsapp_click {location}: direct-contact intent, never a lead.
  *
  * Parameters are option values and places on the page only: never a name, a number or an address.

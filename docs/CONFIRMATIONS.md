@@ -247,6 +247,32 @@ current description of the business. It settled the following, which the site no
 - **Consent.** Confirm the owners agree to their finished living room being shown. Neither photo
   shows a name or an address.
 
+### The landing page (14 Dec 2026)
+
+- **Rembayung as the page's opening.** The paid page opens on Rembayung: "Ever wondered who
+  designed Rembayung's interior? We did.", over the picture of its pavilion with the restaurant's
+  name, and Rembayung is the fourth project to explore. It says only that ROUANG designed the
+  interior. Please confirm the restaurant is happy to be named and pictured on an advertising page.
+  Its founder is deliberately not named, so the page implies no endorsement.
+- **Testimonials.** None is shown: none has been supplied with the client's consent. Two or three
+  real ones (the client's words, name or initials as they agree, and the project) would sit under
+  How it works, beside the founders.
+- **Everything shown is still a draft.** Ampang, Seri Wirani, Kota Warisan and Rembayung are all
+  `status: draft`, so in production the hero falls back to the green and the work section does
+  not appear. Publish them before the campaign runs on the production domain.
+- **Enquiries go by WhatsApp for now.** The landing form opens WhatsApp with the answers written
+  in; nothing is stored or emailed by the site. Three consequences:
+  - The Google Ads conversion and generate_lead count the moment WhatsApp is opened with valid
+    answers, not a message actually sent: the page cannot see WhatsApp. Expect a few more
+    conversions than chats; compare with the chats received.
+  - The privacy notice says enquiries are recorded by ROUANG; through WhatsApp they are held in
+    WhatsApp (Meta) and the studio's phone. The landing form says so under its button; the notice
+    itself should gain a line on WhatsApp.
+  - The Contact page's form still posts to the server, which needs SUPABASE_* or RESEND_API_KEY
+    and ENQUIRY_NOTIFY_* set on Vercel to deliver anything.
+- **Ampang's full film plays on the page**, as on the case study: people appear in it briefly, and
+  it opens and closes on the front of the house.
+
 ## 4. Articles (drafts)
 
 - Restaurant decisions: review, and add one or two examples from ROUANG's own work.

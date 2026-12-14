@@ -1,174 +1,260 @@
-import { getImageProps } from "next/image";
-import { Fragment, Suspense } from "react";
+import Image from "next/image";
+import { Fragment, Suspense, type CSSProperties } from "react";
 import { ContactLink } from "@/components/layout/ContactLink";
-import { CtaPanel, RikyuField } from "@/components/ui/RikyuField";
-import { Label, TitlePair } from "@/components/ui/Typography";
+import { Reel } from "@/components/projects/Reel";
+import { ButtonLink, ButtonRing } from "@/components/ui/Button";
+import { RikyuField } from "@/components/ui/RikyuField";
+import { TitlePair } from "@/components/ui/Typography";
 import { leadProjectTypes } from "@/config/enquiry";
 import { landingLines } from "@/config/landing";
-import { closeB, difference, enquiryB, eyebrows, faqB, heroB, questionsCopy, workB, type LandingBVariant } from "@/config/landing-b";
+import { enquiryB, faqB, heroB, howB, planB, questionsCopy, workB, type LandingBVariant } from "@/config/landing-b";
 import { processSteps } from "@/config/process";
 import { studio, telHref, whatsappHref } from "@/config/studio";
+import type { Project } from "@/lib/content";
+import type { Image as ImageData } from "@/lib/content/schema";
 import { TURNSTILE_SITE_KEY } from "@/lib/env";
 import { ENQUIRY_ANCHOR } from "@/lib/landing/routes";
-import { Eyebrow, EyebrowFallback } from "./Eyebrow";
+import { AdMatch, AdMatchFallback } from "./AdMatch";
 import { Gallery, type Slide } from "./Gallery";
-import { HeroChoices } from "./HeroChoices";
-import { HeroFilm } from "./HeroFilm";
-import { HideWhenSent } from "./HideWhenSent";
-import { PHONE_UPRIGHT } from "./motion";
+import { PlanChoices } from "./PlanChoices";
 import { heroPlanAnchor } from "./plan";
 import { StepForm } from "./StepForm";
+import { WorkTabs } from "./WorkTabs";
 
 /*
- * Variant B's sections, in the order of the page (app/home-renovation-klang-valley). Built from the
- * site's own parts (the t-* scale, TitlePair, the Label pill, RikyuField and CtaPanel) on Milky
- * White, its deeper step and Chinese Black. Layout that utilities cannot say is in
- * styles/pages/landing-b.css (lpb-*).
+ * Variant B's sections, in the order of the page (app/home-renovation-klang-valley): the hero
+ * (Rembayung), What are you planning?, the work, how a project runs, the questions and the form.
+ * Built from the site's own parts (the t-* scale, TitlePair, the pill buttons with their ring,
+ * RikyuField) on Milky White, its deeper step and Chinese Black. No labels over the headings, no
+ * arrows and no underlined links: a heading says what the section is, a button what happens next.
+ * Layout that utilities cannot say is in styles/pages/landing-b.css (lpb-*).
+ *
+ * The section anchors (#work, #how, #questions, #enquiry) are the header's in-page links on a wide
+ * screen (lib/landing/routes.ts).
  */
 
 const toEnquiry = `#${ENQUIRY_ANCHOR}`;
-/** One anchor per hero answer, at the top of the enquiry (plan.ts). */
+/** One anchor per answer to "What are you planning?", at the top of the enquiry (plan.ts). */
 const HERO_PLAN_ANCHORS = leadProjectTypes.map((_, i) => heroPlanAnchor(i));
 
-/** The hero's film, as the page hands it over: both cuts and their first frames, and what it shows. */
-export type HeroFilmData = {
-  narrow: { src: string; poster: string; width: number; height: number };
-  wide: { src: string; poster: string; width: number; height: number };
-  /** What the still and the film show (the project's film caption). */
-  alt: string;
-  /** "Ampang · Interior design by ROUANG". */
+/** The hero's picture, as the page hands it over. */
+export type HeroData = {
+  picture: ImageData;
+  /** "Rembayung, Kampung Baru · Interior design by ROUANG". */
   caption: string;
 };
 
-/* ——— 1. Hero ——— */
+function Facts({ trust }: { trust: string[] }) {
+  return trust.length ? (
+    <ul className="lpb-trust t-caption" aria-label="About ROUANG">
+      {trust.map((t) => (
+        <li key={t}>{t}</li>
+      ))}
+    </ul>
+  ) : null;
+}
 
-export function HeroB({ film, trust, variant }: { film: HeroFilmData | null; trust: string[]; variant: LandingBVariant }) {
-  const facts = (className: string) =>
-    trust.length ? (
-      <ul className={`${className} t-caption`} aria-label="About ROUANG">
-        {trust.map((t) => (
-          <li key={t}>{t}</li>
-        ))}
-      </ul>
-    ) : null;
-
-  const copy = (
-    <div className="lpb-hero-copy">
-      <TitlePair
-        as="h1"
-        size="hero"
-        id="lpb-title"
-        className="lpb-hero-title"
-        eyebrow={
-          <Suspense fallback={<EyebrowFallback copy={eyebrows} />}>
-            <Eyebrow copy={eyebrows} />
-          </Suspense>
-        }
-        eyebrowClassName="text-kapur"
-        lead={heroB.lead}
-        follow={heroB.follow}
-        followClassName="text-kapur"
-      />
-      <HeroChoices question={heroB.question} options={leadProjectTypes} variant={variant} tone={film ? "film" : "green"} />
-      {facts("lpb-trust")}
+/** The hero's two buttons. The sticky bar on phones waits until they have scrolled away ([data-sticky-after], StickyCta). */
+function HeroActions() {
+  return (
+    <div className="lpb-hero-actions" data-sticky-after data-cta-location="hero">
+      <ButtonLink href={toEnquiry} variant="light">
+        {heroB.action}
+      </ButtonLink>
+      <ButtonLink href="#work" variant="outline">
+        {heroB.secondary}
+      </ButtonLink>
     </div>
   );
+}
 
-  // Without the film (production while Ampang is unpublished): the words alone on the Rikyū green,
-  // the three facts with them at every size (there is no film to keep clear).
-  if (!film) {
+/* ——— 1. Hero: Rembayung ——— */
+
+export function HeroB({ hero, trust }: { hero: HeroData | null; trust: string[] }) {
+  // Without Rembayung (production while it is unpublished): the promise as the title, on the green.
+  if (!hero) {
     return (
       <RikyuField aria-labelledby="lpb-title" className="lpb-hero lpb-hero-green">
-        <div className="lpb-hero-body page-x">{copy}</div>
+        <div className="lpb-hero-body page-x">
+          <div className="lpb-hero-copy">
+            <TitlePair as="h1" size="hero" id="lpb-title" className="lpb-hero-title" lead={heroB.fallback.lead} follow={heroB.fallback.follow} followClassName="text-kapur" />
+            <p className="lpb-hero-line">
+              <Suspense fallback={<AdMatchFallback copy={heroB.fallback.line} />}>
+                <AdMatch copy={heroB.fallback.line} />
+              </Suspense>
+            </p>
+            <HeroActions />
+            <Facts trust={trust} />
+          </div>
+        </div>
       </RikyuField>
     );
   }
 
-  // The film's first frame is the page's first paint and its LCP: the upright cut's on a phone held
-  // upright, the wide cut's everywhere else, each the film's own size (608 or 1920 wide), served
-  // once in a modern format at that size. One file per cut and no width list: a list would tell the
-  // browser the file is wider than it is (the optimiser never enlarges), and the browser would then
-  // count the still as a small, enlarged image, so the film's first frame, seconds later, would
-  // become the page's LCP. Sized and framed by landing-b.css (.lpb-hero-media).
-  const narrow = getImageProps({ src: film.narrow.poster, alt: "", width: film.narrow.width, height: film.narrow.height, quality: 78 }).props;
-  const wide = getImageProps({ src: film.wide.poster, alt: "", width: film.wide.width, height: film.wide.height, quality: 78 }).props;
+  // The picture is the page's first paint and its LCP: loaded at once and first. Framed by
+  // landing-b.css: edge to edge behind the words on a wide screen, a band over the words on a phone,
+  // each with its own focus (the pavilion and its name always in frame).
+  const focus = { "--focus": heroB.picture.focus, "--focus-narrow": heroB.picture.focusNarrow } as CSSProperties;
+  return (
+    <section data-tone="dark" aria-labelledby="lpb-title" className="lpb-hero">
+      <div className="lpb-hero-picture" style={focus}>
+        <Image src={hero.picture.src} alt={hero.picture.alt} fill sizes="100vw" quality={85} loading="eager" fetchPriority="high" className="lpb-hero-media" />
+        <div className="lpb-scrim" aria-hidden="true" />
+      </div>
+      <div className="lpb-hero-body page-x">
+        <div className="lpb-hero-copy">
+          {/* The question, then its answer a moment later (landing-b.css, .lpb-did). */}
+          <TitlePair
+            as="h1"
+            size="hero"
+            id="lpb-title"
+            className="lpb-hero-title"
+            lead={heroB.lead}
+            follow={<span className="lpb-did">{heroB.follow}</span>}
+            followClassName="text-kapur"
+          />
+          <p className="lpb-hero-line">
+            <Suspense fallback={<AdMatchFallback copy={heroB.promise} />}>
+              <AdMatch copy={heroB.promise} />
+            </Suspense>
+          </p>
+          <HeroActions />
+          <Facts trust={trust} />
+        </div>
+      </div>
+      {/* After the words, so it is read after them: at the foot of the picture on a wide screen and
+          over the band's foot on a phone. */}
+      <p className="lpb-hero-caption t-caption">{hero.caption}</p>
+    </section>
+  );
+}
 
+/* ——— 2. What are you planning? ——— */
+
+export function PlanB({ variant }: { variant: LandingBVariant }) {
+  return (
+    <section id="plan" data-tone="light" className="bg-kapur text-ink" aria-labelledby="lpb-plan-title">
+      <div className="page-x lpb-plan-y">
+        <TitlePair id="lpb-plan-title" lead={planB.lead} follow={planB.follow} />
+        <PlanChoices
+          options={leadProjectTypes}
+          notes={planB.notes}
+          kept={planB.kept}
+          next={planB.next}
+          explore={planB.explore}
+          exploreHref="#work"
+          labelledBy="lpb-plan-title"
+          variant={variant}
+        />
+      </div>
+    </section>
+  );
+}
+
+/* ——— 3. Work ——— */
+
+/** One project in the work section, as the page hands it over. */
+export type WorkPanel = {
+  slug: string;
+  title: string;
+  /** "Completed", "Under construction", "Design proposal", "Opened January 2026". */
+  status: string;
+  /** Under the name on the tab. */
+  note: string;
+  /** "Bangi, Selangor · Design & Construction". */
+  meta: string;
+  lead: string;
+  points: { title: string; body: string }[];
+  slides: Slide[];
+  reel: NonNullable<Project["reel"]> | null;
+};
+
+function Panel({ p }: { p: WorkPanel }) {
   return (
     <>
-      <section data-tone="dark" aria-labelledby="lpb-title" className="lpb-hero">
-        <picture>
-          <source media={PHONE_UPRIGHT} srcSet={narrow.src} width={film.narrow.width} height={film.narrow.height} />
-          <img
-            src={wide.src}
-            width={film.wide.width}
-            height={film.wide.height}
-            alt={film.alt}
-            fetchPriority="high"
-            loading="eager"
-            decoding="async"
-            className="lpb-hero-media"
-          />
-        </picture>
-        <div className="lpb-scrim" aria-hidden="true" />
-        <div className="lpb-hero-body page-x">{copy}</div>
-        {/* After the words, so the caption and the film's pause control come after the buttons when
-            read or tabbed through: below them on a wide screen. On a phone held upright they sit at
-            the foot of the film, above the words, and coming after the answers is still intended:
-            the answers are the page's first step, the caption and the control supplementary. */}
-        <HeroFilm narrow={film.narrow.src} wide={film.wide.src} caption={film.caption} />
-      </section>
-      {/* On a phone the three facts leave the hero, which keeps the room clear, for a slim strip
-          directly under it (landing-b.css); the copy inside the hero is then not displayed, so a
-          screen reader meets the list once. On a narrow phone held sideways the film's caption is
-          shown here too, as the strip's first line (the film has no room for it beside the answers);
-          a screen reader reads it in the hero, as everywhere else. */}
-      <div data-tone="dark" className="lpb-trust-strip page-x">
-        <p aria-hidden="true" className="lpb-strip-caption t-caption">
-          {film.caption}
+      <div className="page-x">
+        <h3 className="t-headline">{p.title}</h3>
+        <p className="t-meta mt-3 text-mouse">
+          {p.meta} · {p.status}
         </p>
-        {facts("lpb-trust-list")}
       </div>
+      <Gallery slides={p.slides} label={`${p.title}: pictures`} />
+      <div className="page-x lpb-panel-text">
+        <div className="page-grid gap-y-8">
+          <p className="col-span-12 max-w-[32rem] text-kapur/75 lg:col-span-5">{p.lead}</p>
+          <ul className="lpb-work-points col-span-12 lg:col-span-6 lg:col-start-7">
+            {p.points.map((pt) => (
+              <li key={pt.title}>
+                <strong className="font-normal text-kapur">{pt.title}</strong> <span className="text-kapur/70">{pt.body}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      {/* The project's full film, with its sound, played here on request (nothing loads until then). */}
+      {p.reel ? (
+        <div className="page-x mt-12 lg:mt-16">
+          <Reel src={p.reel.src} av1={p.reel.av1} poster={p.reel.poster} width={p.reel.width} height={p.reel.height} seconds={p.reel.seconds} title={p.reel.title} />
+        </div>
+      ) : null}
     </>
   );
 }
 
-/* ——— 2. A quotation from a design, not a guess ——— */
-
-export function Difference() {
+export function WorkB({ panels }: { panels: WorkPanel[] }) {
+  if (!panels.length) return null;
   return (
-    <section data-tone="light" className="bg-kapur text-ink" aria-labelledby="lpb-difference-title">
+    <section id="work" data-tone="dark" className="bg-ink text-kapur" aria-labelledby="lpb-work-title">
+      <div className="lpb-work-y">
+        <div className="page-x">
+          <TitlePair id="lpb-work-title" lead={workB.lead} follow={workB.follow} />
+        </div>
+        {/* One project at a time, explored here: no link out to the case studies, as the page asks one thing. */}
+        <WorkTabs
+          label={workB.tabsLabel}
+          tabs={panels.map((p) => ({ id: p.slug, title: p.title, note: p.note }))}
+          panels={panels.map((p) => (
+            <Panel key={p.slug} p={p} />
+          ))}
+          prefer={planB.showFirst}
+          action={workB.action}
+          actionHref={toEnquiry}
+          next={workB.next}
+        />
+      </div>
+    </section>
+  );
+}
+
+/* ——— 4. How a project runs, and who runs it ——— */
+
+/** A founder, as the page hands them over: people.ts's name and role, the line, the portrait. */
+export type FounderCard = { name: string; role: string; line: string; portrait: (ImageData & { focus: string }) | null };
+
+export function HowB({ founders }: { founders: FounderCard[] }) {
+  return (
+    <section id="how" data-tone="light" className="bg-kapur text-ink" aria-labelledby="lpb-how-title">
       <div className="page-x section-y">
         <div className="page-grid gap-y-5 lg:gap-y-8">
           <div className="col-span-12 lg:col-span-6">
-            <Label pill className="text-ink-muted">
-              {difference.label}
-            </Label>
-            <TitlePair id="lpb-difference-title" lead={difference.lead} follow={difference.follow} className="mt-6" />
+            <TitlePair id="lpb-how-title" lead={howB.lead} follow={howB.follow} />
           </div>
           {/* The other way, said once, as a condition and quietly: the title's lead on a phone, beside
               it on a wide screen. */}
-          <p className="col-span-12 max-w-[30rem] text-ink-soft lg:col-span-5 lg:col-start-8 lg:self-end">{difference.usual}</p>
+          <p className="col-span-12 max-w-[30rem] text-ink-soft lg:col-span-5 lg:col-start-8 lg:self-end">{howB.usual}</p>
         </div>
-        {/* Names the list; on a phone only for a screen reader, where the title already says it and
-            one caps label (the pill) is enough. */}
-        <p id="lpb-ours" className="t-label mt-14 text-ink-muted max-md:sr-only sm:mt-16">
-          {difference.ours.label}
-        </p>
-        <ol className="lpb-points" aria-labelledby="lpb-ours">
-          {difference.ours.points.map((p, i) => (
+        <ul className="lpb-points" aria-label={howB.pointsLabel}>
+          {howB.points.map((p) => (
             <li key={p.title}>
-              <span className="t-label tabular-nums text-ink-muted" aria-hidden="true">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <h3 className="t-title mt-4">{p.title}</h3>
+              <h3 className="t-title">{p.title}</h3>
               <p className="mt-2 max-w-[24rem] text-ink-soft">{p.body}</p>
             </li>
           ))}
-        </ol>
+        </ul>
         {/* The company's six steps (config/process.ts, confirmed ones only in production), in small print. */}
         {processSteps.length ? (
-          <p className="t-caption mt-8 max-w-[56rem] text-ink-muted lpb-balance sm:mt-12">
-            {difference.sixSteps}{" "}
+          <p className="t-caption mt-8 max-w-[56rem] text-ink-muted lpb-balance sm:mt-10">
+            {howB.sixSteps}{" "}
             {/* Each step kept whole on its line; the lines break between them, after the dot. */}
             {processSteps.map((s, i) => (
               <Fragment key={s.title}>
@@ -181,91 +267,56 @@ export function Difference() {
             ))}
           </p>
         ) : null}
-      </div>
-    </section>
-  );
-}
-
-/* ——— 3. Work ——— */
-
-export function WorkB({ slides, real, proposals }: { slides: Slide[]; real: boolean; proposals: boolean }) {
-  if (!slides.length) return null;
-  return (
-    <section id="work" data-tone="dark" className="bg-ink text-kapur" aria-labelledby="lpb-work-title">
-      <div className="lpb-work-y">
-        <div className="page-x">
-          <Label pill className="text-mouse">
-            {workB.label}
-          </Label>
-          <TitlePair id="lpb-work-title" lead={workB.lead} follow={workB.follow(real, proposals)} className="mt-6" />
-        </div>
-        {/* No link out to the projects: the page asks one thing, and the strip already shows the work. */}
-        <Gallery slides={slides} label={workB.lead.replace(/\.$/, "")} />
-      </div>
-    </section>
-  );
-}
-
-/* ——— 4. Enquiry ——— */
-
-export function EnquiryB({ variant }: { variant: LandingBVariant }) {
-  const wa = whatsappHref("Hello ROUANG, I'd like to talk about renovating my home.");
-  return (
-    <section id={ENQUIRY_ANCHOR} data-tone="light" className="bg-kapur-deep text-ink" aria-labelledby="lpb-enquiry-title">
-      {/* Where the hero's answers lead before the page's script has run (HeroChoices): the browser
-          jumps here as it would to #enquiry, and the form, once running, reads which answer it was
-          from the address (StepForm). */}
-      {HERO_PLAN_ANCHORS.map((id) => (
-        <span key={id} id={id} aria-hidden="true" className="block h-0" />
-      ))}
-      <div className="page-x lpb-enquiry-y">
-        <div className="page-grid gap-y-8">
-          <div className="col-span-12 lg:col-span-5">
-            <Label pill className="text-ink-muted">
-              {enquiryB.label}
-            </Label>
-            <TitlePair id="lpb-enquiry-title" lead={enquiryB.lead} follow={enquiryB.follow} followClassName="lpb-follow-deep" className="mt-6" />
-            <p className="mt-5 max-w-[30rem] text-ink-soft">{enquiryB.intro}</p>
+        {founders.length ? (
+          <div className="lpb-founders">
+            <h3 className="t-title">{howB.founders.title}</h3>
+            <ul className="lpb-founder-list">
+              {founders.map((f) => (
+                <li key={f.name}>
+                  {f.portrait ? (
+                    <div className="lpb-founder-photo">
+                      <Image
+                        src={f.portrait.src}
+                        alt={f.portrait.alt}
+                        fill
+                        sizes="(min-width: 64rem) 11rem, 40vw"
+                        quality={78}
+                        className="object-cover"
+                        style={{ objectPosition: f.portrait.focus }}
+                      />
+                    </div>
+                  ) : null}
+                  <div>
+                    <p className="font-medium">{f.name}</p>
+                    <p className="t-caption mt-1 text-ink-muted">{f.role}</p>
+                    <p className="mt-3 max-w-[24rem] text-ink-soft">{f.line}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
-          {/* While any of the form is on screen the sticky bar steps aside, so it never covers a field;
-              over the section's heading it still shows, so a way to the form is always on screen. */}
-          <div data-sticky-hide className="col-span-12 lg:col-span-7 xl:col-span-6 xl:col-start-7">
-            <StepForm
-              variant={variant}
-              copy={questionsCopy}
-              contact={{ phone: studio.contact.phone, tel: telHref(), email: studio.contact.email }}
-              turnstileSiteKey={TURNSTILE_SITE_KEY}
-            />
-            {/* Direct contact, counted as whatsapp_click and never as a lead. Only once the number is confirmed. */}
-            {wa ? (
-              <p className="t-meta mt-6 text-ink-soft">
-                Or{" "}
-                <ContactLink href={wa} kind="whatsapp" location={`landing_${variant}`} className="underline underline-offset-2">
-                  message us on WhatsApp
-                </ContactLink>
-              </p>
-            ) : null}
-          </div>
+        ) : null}
+        <div className="mt-12 sm:mt-16" data-cta-location="how">
+          <ButtonLink href={toEnquiry} variant="dark">
+            {howB.action}
+          </ButtonLink>
         </div>
       </div>
     </section>
   );
 }
 
-/* ——— 5. Questions and close ——— */
+/* ——— 5. Questions, just before the form ——— */
 
 export function QuestionsB() {
   const items = landingLines(faqB.items);
   if (!items.length) return null;
   return (
-    <section data-tone="light" className="bg-kapur text-ink" aria-labelledby="lpb-questions-title">
-      <div className="page-x section-y">
+    <section id="questions" data-tone="light" className="bg-kapur text-ink" aria-labelledby="lpb-questions-title">
+      <div className="page-x lpb-questions-y">
         <div className="page-grid gap-y-8">
           <div className="col-span-12 lg:col-span-4">
-            <Label pill className="text-ink-muted">
-              {faqB.label}
-            </Label>
-            <h2 id="lpb-questions-title" className="t-headline mt-6">
+            <h2 id="lpb-questions-title" className="t-headline">
               {faqB.title}
             </h2>
           </div>
@@ -289,15 +340,56 @@ export function QuestionsB() {
   );
 }
 
-export function CloseB() {
+/* ——— 6. Enquiry: the page's last section ——— */
+
+function WhatsApp({ href, variant, className }: { href: string; variant: LandingBVariant; className: string }) {
   return (
-    // The panel has its own button, so the sticky bar steps aside while that button is on screen
-    // ("link": not while only the panel's heading shows, which would leave no way to the form on
-    // screen). Once the enquiry is sent it goes (HideWhenSent).
-    <HideWhenSent>
-      <div data-cta-location="close" data-sticky-hide="link">
-        <CtaPanel id="lpb-close-title" lead={closeB.lead} follow={closeB.follow} href={toEnquiry} action={closeB.action} surface="kapur" />
+    <div className={className}>
+      <p className="t-meta text-ink-soft">{enquiryB.whatsapp}</p>
+      <ContactLink href={href} kind="whatsapp" location={`landing_${variant}`} className="btn btn-outline mt-4">
+        <span>{enquiryB.whatsappAction}</span>
+        <ButtonRing />
+      </ContactLink>
+    </div>
+  );
+}
+
+export function EnquiryB({ variant }: { variant: LandingBVariant }) {
+  const wa = whatsappHref("Hello ROUANG, I'd like to talk about renovating my home.");
+  // The form's own send, by WhatsApp for now (enquiryB.sendBy), to the same number.
+  const waBase = enquiryB.sendBy === "whatsapp" ? whatsappHref() : null;
+  const waSend = waBase ? { href: waBase, copy: { ...enquiryB.whatsappSend, labels: { ...enquiryB.whatsappSend.labels } } } : null;
+  return (
+    <section id={ENQUIRY_ANCHOR} data-tone="light" className="bg-kapur-deep text-ink" aria-labelledby="lpb-enquiry-title">
+      {/* Where the four answers lead before the page's script has run (PlanChoices): the browser
+          jumps here as it would to #enquiry, and the form, once running, reads which answer it was
+          from the address (StepForm). */}
+      {HERO_PLAN_ANCHORS.map((id) => (
+        <span key={id} id={id} aria-hidden="true" className="block h-0" />
+      ))}
+      <div className="page-x lpb-enquiry-y">
+        <div className="page-grid gap-y-8">
+          <div className="col-span-12 lg:col-span-5">
+            <TitlePair id="lpb-enquiry-title" lead={enquiryB.lead} follow={enquiryB.follow} followClassName="lpb-follow-deep" />
+            <p className="mt-5 max-w-[30rem] text-ink-soft">{enquiryB.intro}</p>
+            {/* Direct contact, counted as whatsapp_click and never as a lead, once the number is
+                confirmed: beside the form on a wide screen, under it on a phone (WhatsApp below). */}
+            {wa ? <WhatsApp href={wa} variant={variant} className="mt-8 max-lg:hidden" /> : null}
+          </div>
+          {/* While any of the form is on screen the sticky bar steps aside, so it never covers a field;
+              over the section's heading it still shows, so a way to the form is always on screen. */}
+          <div data-sticky-hide className="col-span-12 lg:col-span-7 xl:col-span-6 xl:col-start-7">
+            <StepForm
+              variant={variant}
+              copy={questionsCopy}
+              contact={{ phone: studio.contact.phone, tel: telHref(), email: studio.contact.email }}
+              turnstileSiteKey={TURNSTILE_SITE_KEY}
+              whatsapp={waSend}
+            />
+            {wa ? <WhatsApp href={wa} variant={variant} className="mt-8 lg:hidden" /> : null}
+          </div>
+        </div>
       </div>
-    </HideWhenSent>
+    </section>
   );
 }

@@ -5,7 +5,7 @@
  * Mark these as key events in GA4: generate_lead, whatsapp_click, contact_click.
  */
 export type AnalyticsEvent =
-  | "generate_lead" // enquiry stored successfully (the only event that means a real lead)
+  | "generate_lead" // enquiry stored successfully; or, with method "whatsapp", the landing form handed to WhatsApp
   | "whatsapp_click"
   | "contact_click" // tel: or mailto:
   | "cta_click" // primary calls to action that lead to the enquiry page

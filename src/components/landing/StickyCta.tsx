@@ -9,9 +9,9 @@ import { getSent, subscribePlan } from "./b/plan";
  * The landing page's call to action, held at the foot of the screen on phones and tablets (under
  * 1024px, where the header's own button is the only other way to the form). It appears once the
  * hero's buttons have scrolled away ([data-sticky-after]) and steps aside while anything marked
- * [data-sticky-hide] is on screen: the enquiry section, so it never covers a field of the form, the
- * closing panel's own button (data-sticky-hide="link": the button, not the whole panel, so the bar
- * stays while only the panel's heading shows), and the footer. Hidden, it is inert: out of the tab order and
+ * [data-sticky-hide] is on screen: the four answers to "What are you planning?" and the buttons
+ * under them (themselves the way to the form), the enquiry section, so it never covers a field of
+ * the form, an element's own link where it is marked data-sticky-hide="link", and the footer. Hidden, it is inert: out of the tab order and
  * of the accessibility tree. Once the enquiry is sent it does not come back.
  *
  * It keeps the page's side margins, so its ends line up with the form card and the panels; on a

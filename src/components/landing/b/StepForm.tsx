@@ -12,7 +12,7 @@ import { reportAdsLead, trackLanding } from "@/lib/landing/events";
 import { ENQUIRY_ANCHOR } from "@/lib/landing/routes";
 import { EMPTY, ErrorText, TextField, check, send, validate, type Answers, type Errors, type Field, type LeadContact } from "../LeadFormParts";
 import { Turnstile } from "../Turnstile";
-import { answerFromHero } from "./HeroChoices";
+import { answerPlan } from "./PlanChoices";
 import { getPlan, getSent, getServerPlan, heroPlanFromHash, markSent, startOnce, subscribePlan } from "./plan";
 
 /*
@@ -43,6 +43,28 @@ type Summary = { text: string; contact: boolean };
 /** Where focus goes next: the question's legend, the error summary, or the one field of a one-field question. */
 type FocusRequest = { target: "step" | "summary" | "field"; glide: boolean; n: number };
 
+/** The answers, in the order the WhatsApp message lists them. */
+const MESSAGE_FIELDS: Field[] = ["projectType", "budget", "timeline", "propertyType", "location", "name", "phone", "email", "details"];
+
+/** How the form sends while the enquiry goes by WhatsApp (config/landing-b.ts, enquiryB.sendBy). */
+export type WhatsAppSend = {
+  /** wa.me and the studio's number, without a message (config/studio.ts, whatsappHref()). */
+  href: string;
+  copy: {
+    action: string;
+    greeting: string;
+    labels: Record<Field, string>;
+    privacy: { en: string; ms: string };
+    done: { title: string; body: string; again: string; edit: string };
+  };
+};
+
+/** The message: a greeting, then one line per answer given ("Budget: RM200,000 to RM299,000"). */
+function whatsappMessage(answers: Answers, copy: WhatsAppSend["copy"]) {
+  const lines = MESSAGE_FIELDS.filter((f) => answers[f].trim()).map((f) => `${copy.labels[f]}: ${answers[f].trim()}`);
+  return [copy.greeting, "", ...lines].join("\n");
+}
+
 /** The first question from `from` on that is not answered yet; the current one if all are. */
 function firstOpen(answers: Answers, from: number, fallback: number) {
   for (let i = from; i <= LAST; i++) {
@@ -66,21 +88,32 @@ function firstOpen(answers: Answers, from: number, fallback: number) {
  * - A question with one answer to give shows its error under it, with focus on the field; the boxed
  *   summary is kept for the contact details, where there can be several.
  *
- * The send: the server action's spam traps, Turnstile and attribution, the offline-safe send
- * (LeadFormParts.tsx, send()), and generate_lead and the Ads conversion reported once, only after the
- * server confirms the enquiry was stored. Without JavaScript the six questions show as one form and
- * it still sends.
+ * The send, by WhatsApp for now (December 2026, the client's instruction; `whatsapp` set): the last
+ * question's button (or Enter) opens WhatsApp with every answer written into the message, in a new
+ * tab (the app, on a phone), once every answer passes the same checks. The button's link points at
+ * the number alone and the message is added only as it opens, so the answers (a name, a phone
+ * number) never sit in a link that analytics records as an outbound click. Nothing reaches ROUANG
+ * until the visitor presses send in WhatsApp, which the page cannot see: the hand-off itself is
+ * reported as generate_lead (method "whatsapp") and as the Ads conversion, once per page view. The
+ * card then says the message is ready, with a way to open it again and a way back to the answers.
+ *
+ * Otherwise (`whatsapp` null) the server: the action's spam traps, Turnstile and attribution, the
+ * offline-safe send (LeadFormParts.tsx, send()), and generate_lead and the Ads conversion reported
+ * once, only after the server confirms the enquiry was stored. Without JavaScript the six questions
+ * show as one form and post to the server either way.
  */
 export function StepForm({
   variant,
   copy,
   contact,
   turnstileSiteKey = null,
+  whatsapp = null,
 }: {
   variant: string;
   copy: QuestionsCopy;
   contact: LeadContact;
   turnstileSiteKey?: string | null;
+  whatsapp?: WhatsAppSend | null;
 }) {
   const [serverState, serverAction, serverPending] = useActionState(submitLead, initial);
   const [sentState, dispatch, sendPending] = useActionState(send, initial);
@@ -115,9 +148,15 @@ export function StepForm({
   const stepRef = useRef(step);
   const pointerAt = useRef(-Infinity);
   const advanceTimer = useRef(0);
+  // The WhatsApp hand-off: done (the card says so), its heading, and the id that lets Ads count the
+  // conversion once however often WhatsApp is opened.
+  const [handedOff, setHandedOff] = useState(false);
+  const handedRef = useRef<HTMLHeadingElement>(null);
+  const leadKey = useRef<string | null>(null);
 
-  // The hero answered the first question: keep the answer and open at the next open question.
-  // Adjusted while rendering, as for any state that follows a changed value.
+  // "What are you planning?" answered the first question: keep the answer and open at the next open
+  // question, brought on screen only when the visitor asked to go on (plan.glide); a tap alone keeps
+  // the answer and moves nothing. Adjusted while rendering, as for any state that follows a changed value.
   const [seenPlan, setSeenPlan] = useState(plan);
   if (plan !== seenPlan) {
     setSeenPlan(plan);
@@ -128,7 +167,7 @@ export function StepForm({
       setSummary(null);
       setDir("next");
       setStep(firstOpen(next, 1, Math.max(step, 1)));
-      requestFocus("step", true);
+      if (plan.glide) requestFocus("step", true);
     }
   }
 
@@ -157,7 +196,7 @@ export function StepForm({
     return () => window.clearTimeout(advanceTimer.current);
   }, []);
 
-  // A hero answer tapped before the page's script ran (HeroChoices): the browser has jumped here by
+  // An answer tapped before the page's script ran (PlanChoices): the browser has jumped here by
   // its fragment (#plan-N). Taken up as if tapped now (the same events, the form opening at its next
   // question), and the address is left at #enquiry, so a reload does not answer it again.
   useEffect(() => {
@@ -170,7 +209,7 @@ export function StepForm({
       // router adopts the new address rather than restoring the old one.
       window.history.replaceState(window.history.state, "", url);
       window.setTimeout(() => window.history.replaceState(null, "", url), 0);
-      answerFromHero(value, variant);
+      answerPlan(value, variant, true);
     };
     take();
     window.addEventListener("hashchange", take);
@@ -263,6 +302,80 @@ export function StepForm({
     else if (top < 0 || top > window.innerHeight * 0.5) card.scrollIntoView({ block: "start" });
   }, [focusRequest, step, uid]);
 
+  // The hand-off panel's heading takes focus once it shows.
+  useEffect(() => {
+    if (handedOff) handedRef.current?.focus({ preventScroll: true });
+  }, [handedOff]);
+
+  // By WhatsApp only once the script runs: without it the form posts to the server.
+  const byWhatsApp = whatsapp !== null && enhanced;
+
+  /** WhatsApp, with the answers as they stand; in this tab where a new one is refused (some in-app browsers). */
+  const openWhatsApp = () => {
+    if (!whatsapp) return;
+    const url = `${whatsapp.href}?text=${encodeURIComponent(whatsappMessage(answers, whatsapp.copy))}`;
+    const opened = window.open(url, "_blank");
+    if (opened) opened.opener = null;
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- wa.me, not a page of this site
+    else window.location.assign(url);
+  };
+
+  if (handedOff && whatsapp && byWhatsApp) {
+    const given = MESSAGE_FIELDS.slice(0, 5).map((f) => answers[f]).filter(Boolean);
+    return (
+      <div ref={cardRef} className="lpb-card" role="status">
+        <Mark className="h-10 w-10 text-ink" />
+        <h3 ref={handedRef} tabIndex={-1} className="t-title mt-6 outline-none">
+          {whatsapp.copy.done.title}
+        </h3>
+        <p className="mt-4 max-w-[34rem] text-ink-soft">{whatsapp.copy.done.body}</p>
+        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <a
+            href={whatsapp.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => {
+              e.preventDefault();
+              openWhatsApp();
+            }}
+            className="btn btn-solid-dark"
+          >
+            <span>{whatsapp.copy.done.again}</span>
+            <span className="btn-ring" aria-hidden="true">
+              <Mark className="h-[1.85rem] w-[1.85rem]" />
+            </span>
+          </a>
+          <button
+            type="button"
+            className="lpb-quiet t-meta"
+            onClick={() => {
+              markSent(false);
+              setHandedOff(false);
+              setStep(LAST);
+              requestFocus("step");
+            }}
+          >
+            {whatsapp.copy.done.edit}
+          </button>
+        </div>
+        {given.length ? (
+          <p className="t-caption mt-6 text-ink-muted lpb-balance">
+            <span className="mb-1 block font-medium text-ink">What you told us</span>
+            {given.map((part, i) => (
+              <Fragment key={i}>
+                <span className="whitespace-nowrap">
+                  {part}
+                  {i < given.length - 1 ? <span aria-hidden="true"> ·</span> : null}
+                </span>
+                {i < given.length - 1 ? " " : null}
+              </Fragment>
+            ))}
+          </p>
+        ) : null}
+      </div>
+    );
+  }
+
   if (state.status === "success") {
     return (
       <div ref={cardRef} className="lpb-card" role="status">
@@ -277,7 +390,7 @@ export function StepForm({
         </p>
         {state.summary ? (
           <p className="t-caption mt-6 text-ink-muted lpb-balance">
-            <span className="t-label mb-1 block">What you told us</span>
+            <span className="mb-1 block font-medium text-ink">What you told us</span>
             {/* Each answer kept whole; the lines break between them, after the dot. */}
             {state.summary.split(" · ").map((part, i, all) => (
               <Fragment key={i}>
@@ -342,6 +455,41 @@ export function StepForm({
     }, PAUSE_MS);
   };
 
+  /** Every answer checked, the first question with an error shown (with the script); true if all pass. */
+  const allValid = () => {
+    for (let i = 0; i <= LAST; i++) {
+      const found = validate(STEPS[i].fields, answers);
+      if (Object.keys(found).length) {
+        if (enhanced && i !== step) {
+          setDir("back");
+          setStep(i);
+        }
+        // Without the script every question shows at once, so the summary lists what to fix.
+        showErrors(found, enhanced ? i : LAST);
+        return false;
+      }
+    }
+    return true;
+  };
+
+  /**
+   * The hand-off to WhatsApp, from its button or Enter: only once every answer passes, reported once
+   * per page view. WhatsApp opens in the same click or key press, so the browser allows the new tab.
+   */
+  const handOff = () => {
+    if (!allValid()) return;
+    if (!leadKey.current) {
+      // A random id per hand-off, so Ads counts a repeat once; none where the browser has no randomUUID.
+      const id = globalThis.crypto?.randomUUID?.() ?? null;
+      leadKey.current = id ?? "reported";
+      trackLanding("generate_lead", { variant, budget_band: answers.budget, project_type: answers.projectType, method: "whatsapp" });
+      reportAdsLead(id);
+    }
+    openWhatsApp();
+    markSent();
+    setHandedOff(true);
+  };
+
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     if (sending.current || pending) return e.preventDefault();
     if (enhanced && step < LAST) {
@@ -349,18 +497,11 @@ export function StepForm({
       e.preventDefault();
       return onNext();
     }
-    for (let i = 0; i <= LAST; i++) {
-      const found = validate(STEPS[i].fields, answers);
-      if (Object.keys(found).length) {
-        e.preventDefault();
-        if (enhanced && i !== step) {
-          setDir("back");
-          setStep(i);
-        }
-        // Without the script every question shows at once, so the summary lists what to fix.
-        return showErrors(found, enhanced ? i : LAST);
-      }
+    if (byWhatsApp) {
+      e.preventDefault();
+      return handOff();
     }
+    if (!allValid()) return e.preventDefault();
     if (attributionRef.current) attributionRef.current.value = attributionField();
     sending.current = true;
     e.preventDefault();
@@ -397,7 +538,7 @@ export function StepForm({
             {/* The first answer kept in view from the second question on, beside the count: after a
                 tap in the hero and the glide down, it says the tap was taken (Back changes it). */}
             <div className="flex items-baseline justify-between gap-4">
-              <p className="t-label tabular-nums text-ink-muted">{progress}</p>
+              <p className="t-caption tabular-nums text-ink-muted">{progress}</p>
               {step > 0 && answers.projectType ? <p className="lpb-echo t-caption text-right text-ink-muted">{answers.projectType}</p> : null}
             </div>
             <div className="lpb-progress-track">
@@ -414,14 +555,14 @@ export function StepForm({
                 <ul className="mt-1 flex flex-wrap gap-x-6">
                   {contact.tel ? (
                     <li>
-                      <ContactLink href={contact.tel} kind="phone" location={`landing_${variant}_error`} className="inline-flex min-h-11 items-center underline underline-offset-2">
+                      <ContactLink href={contact.tel} kind="phone" location={`landing_${variant}_error`} className="inline-flex min-h-11 items-center font-medium text-ink">
                         Call {contact.phone}
                       </ContactLink>
                     </li>
                   ) : null}
                   {contact.email ? (
                     <li>
-                      <ContactLink href={`mailto:${contact.email}`} kind="email" location={`landing_${variant}_error`} className="inline-flex min-h-11 items-center underline underline-offset-2 [overflow-wrap:anywhere]">
+                      <ContactLink href={`mailto:${contact.email}`} kind="email" location={`landing_${variant}_error`} className="inline-flex min-h-11 items-center font-medium text-ink">
                         Email {contact.email}
                       </ContactLink>
                     </li>
@@ -432,7 +573,7 @@ export function StepForm({
                 <ul className="mt-2 space-y-1">
                   {errorLinks.map((l) => (
                     <li key={l.id}>
-                      <a href={`#${l.id}`} onClick={jump(l.id)} className="underline underline-offset-2">
+                      <a href={`#${l.id}`} onClick={jump(l.id)} className="font-medium text-ink">
                         {l.message}
                       </a>
                     </li>
@@ -601,7 +742,7 @@ export function StepForm({
                     multiline
                   />
                   {/* Only on the question that sends, so the widget is never drawn into a hidden box. */}
-                  {turnstileSiteKey && visible(LAST) ? <Turnstile siteKey={turnstileSiteKey} resetOn={state.status === "error" ? state : null} /> : null}
+                  {turnstileSiteKey && !byWhatsApp && visible(LAST) ? <Turnstile siteKey={turnstileSiteKey} resetOn={state.status === "error" ? state : null} /> : null}
                 </div>
               ) : null}
 
@@ -651,8 +792,10 @@ export function StepForm({
               Back
             </button>
           ) : null}
+          {/* A submit button either way, so Enter works as it does on the other questions; by
+              WhatsApp, onSubmit opens WhatsApp (handOff) rather than posting. */}
           <button type="submit" disabled={pending} aria-disabled={pending} className="btn btn-solid-dark disabled:cursor-wait disabled:opacity-70">
-            <span>{pending ? "Sending…" : "Send enquiry"}</span>
+            <span>{byWhatsApp && whatsapp ? whatsapp.copy.action : pending ? "Sending…" : "Send enquiry"}</span>
             <span className="btn-ring" aria-hidden="true">
               <Mark className="h-[1.85rem] w-[1.85rem]" />
             </span>
@@ -661,14 +804,14 @@ export function StepForm({
         {/* As the privacy notice puts it (config/privacy.ts): not "only to reply", which left out
             the record kept of each enquiry. English, then Malay on its own line. */}
         <p id={`${uid}-privacy`} hidden={!visible(LAST)} className="t-caption text-ink-muted">
-          We use these details to reply to your enquiry and to keep a record of it. See our{" "}
-          <Link href="/privacy#english" className="underline underline-offset-2">
+          {byWhatsApp && whatsapp ? whatsapp.copy.privacy.en : "We use these details to reply to your enquiry and to keep a record of it."} See our{" "}
+          <Link href="/privacy#english" className="font-medium text-ink">
             privacy notice
           </Link>
           .{" "}
           <span lang="ms" className="mt-1 block">
-            Kami menggunakan maklumat ini untuk membalas dan merekodkan pertanyaan anda. Rujuk{" "}
-            <Link href="/privacy#bahasa-malaysia" className="underline underline-offset-2">
+            {byWhatsApp && whatsapp ? whatsapp.copy.privacy.ms : "Kami menggunakan maklumat ini untuk membalas dan merekodkan pertanyaan anda."} Rujuk{" "}
+            <Link href="/privacy#bahasa-malaysia" className="font-medium text-ink">
               notis privasi
             </Link>{" "}
             kami.

@@ -1,0 +1,21 @@
+{
+  "_about": "The landing page's hero film (app/home-renovation-klang-valley): six rooms of the finished Ampang house, cut from the videographer's film ROUANG_1.mp4 (Downloads, 1080p at 50 fps) by scripts/media/landing-film.cjs. Reviewed frame by frame: no people, no exterior, no house number or street, none of the children's rooms, the cinema or the calligraphy. Each shot dissolves into the next, and the last into the first, so the loop has no seam. 14 Dec 2026.",
+  "source": "ROUANG_1.mp4",
+  "project": "ampang",
+  "out": "ampang-rooms",
+  "fade": 0.5,
+  "fps": 25,
+  "grade": 0.5,
+  "shots": [
+    { "start": 87.6, "end": 90.4, "focusX": 0.5, "room": "The kitchen through its black arch" },
+    { "start": 67.6, "end": 70.7, "focusX": 0.5, "room": "The dining room under its chandelier" },
+    { "start": 41.2, "end": 44.0, "focusX": 0.6, "room": "The formal living room" },
+    { "start": 197.6, "end": 200.4, "focusX": 0.3, "room": "The walk-in wardrobe's lit island" },
+    { "start": 258.3, "end": 260.6, "focusX": 0.45, "room": "The master bedroom" },
+    { "start": 272.7, "end": 275.4, "focusX": 0.46, "room": "The master bathroom" }
+  ],
+  "cuts": [
+    { "shape": "wide", "width": 1920, "height": 1080, "crf": 26, "maxrate": "4M" },
+    { "shape": "narrow", "width": 608, "height": 1080, "crf": 25, "maxrate": "1.6M" }
+  ]
+}

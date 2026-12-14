@@ -19,3 +19,14 @@ export function isLandingPath(pathname: string | null | undefined) {
 
 /** The enquiry section's id on every landing page: every call to action leads there. */
 export const ENQUIRY_ANCHOR = "enquiry";
+
+/**
+ * The landing page's own sections, linked from the header on a wide screen (LandingSectionNav), in
+ * the page's order. Only those present on the page are shown (a section with nothing to show, such
+ * as the work while its projects are drafts in production, is not rendered).
+ */
+export const LANDING_SECTIONS = [
+  { id: "work", label: "Our work" },
+  { id: "how", label: "How it works" },
+  { id: "questions", label: "Questions" },
+] as const;

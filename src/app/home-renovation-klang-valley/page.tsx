@@ -3,10 +3,12 @@ import { notFound } from "next/navigation";
 import { LandingRuntime } from "@/components/landing/LandingRuntime";
 import { StickyCta } from "@/components/landing/StickyCta";
 import type { Slide } from "@/components/landing/b/Gallery";
-import { CloseB, Difference, EnquiryB, HeroB, QuestionsB, WorkB, type HeroFilmData } from "@/components/landing/b/sections";
+import { EnquiryB, HeroB, HowB, PlanB, QuestionsB, WorkB, type FounderCard, type HeroData, type WorkPanel } from "@/components/landing/b/sections";
 import { LANDING_AREAS, landingFactsConfirmed } from "@/config/landing";
-import { closeB, heroB, LANDING_B_VARIANT, landingBMeta, trustLine, workB } from "@/config/landing-b";
-import { getProjects, projectImage, type Project } from "@/lib/content";
+import { heroB, howB, LANDING_B_VARIANT, landingBMeta, trustLine, workB, type SlidePick } from "@/config/landing-b";
+import { studioImagery } from "@/config/media";
+import { founders } from "@/config/people";
+import { getProjects, projectImage, projectRole, publicImage, type Project } from "@/lib/content";
 import { IS_PRODUCTION } from "@/lib/env";
 import { pageMetadata } from "@/lib/seo";
 
@@ -14,16 +16,27 @@ export const ensureStatic = "navigation";
 
 /*
  * The Google Ads landing page, variant B (December 2026): the only one since variant A
- * (/renovation-contractor-klang-valley) was retired on 2 Dec 2026. Film-led: one promise (the home
- * designed and quoted before construction begins) and the three stages behind it, the work, and a
- * one-question-at-a-time form, which starts in the hero. Every lead and event is tagged google-b
+ * (/renovation-contractor-klang-valley) was retired on 2 Dec 2026. Since 14 Dec 2026 (the client's
+ * second brief that day) it runs as one journey for a visitor arriving from an ad:
+ * 1. hooked and trusting at once: Rembayung, a restaurant many visitors know, as the title ("Ever
+ *    wondered who designed Rembayung's interior? We did."), then the promise, matched to the ad;
+ * 2. committed by one tap: "What are you planning?", the form's first question, which keeps the
+ *    answer and offers the next question or the work first;
+ * 3. impressed: four projects explored here, the homes first, with their tabs held on screen and a
+ *    way on to the next project and to the form at the end of each;
+ * 4. confident: how a project runs (the quotation from a design) and the two founders;
+ * 5. reassured: four short answers; and then
+ * 6. enquiring: the one-question-at-a-time form, already at its second question for a visitor who
+ *    answered the first.
+ * A way to the form is always on screen: the header's button on a wide screen (with the page's
+ * section links), the sticky bar on a phone. Every lead and event is tagged google-b
  * (config/landing-b.ts).
  *
  * A paid page: noindex (followed in production), out of the sitemap (app/sitemap.ts lists pages by
  * name), open to AdsBot (robots.txt names no rule for it), and the minimal landing chrome
  * (lib/landing/routes.ts). The page stays fully static: the one thing read from the address, the ad
- * group that sets the eyebrow (?ag=…), is read in the browser inside its own Suspense boundary
- * (components/landing/b/Eyebrow.tsx).
+ * group that names the service under the hero's title (?ag=…), is read in the browser inside its
+ * own Suspense boundary (components/landing/b/AdMatch.tsx).
  */
 const base = pageMetadata({
   title: landingBMeta.title,
@@ -42,11 +55,6 @@ export const metadata: Metadata = served
   ? { ...base, robots: IS_PRODUCTION ? { index: false, follow: true } : base.robots }
   : { title: { absolute: "Page not available · ROUANG" }, robots: { index: false, follow: false } };
 
-/** What the project's role is called on a picture: "Interior design", or "Interior design proposal" on a render. */
-function role(p: Project) {
-  return `${p.scope.join(", ")}${p.visualisation ? " proposal" : ""}`;
-}
-
 /** "Seri Wirani, Bangi": the project and its town, once. */
 function place(p: Project) {
   const town = p.location?.split(",")[0]?.trim();
@@ -54,22 +62,17 @@ function place(p: Project) {
 }
 
 /**
- * The work strip's frames, in the order config/landing-b.ts gives them, from the projects visible
- * here: residential only, never a placeholder, and in production never a draft (getProjects()).
- * Photographs go through projectImage(), which also drops provisional and pending pictures.
+ * A project's frames, in the order config/landing-b.ts gives them: each captioned with what it
+ * shows. Photographs go through projectImage(), which drops anything provisional or pending, and a
+ * render carries "Design proposal" on the picture. Loops are always real footage (a finished room,
+ * or the works on site), never a proposal.
  */
-function workSlides(projects: Project[]): Slide[] {
+function slidesFor(p: Project, picks: SlidePick[]): Slide[] {
   const slides: Slide[] = [];
-  for (const pick of workB.slides) {
-    const p = projects.find((x) => x.slug === pick.project && x.sector === "residential" && !x.placeholder);
-    if (!p) continue;
-    // "Ampang · Walk-in wardrobe · Interior design": the project, what the frame shows when the page
-    // names it (config/landing-b.ts), and ROUANG's role.
-    const caption = [place(p), pick.room, role(p)].filter(Boolean).join(" · ");
+  for (const pick of picks) {
     if ("loop" in pick) {
-      // Footage of a finished room is never a proposal.
-      const l = !p.visualisation ? p.loops[pick.loop] : undefined;
-      if (l) slides.push({ kind: "loop", key: l.src, src: l.src, poster: l.poster, alt: l.alt, caption });
+      const l = p.loops[pick.loop];
+      if (l) slides.push({ kind: "loop", key: l.src, src: l.src, poster: l.poster, alt: l.alt, caption: pick.room });
     } else {
       const img = projectImage(p, pick.photo);
       if (img) {
@@ -81,7 +84,7 @@ function workSlides(projects: Project[]): Slide[] {
           height: img.height,
           alt: img.alt,
           focus: pick.focus ?? img.focus ?? "50% 50%",
-          caption,
+          caption: pick.room,
           proposal: p.visualisation,
         });
       }
@@ -89,6 +92,7 @@ function workSlides(projects: Project[]): Slide[] {
   }
   return slides;
 }
+
 
 export default async function HomeRenovationLandingPage() {
   if (!served) {
@@ -100,41 +104,69 @@ export default async function HomeRenovationLandingPage() {
 
   const projects = await getProjects();
 
-  // The hero film: Ampang's own footage, only while Ampang is visible here (a draft is not, in
-  // production), and only with both cuts. Otherwise the hero is the green, with words alone.
-  const ampang = projects.find((p) => p.slug === heroB.filmProject && !p.visualisation && !p.placeholder) ?? null;
-  const f = ampang?.film;
-  // The still is what a screen reader meets (the moving film is hidden from it), so its description
-  // names the room, not the camera's move: "A slow move onto the master bedroom's backlit headboard
-  // wall" becomes "Ampang: the master bedroom's backlit headboard wall".
-  const shows = f?.caption?.replace(/^an? (?:slow |gentle )?(?:move|push|pan|glide|drift|walk)(?: in)? (?:onto|into|across|through|over|along|to) /i, "");
-  const film: HeroFilmData | null =
-    ampang && f?.narrow && f.wide
-      ? {
-          narrow: { src: f.narrow.src, poster: f.narrow.poster, width: f.narrow.width, height: f.narrow.height },
-          wide: { src: f.wide.src, poster: f.wide.poster, width: f.wide.width, height: f.wide.height },
-          alt: shows ? `${ampang.title}: ${shows.charAt(0).toLowerCase()}${shows.slice(1)}` : `${ampang.title}, filmed by ROUANG`,
-          caption: `${ampang.title} · ${ampang.scope.join(", ")} by ROUANG`,
-        }
-      : null;
+  // The hero: Rembayung's pavilion, only while Rembayung is visible here (a draft is not, in
+  // production). Otherwise the hero is the green, with the promise as its title.
+  const remb = projects.find((p) => p.slug === heroB.picture.project && !p.placeholder) ?? null;
+  const rembPicture = projectImage(remb, heroB.picture.photo);
+  const hero: HeroData | null =
+    remb && rembPicture ? { picture: rembPicture, caption: `${place(remb)} · ${remb.scope.join(", ")} by ROUANG` } : null;
 
-  const slides = workSlides(projects);
-  const real = slides.some((s) => s.kind === "loop" || !s.proposal);
-  const proposals = slides.some((s) => s.kind === "photo" && s.proposal);
-  if (IS_PRODUCTION && (!film || !slides.length)) {
-    console.warn(`[landing] ${landingBMeta.path}: ${film ? "" : "no hero film (Ampang unpublished), "}${slides.length ? "" : "no Work section, "}publish Ampang before the campaign starts.`);
+  // The work: one panel per visible project, in the config's order.
+  const panels: WorkPanel[] = [];
+  for (const pick of workB.projects) {
+    const p = projects.find((x) => x.slug === pick.project && !x.placeholder);
+    if (!p) continue;
+    const slides = slidesFor(p, pick.slides);
+    if (!slides.length) continue;
+    const count = p.collection?.items.length ?? 0;
+    const points = pick.points
+      .filter((pt) => !pt.body.includes("{n}") || count > 0)
+      .map((pt) => ({ title: pt.title, body: pt.body.replace("{n}", String(count)) }));
+    panels.push({
+      slug: p.slug,
+      title: p.title,
+      status: pick.status,
+      note: pick.note ?? pick.status,
+      // The place, unless it is the project's name ("Ampang"), then the role (or the scope).
+      meta: [p.location && p.location !== p.title ? p.location : null, pick.scopeOnly ? p.scope.join(", ") : projectRole(p)].filter(Boolean).join(" · "),
+      lead: p.standfirst ?? p.summary,
+      points,
+      slides,
+      reel: pick.reel && p.reel && !p.visualisation ? p.reel : null,
+    });
+  }
+
+  // The founders, in people.ts's order, each with the portrait the About page shows (and its focus).
+  const portraits: Record<string, { image: ReturnType<typeof publicImage>; focus: string }> = {
+    "Zhafiri Zainol": { image: publicImage(studioImagery.founderZhafiri), focus: "50% 30%" },
+    "Shaidee Hafizi Khalid": { image: publicImage(studioImagery.founderShaidee), focus: "50% 20%" },
+  };
+  const founderCards: FounderCard[] = founders
+    .filter((f) => howB.founders.lines[f.name])
+    .map((f) => {
+      const img = portraits[f.name]?.image;
+      return {
+        name: f.name,
+        role: f.role,
+        line: howB.founders.lines[f.name],
+        portrait: img && !("pending" in img) && !img.provisional ? { ...img, focus: portraits[f.name].focus } : null,
+      };
+    });
+
+  if (IS_PRODUCTION && (!hero || !panels.length)) {
+    console.warn(`[landing] ${landingBMeta.path}: ${hero ? "" : "no Rembayung hero (unpublished), "}${panels.length ? "" : "no Work section, "}publish the projects before the campaign starts.`);
   }
 
   return (
     <>
       <LandingRuntime variant={LANDING_B_VARIANT} />
-      <HeroB film={film} trust={trustLine()} variant={LANDING_B_VARIANT} />
-      <Difference />
-      <WorkB slides={slides} real={real} proposals={proposals} />
-      <EnquiryB variant={LANDING_B_VARIANT} />
+      <HeroB hero={hero} trust={trustLine()} />
+      <PlanB variant={LANDING_B_VARIANT} />
+      <WorkB panels={panels} />
+      <HowB founders={founderCards} />
       <QuestionsB />
-      <CloseB />
-      <StickyCta label={closeB.action} />
+      <EnquiryB variant={LANDING_B_VARIANT} />
+      <StickyCta label={heroB.action} />
     </>
   );
 }
