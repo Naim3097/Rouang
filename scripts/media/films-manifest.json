@@ -78,5 +78,35 @@
   "kb": 740,
   "posterKb": 93,
   "source": "IMG_0708.MOV 16-18s"
+ },
+ "seri-wirani-site-openings": {
+  "src": "/films/projects/seri-wirani-bangi/seri-wirani-site-openings.mp4",
+  "poster": "/films/projects/seri-wirani-bangi/seri-wirani-site-openings.jpg",
+  "width": 720,
+  "height": 900,
+  "seconds": 6.6,
+  "kb": 1155,
+  "posterKb": 162,
+  "source": "Seri Wirani In motion 3.MOV 0.1-7.2s"
+ },
+ "seri-wirani-site-structure": {
+  "src": "/films/projects/seri-wirani-bangi/seri-wirani-site-structure.mp4",
+  "poster": "/films/projects/seri-wirani-bangi/seri-wirani-site-structure.jpg",
+  "width": 720,
+  "height": 900,
+  "seconds": 11.2,
+  "kb": 2132,
+  "posterKb": 162,
+  "source": "Seri Wirani In motion 1.MOV 0.1-11.3s"
+ },
+ "seri-wirani-site-interior": {
+  "src": "/films/projects/seri-wirani-bangi/seri-wirani-site-interior.mp4",
+  "poster": "/films/projects/seri-wirani-bangi/seri-wirani-site-interior.jpg",
+  "width": 720,
+  "height": 900,
+  "seconds": 5.8,
+  "kb": 726,
+  "posterKb": 123,
+  "source": "Seri Wirani In motion 2.MOV 0.1-6.4s"
  }
 }

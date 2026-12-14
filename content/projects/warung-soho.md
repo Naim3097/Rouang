@@ -3,11 +3,19 @@ title: Warung Soho
 status: draft
 order: 5
 sector: commercial
-type: Restaurant
-location: null
+# Round 17 (14 Dec 2026): type, place, role, stage and proposed scope as the client set them for
+# Selected work. The client's brief spells it "Warong Soho"; the name stays as the studio's Drive
+# folder spells it until ROUANG confirms which is right (docs/CONFIRMATIONS.md).
+type: Food & Beverage (F&B)
+location: Hartamas, Kuala Lumpur
 year: null
 scope:
   - Interior design
+role: Design Development
+stage: Design proposal
+works:
+  label: Proposed scope
+  value: Interior Fit-Out
 summary: Design visualisations for Warung Soho, a dining room of rattan, timber and green steel around a red service counter.
 visualisation: true
 photography:
@@ -96,7 +104,7 @@ seo:
   description: Design visualisations by ROUANG for Warung Soho, a dining room of rattan, timber and green steel around a red service counter.
 todo:
   - "Approve or rewrite the drafted standfirst, concept, plan, lighting and materials (from the 22 renders). They were written by the agency only from what the photographs show, and each line was checked against them; they describe the space, not the brief."
-  - Confirm what Warung Soho is, where it is, whether it was built, and what ROUANG's role was
+  - "Confirm the name's spelling: Warung Soho (the Drive folder) or Warong Soho (the round-17 brief, 14 Dec 2026). Place, stage, role and proposed scope were given in that brief"
   - Supply the renders at full resolution (the Drive copies are 1080 pixels wide, too small for large display)
   - "The brief, the concept and the main design decisions"
 ---

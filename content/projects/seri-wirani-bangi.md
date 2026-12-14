@@ -3,12 +3,20 @@ title: Seri Wirani
 status: draft
 order: 3
 sector: residential
-type: "House: refurbishment and extension"
+# Round 17 (14 Dec 2026): type, role, stage and scope of work as the client set them for Selected
+# work. The house is now being built, so it is no longer a proposal: the renders stay labelled as
+# design visualisations (`visualisation`), and In motion shows footage from the site.
+type: Residential
 location: Bangi, Selangor
 year: "2026"
 scope:
   - Interior design
-summary: A design proposal to refurbish and extend a pitched-roof house in Bangi, in a modern tropical language of textured white, timber and glass block.
+role: Design & Construction
+stage: Under construction
+works:
+  label: Scope of work
+  value: Renovation & Extension
+summary: The refurbishment and extension of a pitched-roof house in Bangi, now under construction, in a modern tropical language of textured white, timber and glass block.
 standfirst: A restrained transformation, not a total reinvention. The house keeps its familiar roof; light, shade and the garden do the rest.
 visualisation: true
 area: null
@@ -27,9 +35,40 @@ card:
   width: 2400
   height: 1200
   focus: "50% 50%"
+# Round 17 (14 Dec 2026): three clips from the site, as the client supplied them for In motion, in
+# the client's order (3, 1, 2). iPhone HDR, tone-mapped and cut by scripts/media/films.cjs
+# (films.json); their GPS coordinates are dropped with all other metadata. One shows a worker from
+# behind, and the second a worker far off at its start.
+loops:
+  - src: /films/projects/seri-wirani-bangi/seri-wirani-site-openings.mp4
+    poster: /films/projects/seri-wirani-bangi/seri-wirani-site-openings.jpg
+    width: 720
+    height: 900
+    alt: "On site: new openings cut through the existing brick walls, with a worker on a trestle at the far opening"
+    caption: New openings in the existing walls
+    source: "Seri Wirani In motion 3.MOV 0.1-7.2s"
+  - src: /films/projects/seri-wirani-bangi/seri-wirani-site-structure.mp4
+    poster: /films/projects/seri-wirani-bangi/seri-wirani-site-structure.jpg
+    width: 720
+    height: 900
+    alt: "On site: the new concrete frame and brick infill of the extension, seen from the garden side"
+    caption: The extension's structure
+    source: "Seri Wirani In motion 1.MOV 0.1-11.3s"
+  - src: /films/projects/seri-wirani-bangi/seri-wirani-site-interior.mp4
+    poster: /films/projects/seri-wirani-bangi/seri-wirani-site-interior.jpg
+    width: 720
+    height: 900
+    alt: "On site: inside the house during the works, floors sheeted over and a new opening in the brickwork"
+    caption: Inside, during the works
+    source: "Seri Wirani In motion 2.MOV 0.1-6.4s"
+# Round 17: the view after the opening is the house from the street corner (the client's "RO (2)"),
+# in place of the living room. "The plan" (the side garden as an extension of the interior) carries
+# the three garden views the client chose for it ("Seri Wirani Outdoor 3, 1, 2": the renders RO (3),
+# RO (6) and RO (5), used here from the full-size files in the collection). Renders that are now in
+# the collection at full size (the living room, bathroom, kitchen and dry kitchen) left these rows.
 gallery:
-  - src: /images/projects/seri-wirani-bangi/seri-wirani-living.jpg
-    alt: "Design visualisation: the living room, with a textured feature wall and sheer curtains to the garden"
+  - src: /images/projects/seri-wirani-bangi/set/seri-wirani-ext-02.jpg
+    alt: "Design visualisation: the house from the street corner, its white walls, flat canopies and timber-framed glass block"
     width: 2400
     height: 1200
     span: wide
@@ -43,6 +82,21 @@ gallery:
     width: 2400
     height: 1200
     span: half
+  - src: /images/projects/seri-wirani-bangi/set/seri-wirani-ext-03.jpg
+    alt: "Design visualisation: the side garden, a lawn under the canopy with a table beyond"
+    width: 1350
+    height: 2400
+    span: narrow
+  - src: /images/projects/seri-wirani-bangi/set/seri-wirani-ext-06.jpg
+    alt: "Design visualisation: the house from the garden, its glass doors open to the lawn under a timber-screened balcony"
+    width: 2400
+    height: 1200
+    span: narrow
+  - src: /images/projects/seri-wirani-bangi/set/seri-wirani-ext-05.jpg
+    alt: "Design visualisation: the side garden, a lawn along the house below timber screens"
+    width: 1350
+    height: 2400
+    span: narrow
   - src: /images/projects/seri-wirani-bangi/seri-wirani-dining-kitchen.jpg
     alt: "Design visualisation: the dining table, with the kitchen and its timber island behind"
     width: 2400
@@ -53,21 +107,147 @@ gallery:
     width: 1200
     height: 2400
     span: half
-  - src: /images/projects/seri-wirani-bangi/seri-wirani-bathroom.jpg
-    alt: "Design visualisation: the master bathroom, with stone-toned surfaces, black fittings and daylight from a planted lightwell"
-    width: 1350
-    height: 2400
-    span: half
-  - src: /images/projects/seri-wirani-bangi/seri-wirani-kitchen.jpg
-    alt: "Design visualisation: the kitchen, with timber upper cabinets, pendant lights and an island with stools"
-    width: 2400
-    height: 1200
-    span: half
-  - src: /images/projects/seri-wirani-bangi/seri-wirani-dry-kitchen.jpg
-    alt: "Design visualisation: the dry kitchen, with a dark timber island and recessed timber shelf against white cabinetry"
-    width: 2400
-    height: 1200
-    span: wide
+# Round 17 (14 Dec 2026): every render the client supplied (the EXTERIOR and INTERIOR ZIPs, 26),
+# under "Problems worth solving": seven at first, the rest behind "View more". The first seven are
+# ones not already shown higher on the page (the opening, the rows above and the three garden views
+# are RO_Int 7, RO 2, RO 9, RO 3, 6 and 5, RO_Int 8 and 6), so the set opens on new pictures; those
+# follow behind "View more", exterior then interior. Exported by scripts/media/export.cjs
+# (curation.json, seri-wirani-bangi.collection), at most 2400 px.
+collection:
+  after: challenges
+  label: Design visualisations
+  show: 7
+  items:
+    - src: /images/projects/seri-wirani-bangi/set/seri-wirani-ext-01.jpg
+      alt: "Design visualisation: the front of the house, white, with a timber-framed glass-block feature over the porch"
+      width: 2400
+      height: 1801
+      span: half
+    - src: /images/projects/seri-wirani-bangi/set/seri-wirani-int-03.jpg
+      alt: "Design visualisation: from the sofa across to the garden, framed by sheer curtains"
+      width: 2400
+      height: 1200
+      span: half
+    - src: /images/projects/seri-wirani-bangi/set/seri-wirani-ext-10.jpg
+      alt: "Design visualisation: a paved courtyard with a built-in bench and planting"
+      width: 1200
+      height: 2400
+      span: narrow
+    - src: /images/projects/seri-wirani-bangi/set/seri-wirani-ext-04.jpg
+      alt: "Design visualisation: a bathroom with a glass shower, stone-toned surfaces and a planted lightwell"
+      width: 1350
+      height: 2400
+      span: narrow
+    - src: /images/projects/seri-wirani-bangi/set/seri-wirani-ext-11.jpg
+      alt: "Design visualisation: the upper terrace, looking down over the timber-framed glass block"
+      width: 1200
+      height: 2400
+      span: narrow
+    - src: /images/projects/seri-wirani-bangi/set/seri-wirani-int-04.jpg
+      alt: "Design visualisation: the living room, a textured feature wall with the television and the stair beside it"
+      width: 2400
+      height: 1200
+      span: half
+    - src: /images/projects/seri-wirani-bangi/set/seri-wirani-int-11.jpg
+      alt: "Design visualisation: the kitchen, timber upper cabinets above an island with stools"
+      width: 2400
+      height: 1200
+      span: half
+    - src: /images/projects/seri-wirani-bangi/set/seri-wirani-ext-02.jpg
+      alt: "Design visualisation: the house from the street corner, its white walls, flat canopies and timber-framed glass block"
+      width: 2400
+      height: 1200
+      span: half
+    - src: /images/projects/seri-wirani-bangi/set/seri-wirani-ext-07.jpg
+      alt: "Design visualisation: a breeze-block screen beside a tall glazed door in textured white walls"
+      width: 2400
+      height: 1200
+      span: half
+    - src: /images/projects/seri-wirani-bangi/set/seri-wirani-ext-08.jpg
+      alt: "Design visualisation: a covered side terrace with a planter and a breeze-block screen"
+      width: 2400
+      height: 1200
+      span: half
+    - src: /images/projects/seri-wirani-bangi/set/seri-wirani-ext-06.jpg
+      alt: "Design visualisation: the house from the garden, its glass doors open to the lawn under a timber-screened balcony"
+      width: 2400
+      height: 1200
+      span: half
+    - src: /images/projects/seri-wirani-bangi/set/seri-wirani-ext-03.jpg
+      alt: "Design visualisation: the side garden, a lawn under the canopy with a table beyond"
+      width: 1350
+      height: 2400
+      span: narrow
+    - src: /images/projects/seri-wirani-bangi/set/seri-wirani-ext-05.jpg
+      alt: "Design visualisation: the side garden, a lawn along the house below timber screens"
+      width: 1350
+      height: 2400
+      span: narrow
+    - src: /images/projects/seri-wirani-bangi/set/seri-wirani-ext-09.jpg
+      alt: "Design visualisation: the front of the house in a tall view"
+      width: 1200
+      height: 2400
+      span: narrow
+    - src: /images/projects/seri-wirani-bangi/set/seri-wirani-int-01.jpg
+      alt: "Design visualisation: the entrance, a timber bench beside a glazed door to the courtyard"
+      width: 2400
+      height: 1200
+      span: half
+    - src: /images/projects/seri-wirani-bangi/set/seri-wirani-int-02.jpg
+      alt: "Design visualisation: from the entrance bench into the house"
+      width: 2400
+      height: 1200
+      span: half
+    - src: /images/projects/seri-wirani-bangi/set/seri-wirani-int-05.jpg
+      alt: "Design visualisation: the living room from the garden side"
+      width: 2400
+      height: 1200
+      span: half
+    - src: /images/projects/seri-wirani-bangi/set/seri-wirani-int-07.jpg
+      alt: "Design visualisation: the dining room, with a glass-block screen and the garden beyond"
+      width: 2400
+      height: 1200
+      span: half
+    - src: /images/projects/seri-wirani-bangi/set/seri-wirani-int-08.jpg
+      alt: "Design visualisation: the dining table, with the kitchen island behind"
+      width: 2400
+      height: 1200
+      span: half
+    - src: /images/projects/seri-wirani-bangi/set/seri-wirani-int-09.jpg
+      alt: "Design visualisation: the dry kitchen, a dark timber island with bar stools"
+      width: 2400
+      height: 1200
+      span: half
+    - src: /images/projects/seri-wirani-bangi/set/seri-wirani-int-10.jpg
+      alt: "Design visualisation: the dining table and the living room beyond, beside a glass-block wall"
+      width: 2400
+      height: 1200
+      span: half
+    - src: /images/projects/seri-wirani-bangi/set/seri-wirani-int-12.jpg
+      alt: "Design visualisation: the kitchen's tall cabinets and fridge, with the garden through the door"
+      width: 2400
+      height: 1200
+      span: half
+    - src: /images/projects/seri-wirani-bangi/set/seri-wirani-int-13.jpg
+      alt: "Design visualisation: the wet kitchen, a run of timber and white cabinets under a window"
+      width: 2400
+      height: 1200
+      span: half
+    - src: /images/projects/seri-wirani-bangi/set/seri-wirani-int-14.jpg
+      alt: "Design visualisation: the living room and its open stair"
+      width: 2400
+      height: 1200
+      span: half
+    - src: /images/projects/seri-wirani-bangi/set/seri-wirani-int-06.jpg
+      alt: "Design visualisation: a long view from the entrance towards the garden"
+      width: 1200
+      height: 2400
+      span: narrow
+    - src: /images/projects/seri-wirani-bangi/set/seri-wirani-int-15.jpg
+      alt: "Design visualisation: the laundry, a washer and dryer under open shelves"
+      width: 1200
+      height: 2400
+      span: narrow
 brief: null
 concept: |
   The proposal keeps the house's familiar pitched roof and changes it selectively. Flat horizontal canopies, framed openings and screens are added in chosen places, and old and new are tied together by one consistent datum line.
@@ -102,13 +282,14 @@ quote:
 services:
   - renovation-and-interior
 seo:
-  title: "Seri Wirani, Bangi: house design proposal"
-  description: A modern tropical design proposal by ROUANG to refurbish and extend a house in Bangi. Textured white, timber and glass block. Design visualisations.
+  title: "Seri Wirani, Bangi: house renovation and extension"
+  description: ROUANG's design and build of a house renovation and extension in Bangi, now under construction. Textured white, timber and glass block, in renders and site clips.
 todo:
   - Confirm the owners accept the estate name being shown alongside the exterior visualisations
-  - "Confirm ROUANG's role in the exterior, facade and extension design shown in the presentation, and who the architect of record is. Until then the role is listed as interior design"
+  - "Round 17: ROUANG's role is now given as Design & Construction (14 Dec 2026). Still to confirm: who the architect of record is for the extension"
+  - "Confirm the site clips may be published: one shows a worker from behind, on a trestle"
   - Confirm the spelling to publish (Seri Wirani or Sri Wirani)
   - Confirm the owners are happy for the proposal to be published, without their names
   - Confirm the summary, concept and constraint notes, which are paraphrased from the design presentation
-  - "Supply the full-size renders over 10 MB (several exterior views and the master bedroom)"
+  - "The master bedroom render at full size: the round-17 ZIPs (14 Dec 2026) gave every other render in full, but not this one"
 ---

@@ -16,7 +16,11 @@
  *     portrait keeps the original's detail instead of the resized portrait's
  * and writes public/images/projects/<project>/<out>.jpg plus media-manifest.json with dimensions.
  * --entry re-exports one image of a project and keeps the rest of its manifest as it was, so a
- * single photograph can be redone without every original on disk.
+ * single photograph can be redone without every original on disk; --collection likewise re-exports
+ * only a project's `collection` (round 17: a project's complete set, shown behind "View more").
+ * An entry with `crop` ({ aspect: [w, h], focusX, focusY }) is cut to that shape from the original
+ * first, e.g. a portrait for phones from a landscape whose own file is then its `wide`.
+ * Entries: hero, card, feature (the home page's picture), gallery[], collection[].
  */
 const fs = require("fs");
 const path = require("path");
@@ -30,8 +34,9 @@ const onlyAt = process.argv.indexOf("--only");
 const only = onlyAt > 0 ? process.argv[onlyAt + 1] : null;
 const entryAt = process.argv.indexOf("--entry");
 const onlyEntry = entryAt > 0 ? process.argv[entryAt + 1] : null;
-if (onlyEntry && !only) {
-  console.error("--entry needs --only <project>");
+const onlyCollection = process.argv.includes("--collection");
+if ((onlyEntry || onlyCollection) && !only) {
+  console.error("--entry and --collection need --only <project>");
   process.exit(1);
 }
 if (!rawDir) {
@@ -75,7 +80,20 @@ async function exportOne(project, kind, entry) {
     .toBuffer({ resolveWithObject: true });
   const raw = { raw: { width: px.width, height: px.height, channels: px.channels } };
   const fit = { width: 2400, height: 2400, fit: "inside", withoutEnlargement: true };
-  const info = await sharp(data, raw).resize(fit).jpeg(JPEG).toFile(dest);
+  let base = sharp(data, raw);
+  if (entry.crop) {
+    const [aw, ah] = entry.crop.aspect;
+    let width = px.width;
+    let height = Math.round((width * ah) / aw);
+    if (height > px.height) {
+      height = px.height;
+      width = Math.round((height * aw) / ah);
+    }
+    const left = Math.min(Math.max(Math.round((entry.crop.focusX ?? 0.5) * px.width - width / 2), 0), px.width - width);
+    const top = Math.min(Math.max(Math.round((entry.crop.focusY ?? 0.5) * px.height - height / 2), 0), px.height - height);
+    base = base.extract({ left, top, width, height });
+  }
+  const info = await base.resize(fit).jpeg(JPEG).toFile(dest);
   const out = { src: `/images/projects/${project}/${entry.out}.jpg`, width: info.width, height: info.height, bytes: info.size };
 
   if (entry.wide) {
@@ -100,10 +118,16 @@ async function exportOne(project, kind, entry) {
   for (const [project, cfg] of Object.entries(curation.projects)) {
     if (only && project !== only) continue;
     const done = new Map();
-    const entries = [["hero", cfg.hero], ["card", cfg.card], ...cfg.gallery.map((g, i) => [`gallery-${i}`, g])];
-    manifest[project] = onlyEntry ? manifest[project] ?? {} : {};
+    const entries = [
+      ["hero", cfg.hero],
+      ["card", cfg.card],
+      ["feature", cfg.feature],
+      ...cfg.gallery.map((g, i) => [`gallery-${i}`, g]),
+      ...(cfg.collection ?? []).map((g, i) => [`collection-${i}`, g]),
+    ];
+    manifest[project] = onlyEntry || onlyCollection ? manifest[project] ?? {} : {};
     for (const [key, entry] of entries) {
-      if (!entry || (onlyEntry && entry.out !== onlyEntry)) continue;
+      if (!entry || (onlyEntry && entry.out !== onlyEntry) || (onlyCollection && !key.startsWith("collection-"))) continue;
       if (!done.has(entry.out)) done.set(entry.out, await exportOne(project, cfg.kind, entry));
       manifest[project][key] = { ...done.get(entry.out), alt: entry.alt, caption: entry.caption, span: entry.span, focus: entry.focus };
       const r = done.get(entry.out);

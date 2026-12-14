@@ -15,6 +15,7 @@
  *     crossfade would show as two rooms at once), easing to a stop over "ease" seconds (default 1.2)
  *     before each turn, so the move never reverses at speed; with "loop": "dip" it fades to black at the end
  *     and starts again (a walk forward, which would read as walking backwards in reverse)
+ *   - with "hdr": "hlg", tone-maps iPhone HDR footage to SDR before anything else
  *   - drops the audio and ALL metadata (the iPhone clips carry GPS coordinates)
  *   - encodes H.264 MP4 with fast start, and writes the loop's first frame as its poster
  * Output goes to public/films/projects/<project>/ and films-manifest.json.
@@ -88,7 +89,10 @@ function encode(entry) {
   const span = entry.end - entry.start;
   // Everything after the speed change works on the output timeline.
   const dur = span / speed;
-  const base = `crop=${cw}:${ch}:${cx}:${cy},scale=${outW}:${outH}:flags=lanczos,setpts=PTS/${speed},fps=${fps},${gradeFilter(entry.grade ?? 1)},format=yuv420p`;
+  // iPhone HDR footage (HLG, 10-bit BT.2020) is tone-mapped to SDR BT.709 first; without it the clip
+  // plays washed out and desaturated in every browser that shows it as SDR (round 17).
+  const hdr = entry.hdr === "hlg" ? "zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p," : "";
+  const base = `${hdr}crop=${cw}:${ch}:${cx}:${cy},scale=${outW}:${outH}:flags=lanczos,setpts=PTS/${speed},fps=${fps},${gradeFilter(entry.grade ?? 1)},format=yuv420p`;
   const n = Math.round(dur * fps);
   const loop = entry.loop ?? "crossfade";
   // Ping-pong easing: the source frames play one for one through the middle of the move and slow to

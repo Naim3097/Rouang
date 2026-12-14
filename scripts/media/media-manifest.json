@@ -1,438 +1,1100 @@
 {
- "rembayung": {
-  "hero": {
-   "src": "/images/projects/rembayung/rembayung-glazed-gable.jpg",
-   "width": 1800,
-   "height": 2400,
-   "bytes": 536712,
-   "wide": {
-    "src": "/images/projects/rembayung/rembayung-glazed-gable-wide.jpg",
-    "width": 1800,
-    "height": 1200,
-    "bytes": 258918
-   },
-   "alt": "Rembayung's glazed timber gable, with the Petronas Twin Towers seen through the glass and the window frames casting shadows across the terracotta floor",
-   "focus": "50% 28%"
+  "rembayung": {
+    "hero": {
+      "src": "/images/projects/rembayung/rembayung-glazed-gable.jpg",
+      "width": 1800,
+      "height": 2400,
+      "bytes": 536712,
+      "wide": {
+        "src": "/images/projects/rembayung/rembayung-glazed-gable-wide.jpg",
+        "width": 1800,
+        "height": 1200,
+        "bytes": 258918
+      },
+      "alt": "Rembayung's glazed timber gable, with the Petronas Twin Towers seen through the glass and the window frames casting shadows across the terracotta floor",
+      "focus": "50% 28%"
+    },
+    "card": {
+      "src": "/images/projects/rembayung/rembayung-a-frame-ceiling.jpg",
+      "width": 1800,
+      "height": 2400,
+      "bytes": 755101,
+      "alt": "The timber-lined A-frame ceiling of the dining hall, rising to a glazed gable",
+      "focus": "50% 40%"
+    },
+    "gallery-0": {
+      "src": "/images/projects/rembayung/rembayung-a-frame-ceiling.jpg",
+      "width": 1800,
+      "height": 2400,
+      "bytes": 755101,
+      "alt": "The timber-lined A-frame ceiling of the dining hall, rising to a glazed gable above a mezzanine",
+      "caption": "The main hall under its timber-lined roof.",
+      "span": "wide"
+    },
+    "gallery-1": {
+      "src": "/images/projects/rembayung/rembayung-table-in-sun.jpg",
+      "width": 1800,
+      "height": 2400,
+      "bytes": 274297,
+      "alt": "A timber table and rattan-backed chair by the window in afternoon sun, with planting outside",
+      "caption": "Timber and rattan by the window.",
+      "span": "narrow"
+    },
+    "gallery-2": {
+      "src": "/images/projects/rembayung/rembayung-batik-frame.jpg",
+      "width": 1800,
+      "height": 2400,
+      "bytes": 394816,
+      "alt": "Blue and white batik stretched across a timber frame beneath the roof, with a rattan lamp below",
+      "caption": "Batik carried on timber frames overhead.",
+      "span": "half"
+    },
+    "gallery-3": {
+      "src": "/images/projects/rembayung/rembayung-long-hall.jpg",
+      "width": 1350,
+      "height": 2400,
+      "bytes": 496948,
+      "alt": "A long dining hall under the A-frame roof, divided down its length by a planted banquette",
+      "caption": "The long hall, divided by a planted banquette.",
+      "span": "half"
+    },
+    "gallery-4": {
+      "src": "/images/projects/rembayung/rembayung-counter-edge.jpg",
+      "width": 1800,
+      "height": 2400,
+      "bytes": 361081,
+      "alt": "Close-up of a timber counter top with a routed groove along its edge, against slatted timber",
+      "caption": "Edge detail on a timber counter.",
+      "span": "narrow"
+    },
+    "gallery-5": {
+      "src": "/images/projects/rembayung/rembayung-rattan-pendant.jpg",
+      "width": 1350,
+      "height": 2400,
+      "bytes": 549299,
+      "alt": "A large rattan pendant lamp hanging under the steel and timber roof, with tables below",
+      "span": "half"
+    },
+    "gallery-6": {
+      "src": "/images/projects/rembayung/rembayung-gable-dining.jpg",
+      "width": 1350,
+      "height": 2400,
+      "bytes": 500497,
+      "alt": "Dining tables with rattan-backed chairs beneath the glazed gable, behind a slatted timber screen",
+      "span": "half"
+    },
+    "gallery-7": {
+      "src": "/images/projects/rembayung/rembayung-stained-glass-screen.jpg",
+      "width": 1350,
+      "height": 2400,
+      "bytes": 576563,
+      "alt": "A partition of corrugated and stained glass in green, blue and amber, hung with woven trays and the Rembayung name",
+      "caption": "Stained glass, woven trays and the restaurant's name.",
+      "span": "half"
+    },
+    "gallery-8": {
+      "src": "/images/projects/rembayung/rembayung-batik-shelves.jpg",
+      "width": 1800,
+      "height": 2400,
+      "bytes": 349601,
+      "alt": "Timber shelving stacked with folded batik cloth above a slatted base",
+      "span": "narrow"
+    },
+    "gallery-9": {
+      "src": "/images/projects/rembayung/rembayung-ground-floor.jpg",
+      "width": 1350,
+      "height": 2400,
+      "bytes": 464388,
+      "alt": "The ground-floor dining room with bentwood chairs, timber blinds and a terracotta and concrete floor",
+      "span": "half"
+    },
+    "gallery-10": {
+      "src": "/images/projects/rembayung/rembayung-upper-dining.jpg",
+      "width": 1350,
+      "height": 2400,
+      "bytes": 543064,
+      "wide": {
+        "src": "/images/projects/rembayung/rembayung-upper-dining-wide.jpg",
+        "width": 2268,
+        "height": 1276,
+        "bytes": 459670
+      },
+      "alt": "Upstairs dining under the pitched timber roof, with rows of tables and planters along the edge",
+      "span": "half"
+    },
+    "gallery-11": {
+      "src": "/images/projects/rembayung/rembayung-brick-wall.jpg",
+      "width": 1350,
+      "height": 2400,
+      "bytes": 567172,
+      "alt": "The dining hall beneath a red brick wall with green and blue stained-glass windows and a mezzanine above",
+      "span": "half"
+    },
+    "gallery-12": {
+      "src": "/images/projects/rembayung/rembayung-service-counter.jpg",
+      "width": 1800,
+      "height": 2400,
+      "bytes": 348532,
+      "alt": "A timber service counter with a slatted front and patterned glass inserts",
+      "span": "narrow"
+    },
+    "gallery-13": {
+      "src": "/images/projects/rembayung/rembayung-screen-and-lantern.jpg",
+      "width": 1350,
+      "height": 2400,
+      "bytes": 426774,
+      "alt": "A slatted timber screen and rattan lantern against the tall glass facade",
+      "span": "half"
+    }
   },
-  "card": {
-   "src": "/images/projects/rembayung/rembayung-a-frame-ceiling.jpg",
-   "width": 1800,
-   "height": 2400,
-   "bytes": 755101,
-   "alt": "The timber-lined A-frame ceiling of the dining hall, rising to a glazed gable",
-   "focus": "50% 40%"
+  "ampang": {
+    "hero": {
+      "src": "/images/projects/ampang/ampang-front-elevation.jpg",
+      "width": 1800,
+      "height": 2400,
+      "bytes": 409838,
+      "wide": {
+        "src": "/images/projects/ampang/ampang-front-elevation-wide.jpg",
+        "width": 2400,
+        "height": 1600,
+        "bytes": 451412
+      },
+      "alt": "The front of the house: a white facade under a grey tiled roof, behind black wrought-iron gates",
+      "focus": "50% 50%"
+    },
+    "card": {
+      "src": "/images/projects/ampang/ampang-arched-doors.jpg",
+      "width": 1600,
+      "height": 2400,
+      "bytes": 204474,
+      "alt": "Arched black-framed double doors under a brass lantern",
+      "focus": "50% 50%"
+    },
+    "gallery-0": {
+      "src": "/images/projects/ampang/ampang-facade.jpg",
+      "width": 2400,
+      "height": 1600,
+      "bytes": 486028,
+      "alt": "The white facade with black window frames, wrought-iron balconies and a tiled roof, seen through trees",
+      "span": "wide"
+    },
+    "gallery-1": {
+      "src": "/images/projects/ampang/ampang-arched-doors.jpg",
+      "width": 1600,
+      "height": 2400,
+      "bytes": 204474,
+      "alt": "Arched black-framed double doors under a brass lantern, with a bench beside them",
+      "span": "narrow"
+    },
+    "gallery-2": {
+      "src": "/images/projects/ampang/ampang-foyer-to-dining.jpg",
+      "width": 1600,
+      "height": 2400,
+      "bytes": 293865,
+      "alt": "The foyer, with a black and white floor inlay and crystal chandelier, looking through an arch to the dining table",
+      "span": "half"
+    },
+    "gallery-3": {
+      "src": "/images/projects/ampang/ampang-corridor.jpg",
+      "width": 1600,
+      "height": 2400,
+      "bytes": 310710,
+      "alt": "A narrow panelled corridor ending in an arched glass door, over a black and white geometric floor",
+      "span": "half"
+    },
+    "gallery-4": {
+      "src": "/images/projects/ampang/ampang-prayer-niche.jpg",
+      "width": 1600,
+      "height": 2400,
+      "bytes": 301147,
+      "alt": "A prayer niche with a pointed arch, set into a geometric lattice wall and lit from within",
+      "span": "narrow"
+    },
+    "gallery-5": {
+      "src": "/images/projects/ampang/ampang-powder-room.jpg",
+      "width": 1600,
+      "height": 2400,
+      "bytes": 421902,
+      "alt": "A powder room with floral wallpaper, an arched mirror between wall lanterns, green tiles and a black vanity",
+      "span": "half"
+    },
+    "gallery-6": {
+      "src": "/images/projects/ampang/ampang-black-joinery.jpg",
+      "width": 1600,
+      "height": 2400,
+      "bytes": 199937,
+      "alt": "Black joinery with ribbed vents and turned brass handles",
+      "span": "narrow"
+    },
+    "gallery-7": {
+      "src": "/images/projects/ampang/ampang-velvet-seat.jpg",
+      "width": 1600,
+      "height": 2400,
+      "bytes": 196960,
+      "alt": "A tufted red velvet seat set into an arched recess in white joinery",
+      "span": "half"
+    },
+    "gallery-8": {
+      "src": "/images/projects/ampang/ampang-dressing-arch.jpg",
+      "width": 1600,
+      "height": 2400,
+      "bytes": 224117,
+      "alt": "A timber-lined arch opening into a dressing area with a lit mirror and brass lantern",
+      "span": "half"
+    },
+    "gallery-9": {
+      "src": "/images/projects/ampang/ampang-dressing-room.jpg",
+      "width": 1600,
+      "height": 2400,
+      "bytes": 207410,
+      "alt": "A dark timber wardrobe with lit open shelves beside a dressing table",
+      "span": "narrow"
+    },
+    "gallery-10": {
+      "src": "/images/projects/ampang/ampang-wall-lights.jpg",
+      "width": 1600,
+      "height": 2400,
+      "bytes": 242060,
+      "alt": "Black-shaded brass wall lights against black panelling",
+      "span": "narrow"
+    },
+    "gallery-11": {
+      "src": "/images/projects/ampang/ampang-leather-handles.jpg",
+      "width": 1600,
+      "height": 2400,
+      "bytes": 87577,
+      "alt": "Stitched black leather handles on cream wardrobe doors",
+      "span": "narrow"
+    },
+    "collection-0": {
+      "src": "/images/projects/ampang/set/ampang-7881.jpg",
+      "width": 2400,
+      "height": 1601,
+      "bytes": 345369,
+      "alt": "The living room's black-framed sofa set around a dark coffee table, under sheer and gold curtains",
+      "span": "half"
+    },
+    "collection-1": {
+      "src": "/images/projects/ampang/set/ampang-8040.jpg",
+      "width": 2400,
+      "height": 1601,
+      "bytes": 267746,
+      "alt": "The dining room: a long black table under crystal chandeliers, with a lit arched niche at its end",
+      "span": "half"
+    },
+    "collection-2": {
+      "src": "/images/projects/ampang/set/ampang-7760.jpg",
+      "width": 1601,
+      "height": 2400,
+      "bytes": 312942,
+      "alt": "A panelled corridor under crystal chandeliers, ending in an arched glass door over a black and white floor",
+      "span": "narrow"
+    },
+    "collection-3": {
+      "src": "/images/projects/ampang/set/ampang-7750.jpg",
+      "width": 1600,
+      "height": 2400,
+      "bytes": 406036,
+      "alt": "The prayer niche, lit from within, set into the lattice wall",
+      "span": "narrow"
+    },
+    "collection-4": {
+      "src": "/images/projects/ampang/set/ampang-8090.jpg",
+      "width": 1601,
+      "height": 2400,
+      "bytes": 225738,
+      "alt": "The kitchen island under a chandelier, with an arched glazed door at the end",
+      "span": "narrow"
+    },
+    "collection-5": {
+      "src": "/images/projects/ampang/set/ampang-8190.jpg",
+      "width": 2400,
+      "height": 1601,
+      "bytes": 143570,
+      "alt": "The walk-in wardrobe: white wardrobes, a fluted island and a red velvet seat in an arched recess",
+      "span": "half"
+    },
+    "collection-6": {
+      "src": "/images/projects/ampang/set/ampang-8449.jpg",
+      "width": 2400,
+      "height": 1601,
+      "bytes": 277023,
+      "alt": "The master bedroom: an upholstered headboard wall between botanical murals",
+      "span": "half"
+    },
+    "collection-7": {
+      "src": "/images/projects/ampang/set/ampang-7674.jpg",
+      "width": 2400,
+      "height": 1600,
+      "bytes": 485823,
+      "alt": "The white facade with black shutters and wrought-iron balconies, behind a tree",
+      "span": "half"
+    },
+    "collection-8": {
+      "src": "/images/projects/ampang/set/ampang-7686.jpg",
+      "width": 2400,
+      "height": 1601,
+      "bytes": 451954,
+      "alt": "The front of the house: a white facade and grey tiled roof behind black wrought-iron gates",
+      "span": "half"
+    },
+    "collection-9": {
+      "src": "/images/projects/ampang/set/ampang-7705.jpg",
+      "width": 2400,
+      "height": 1601,
+      "bytes": 185608,
+      "alt": "The porch: an arched, black-framed front door between tall black-framed windows",
+      "span": "half"
+    },
+    "collection-10": {
+      "src": "/images/projects/ampang/set/ampang-7730.jpg",
+      "width": 2400,
+      "height": 1601,
+      "bytes": 481962,
+      "alt": "The prayer room: a lit, pointed-arch niche in a geometric lattice wall, over a patterned carpet",
+      "span": "half"
+    },
+    "collection-11": {
+      "src": "/images/projects/ampang/set/ampang-7630.jpg",
+      "width": 1601,
+      "height": 2400,
+      "bytes": 375771,
+      "alt": "The white house's upper floors under a grey tiled roof, framed by leaves",
+      "span": "narrow"
+    },
+    "collection-12": {
+      "src": "/images/projects/ampang/set/ampang-7679.jpg",
+      "width": 1600,
+      "height": 2400,
+      "bytes": 356420,
+      "alt": "A corner of the white facade: black shutters, a wrought-iron balcony and wall lanterns",
+      "span": "narrow"
+    },
+    "collection-13": {
+      "src": "/images/projects/ampang/set/ampang-7810.jpg",
+      "width": 1600,
+      "height": 2400,
+      "bytes": 199421,
+      "alt": "Black joinery with ribbed vents and long brass handles",
+      "span": "narrow"
+    },
+    "collection-14": {
+      "src": "/images/projects/ampang/set/ampang-7790.jpg",
+      "width": 2400,
+      "height": 1601,
+      "bytes": 503721,
+      "alt": "The powder room: floral wallpaper, an arched mirror between wall lanterns, green tiles and a black vanity",
+      "span": "half"
+    },
+    "collection-15": {
+      "src": "/images/projects/ampang/set/ampang-7871.jpg",
+      "width": 2400,
+      "height": 1601,
+      "bytes": 336693,
+      "alt": "The formal living room: cream armchairs, built-in shelves and a gold panel lit in its white wall",
+      "span": "half"
+    },
+    "collection-16": {
+      "src": "/images/projects/ampang/set/ampang-7827.jpg",
+      "width": 1600,
+      "height": 2400,
+      "bytes": 114153,
+      "alt": "Twin nickel handles on cream panelled doors",
+      "span": "narrow"
+    },
+    "collection-17": {
+      "src": "/images/projects/ampang/set/ampang-7941.jpg",
+      "width": 1600,
+      "height": 2400,
+      "bytes": 293425,
+      "alt": "From the foyer, a black-framed arch opens onto the dining table beyond a black and white floor inlay",
+      "span": "narrow"
+    },
+    "collection-18": {
+      "src": "/images/projects/ampang/set/ampang-7956.jpg",
+      "width": 1601,
+      "height": 2400,
+      "bytes": 292103,
+      "alt": "A black timber portal with brass wall lights around the home lift",
+      "span": "narrow"
+    },
+    "collection-19": {
+      "src": "/images/projects/ampang/set/ampang-7891.jpg",
+      "width": 2400,
+      "height": 1601,
+      "bytes": 393911,
+      "alt": "A gold panel set into white panelling between black wall lights",
+      "span": "half"
+    },
+    "collection-20": {
+      "src": "/images/projects/ampang/set/ampang-8045.jpg",
+      "width": 2400,
+      "height": 1601,
+      "bytes": 294315,
+      "alt": "The dining room from its corner, with a tall arched mirror and the lit niche",
+      "span": "half"
+    },
+    "collection-21": {
+      "src": "/images/projects/ampang/set/ampang-8060.jpg",
+      "width": 2400,
+      "height": 1601,
+      "bytes": 203640,
+      "alt": "An arched, black-framed glazed door between glass shelves",
+      "span": "half"
+    },
+    "collection-22": {
+      "src": "/images/projects/ampang/set/ampang-8065.jpg",
+      "width": 2400,
+      "height": 1601,
+      "bytes": 245291,
+      "alt": "The kitchen through a wide rounded black arch, under a brass chandelier",
+      "span": "half"
+    },
+    "collection-23": {
+      "src": "/images/projects/ampang/set/ampang-8070.jpg",
+      "width": 2400,
+      "height": 1601,
+      "bytes": 251842,
+      "alt": "Through the black arch to the kitchen island and an arched glazed door",
+      "span": "half"
+    },
+    "collection-24": {
+      "src": "/images/projects/ampang/set/ampang-8075.jpg",
+      "width": 2400,
+      "height": 1601,
+      "bytes": 255632,
+      "alt": "The laundry: black cabinetry around a washing machine, with a marble splashback",
+      "span": "half"
+    },
+    "collection-25": {
+      "src": "/images/projects/ampang/set/ampang-7966.jpg",
+      "width": 1601,
+      "height": 2400,
+      "bytes": 256516,
+      "alt": "White built-in shelving beside a backlit golden stone panel",
+      "span": "narrow"
+    },
+    "collection-26": {
+      "src": "/images/projects/ampang/set/ampang-7996.jpg",
+      "width": 1600,
+      "height": 2400,
+      "bytes": 241765,
+      "alt": "Black-shaded brass wall lights against black panelling",
+      "span": "narrow"
+    },
+    "collection-27": {
+      "src": "/images/projects/ampang/set/ampang-8080.jpg",
+      "width": 1601,
+      "height": 2400,
+      "bytes": 222342,
+      "alt": "A washing machine set into black cabinetry beside louvred doors",
+      "span": "narrow"
+    },
+    "collection-28": {
+      "src": "/images/projects/ampang/set/ampang-8095.jpg",
+      "width": 2400,
+      "height": 1601,
+      "bytes": 303742,
+      "alt": "The kitchen's black cabinetry and marble-topped island, with an arched glazed door beyond",
+      "span": "half"
+    },
+    "collection-29": {
+      "src": "/images/projects/ampang/set/ampang-8105.jpg",
+      "width": 2400,
+      "height": 1601,
+      "bytes": 267066,
+      "alt": "Black cabinetry and a black range hood over a strongly veined marble counter",
+      "span": "half"
+    },
+    "collection-30": {
+      "src": "/images/projects/ampang/set/ampang-8120.jpg",
+      "width": 2400,
+      "height": 1601,
+      "bytes": 277205,
+      "alt": "Tall black cabinets with louvred doors around the fridge, behind the marble island",
+      "span": "half"
+    },
+    "collection-31": {
+      "src": "/images/projects/ampang/set/ampang-8125.jpg",
+      "width": 2400,
+      "height": 1601,
+      "bytes": 336891,
+      "alt": "Down the length of the marble island to an arched glazed door",
+      "span": "half"
+    },
+    "collection-32": {
+      "src": "/images/projects/ampang/set/ampang-8085.jpg",
+      "width": 1601,
+      "height": 2400,
+      "bytes": 231597,
+      "alt": "A black cabinet between brass wall lights, with a veined marble splashback",
+      "span": "narrow"
+    },
+    "collection-33": {
+      "src": "/images/projects/ampang/set/ampang-8157.jpg",
+      "width": 1601,
+      "height": 2400,
+      "bytes": 252058,
+      "alt": "A pull-out shelf unit inside the black kitchen cabinetry",
+      "span": "narrow"
+    },
+    "collection-34": {
+      "src": "/images/projects/ampang/set/ampang-8220.jpg",
+      "width": 1601,
+      "height": 2400,
+      "bytes": 151439,
+      "alt": "The fluted wardrobe island, lit at its base",
+      "span": "narrow"
+    },
+    "collection-35": {
+      "src": "/images/projects/ampang/set/ampang-8205.jpg",
+      "width": 2400,
+      "height": 1601,
+      "bytes": 118537,
+      "alt": "The walk-in wardrobe's fluted, lit island under a crystal chandelier",
+      "span": "half"
+    },
+    "collection-36": {
+      "src": "/images/projects/ampang/set/ampang-8240.jpg",
+      "width": 2400,
+      "height": 1601,
+      "bytes": 139272,
+      "alt": "The walk-in wardrobe from the far end: the island, a vanity and the velvet seat beyond",
+      "span": "half"
+    },
+    "collection-37": {
+      "src": "/images/projects/ampang/set/ampang-8245.jpg",
+      "width": 2400,
+      "height": 1601,
+      "bytes": 261034,
+      "alt": "A twin bedroom: a floral mural over two beds, a desk and oval mirrors by the window",
+      "span": "half"
+    },
+    "collection-38": {
+      "src": "/images/projects/ampang/set/ampang-8275.jpg",
+      "width": 2400,
+      "height": 1601,
+      "bytes": 156140,
+      "alt": "White wardrobes with a lit, glass-fronted display column",
+      "span": "half"
+    },
+    "collection-39": {
+      "src": "/images/projects/ampang/set/ampang-8310.jpg",
+      "width": 2400,
+      "height": 1601,
+      "bytes": 190854,
+      "alt": "A bedroom with a pale upholstered bed and roman blinds",
+      "span": "half"
+    },
+    "collection-40": {
+      "src": "/images/projects/ampang/set/ampang-8315.jpg",
+      "width": 2400,
+      "height": 1601,
+      "bytes": 127603,
+      "alt": "A bed set into an alcove between white wardrobes",
+      "span": "half"
+    },
+    "collection-41": {
+      "src": "/images/projects/ampang/set/ampang-8360.jpg",
+      "width": 2400,
+      "height": 1601,
+      "bytes": 292013,
+      "alt": "A bedroom with a long landscape mural over blue velvet panelling, and a study nook beyond",
+      "span": "half"
+    },
+    "collection-42": {
+      "src": "/images/projects/ampang/set/ampang-8365.jpg",
+      "width": 2400,
+      "height": 1601,
+      "bytes": 253502,
+      "alt": "A study nook with a blue velvet banquette, framed in black",
+      "span": "half"
+    },
+    "collection-43": {
+      "src": "/images/projects/ampang/set/ampang-8375.jpg",
+      "width": 2400,
+      "height": 1601,
+      "bytes": 269922,
+      "alt": "Twin beds against a blue velvet headboard wall under a landscape mural",
+      "span": "half"
+    },
+    "collection-44": {
+      "src": "/images/projects/ampang/set/ampang-8414.jpg",
+      "width": 2400,
+      "height": 1601,
+      "bytes": 220215,
+      "alt": "The home cinema: recliners facing the screen between dark shelving",
+      "span": "half"
+    },
+    "collection-45": {
+      "src": "/images/projects/ampang/set/ampang-8419.jpg",
+      "width": 2400,
+      "height": 1601,
+      "bytes": 247311,
+      "alt": "The home cinema from the side, under its lit ceiling coffer",
+      "span": "half"
+    },
+    "collection-46": {
+      "src": "/images/projects/ampang/set/ampang-8459.jpg",
+      "width": 2400,
+      "height": 1601,
+      "bytes": 266214,
+      "alt": "From the master bed to the arched, timber-lined dressing alcove",
+      "span": "half"
+    },
+    "collection-47": {
+      "src": "/images/projects/ampang/set/ampang-8260.jpg",
+      "width": 1601,
+      "height": 2400,
+      "bytes": 203893,
+      "alt": "Oval mirrors hung over a white desk at the window",
+      "span": "narrow"
+    },
+    "collection-48": {
+      "src": "/images/projects/ampang/set/ampang-8265.jpg",
+      "width": 1600,
+      "height": 2400,
+      "bytes": 174282,
+      "alt": "An oval mirror hung from the ceiling over a white desk",
+      "span": "narrow"
+    },
+    "collection-49": {
+      "src": "/images/projects/ampang/set/ampang-8469.jpg",
+      "width": 1600,
+      "height": 2400,
+      "bytes": 207205,
+      "alt": "Inside the dressing alcove: lit timber shelves and a brass lantern",
+      "span": "narrow"
+    },
+    "collection-50": {
+      "src": "/images/projects/ampang/set/ampang-8499.jpg",
+      "width": 1601,
+      "height": 2400,
+      "bytes": 231804,
+      "alt": "A corner of the master bedroom: the headboard, a bedside lamp and a botanical mural",
+      "span": "narrow"
+    },
+    "collection-51": {
+      "src": "/images/projects/ampang/set/ampang-8519.jpg",
+      "width": 1601,
+      "height": 2400,
+      "bytes": 226785,
+      "alt": "The master bathroom under a crystal chandelier, seen through black-framed arches",
+      "span": "narrow"
+    },
+    "collection-52": {
+      "src": "/images/projects/ampang/set/ampang-8525.jpg",
+      "width": 1601,
+      "height": 2400,
+      "bytes": 222958,
+      "alt": "A bath framed by black arches",
+      "span": "narrow"
+    },
+    "collection-53": {
+      "src": "/images/projects/ampang/set/ampang-8489.jpg",
+      "width": 2400,
+      "height": 1601,
+      "bytes": 258281,
+      "alt": "The dressing alcove's timber arch beside a window desk",
+      "span": "half"
+    },
+    "collection-54": {
+      "src": "/images/projects/ampang/set/ampang-8589.jpg",
+      "width": 2400,
+      "height": 1601,
+      "bytes": 286432,
+      "alt": "The foyer's black and white floor inlay, with a person walking through to the dining room beyond",
+      "span": "half"
+    },
+    "collection-55": {
+      "src": "/images/projects/ampang/set/ampang-8534.jpg",
+      "width": 1601,
+      "height": 2400,
+      "bytes": 303549,
+      "alt": "The staircase beside a lit wall of framed film posters",
+      "span": "narrow"
+    }
   },
-  "gallery-0": {
-   "src": "/images/projects/rembayung/rembayung-a-frame-ceiling.jpg",
-   "width": 1800,
-   "height": 2400,
-   "bytes": 755101,
-   "alt": "The timber-lined A-frame ceiling of the dining hall, rising to a glazed gable above a mezzanine",
-   "caption": "The main hall under its timber-lined roof.",
-   "span": "wide"
+  "seri-wirani-bangi": {
+    "hero": {
+      "src": "/images/projects/seri-wirani-bangi/seri-wirani-dining.jpg",
+      "width": 2400,
+      "height": 1200,
+      "bytes": 234471,
+      "alt": "Design visualisation: the dining room, with a glass-block wall to one side and the garden beyond",
+      "focus": "50% 50%"
+    },
+    "card": {
+      "src": "/images/projects/seri-wirani-bangi/seri-wirani-dining.jpg",
+      "width": 2400,
+      "height": 1200,
+      "bytes": 234471,
+      "alt": "Design visualisation: the dining room beside the garden",
+      "focus": "50% 50%"
+    },
+    "gallery-0": {
+      "src": "/images/projects/seri-wirani-bangi/seri-wirani-living.jpg",
+      "width": 2400,
+      "height": 1200,
+      "bytes": 163505,
+      "alt": "Design visualisation: the living room, with a textured feature wall and sheer curtains to the garden",
+      "span": "wide"
+    },
+    "gallery-1": {
+      "src": "/images/projects/seri-wirani-bangi/seri-wirani-axis.jpg",
+      "width": 1200,
+      "height": 2400,
+      "bytes": 155607,
+      "alt": "Design visualisation: a long view through the house from the entrance towards the garden",
+      "span": "narrow"
+    },
+    "gallery-2": {
+      "src": "/images/projects/seri-wirani-bangi/seri-wirani-dining-kitchen.jpg",
+      "width": 2400,
+      "height": 1200,
+      "bytes": 203863,
+      "alt": "Design visualisation: the dining table, with the kitchen and its timber island behind",
+      "span": "half"
+    },
+    "gallery-3": {
+      "src": "/images/projects/seri-wirani-bangi/seri-wirani-dry-kitchen.jpg",
+      "width": 2400,
+      "height": 1200,
+      "bytes": 177202,
+      "alt": "Design visualisation: the dry kitchen, with a dark timber island and recessed timber shelf against white cabinetry",
+      "span": "half"
+    },
+    "gallery-4": {
+      "src": "/images/projects/seri-wirani-bangi/seri-wirani-kitchen.jpg",
+      "width": 2400,
+      "height": 1200,
+      "bytes": 177671,
+      "alt": "Design visualisation: the kitchen, with timber upper cabinets, pendant lights and an island with stools",
+      "span": "half"
+    },
+    "gallery-5": {
+      "src": "/images/projects/seri-wirani-bangi/seri-wirani-bathroom.jpg",
+      "width": 1350,
+      "height": 2400,
+      "bytes": 293352,
+      "alt": "Design visualisation: the master bathroom, with stone-toned surfaces, black fittings and daylight from a planted lightwell",
+      "span": "narrow"
+    },
+    "gallery-6": {
+      "src": "/images/projects/seri-wirani-bangi/seri-wirani-master-bedroom.jpg",
+      "width": 2400,
+      "height": 1200,
+      "bytes": 199401,
+      "alt": "Design visualisation: the master bedroom, with a textured feature wall, concealed linear lighting and light timber furniture",
+      "span": "half"
+    },
+    "gallery-7": {
+      "src": "/images/projects/seri-wirani-bangi/seri-wirani-facade.jpg",
+      "width": 1200,
+      "height": 2400,
+      "bytes": 128961,
+      "alt": "Design visualisation: the front of the house, white with a timber-framed focal feature",
+      "span": "narrow"
+    },
+    "collection-0": {
+      "src": "/images/projects/seri-wirani-bangi/set/seri-wirani-ext-01.jpg",
+      "width": 2400,
+      "height": 1801,
+      "bytes": 409563,
+      "alt": "Design visualisation: the front of the house, white, with a timber-framed glass-block feature over the porch",
+      "span": "half"
+    },
+    "collection-1": {
+      "src": "/images/projects/seri-wirani-bangi/set/seri-wirani-int-03.jpg",
+      "width": 2400,
+      "height": 1200,
+      "bytes": 265288,
+      "alt": "Design visualisation: from the sofa across to the garden, framed by sheer curtains",
+      "span": "half"
+    },
+    "collection-2": {
+      "src": "/images/projects/seri-wirani-bangi/set/seri-wirani-ext-10.jpg",
+      "width": 1200,
+      "height": 2400,
+      "bytes": 265723,
+      "alt": "Design visualisation: a paved courtyard with a built-in bench and planting",
+      "span": "narrow"
+    },
+    "collection-3": {
+      "src": "/images/projects/seri-wirani-bangi/set/seri-wirani-ext-04.jpg",
+      "width": 1350,
+      "height": 2400,
+      "bytes": 293123,
+      "alt": "Design visualisation: a bathroom with a glass shower, stone-toned surfaces and a planted lightwell",
+      "span": "narrow"
+    },
+    "collection-4": {
+      "src": "/images/projects/seri-wirani-bangi/set/seri-wirani-ext-11.jpg",
+      "width": 1200,
+      "height": 2400,
+      "bytes": 272608,
+      "alt": "Design visualisation: the upper terrace, looking down over the timber-framed glass block",
+      "span": "narrow"
+    },
+    "collection-5": {
+      "src": "/images/projects/seri-wirani-bangi/set/seri-wirani-int-04.jpg",
+      "width": 2400,
+      "height": 1200,
+      "bytes": 163013,
+      "alt": "Design visualisation: the living room, a textured feature wall with the television and the stair beside it",
+      "span": "half"
+    },
+    "collection-6": {
+      "src": "/images/projects/seri-wirani-bangi/set/seri-wirani-int-11.jpg",
+      "width": 2400,
+      "height": 1200,
+      "bytes": 177399,
+      "alt": "Design visualisation: the kitchen, timber upper cabinets above an island with stools",
+      "span": "half"
+    },
+    "collection-7": {
+      "src": "/images/projects/seri-wirani-bangi/set/seri-wirani-ext-02.jpg",
+      "width": 2400,
+      "height": 1200,
+      "bytes": 250215,
+      "alt": "Design visualisation: the house from the street corner, its white walls, flat canopies and timber-framed glass block",
+      "span": "half"
+    },
+    "collection-8": {
+      "src": "/images/projects/seri-wirani-bangi/set/seri-wirani-ext-07.jpg",
+      "width": 2400,
+      "height": 1200,
+      "bytes": 454910,
+      "alt": "Design visualisation: a breeze-block screen beside a tall glazed door in textured white walls",
+      "span": "half"
+    },
+    "collection-9": {
+      "src": "/images/projects/seri-wirani-bangi/set/seri-wirani-ext-08.jpg",
+      "width": 2400,
+      "height": 1200,
+      "bytes": 354423,
+      "alt": "Design visualisation: a covered side terrace with a planter and a breeze-block screen",
+      "span": "half"
+    },
+    "collection-10": {
+      "src": "/images/projects/seri-wirani-bangi/set/seri-wirani-ext-06.jpg",
+      "width": 2400,
+      "height": 1200,
+      "bytes": 310519,
+      "alt": "Design visualisation: the house from the garden, its glass doors open to the lawn under a timber-screened balcony",
+      "span": "half"
+    },
+    "collection-11": {
+      "src": "/images/projects/seri-wirani-bangi/set/seri-wirani-ext-03.jpg",
+      "width": 1350,
+      "height": 2400,
+      "bytes": 483222,
+      "alt": "Design visualisation: the side garden, a lawn under the canopy with a table beyond",
+      "span": "narrow"
+    },
+    "collection-12": {
+      "src": "/images/projects/seri-wirani-bangi/set/seri-wirani-ext-05.jpg",
+      "width": 1350,
+      "height": 2400,
+      "bytes": 567683,
+      "alt": "Design visualisation: the side garden, a lawn along the house below timber screens",
+      "span": "narrow"
+    },
+    "collection-13": {
+      "src": "/images/projects/seri-wirani-bangi/set/seri-wirani-ext-09.jpg",
+      "width": 1200,
+      "height": 2400,
+      "bytes": 128921,
+      "alt": "Design visualisation: the front of the house in a tall view",
+      "span": "narrow"
+    },
+    "collection-14": {
+      "src": "/images/projects/seri-wirani-bangi/set/seri-wirani-int-01.jpg",
+      "width": 2400,
+      "height": 1200,
+      "bytes": 357600,
+      "alt": "Design visualisation: the entrance, a timber bench beside a glazed door to the courtyard",
+      "span": "half"
+    },
+    "collection-15": {
+      "src": "/images/projects/seri-wirani-bangi/set/seri-wirani-int-02.jpg",
+      "width": 2400,
+      "height": 1200,
+      "bytes": 233393,
+      "alt": "Design visualisation: from the entrance bench into the house",
+      "span": "half"
+    },
+    "collection-16": {
+      "src": "/images/projects/seri-wirani-bangi/set/seri-wirani-int-05.jpg",
+      "width": 2400,
+      "height": 1200,
+      "bytes": 184741,
+      "alt": "Design visualisation: the living room from the garden side",
+      "span": "half"
+    },
+    "collection-17": {
+      "src": "/images/projects/seri-wirani-bangi/set/seri-wirani-int-07.jpg",
+      "width": 2400,
+      "height": 1200,
+      "bytes": 234286,
+      "alt": "Design visualisation: the dining room, with a glass-block screen and the garden beyond",
+      "span": "half"
+    },
+    "collection-18": {
+      "src": "/images/projects/seri-wirani-bangi/set/seri-wirani-int-08.jpg",
+      "width": 2400,
+      "height": 1200,
+      "bytes": 203533,
+      "alt": "Design visualisation: the dining table, with the kitchen island behind",
+      "span": "half"
+    },
+    "collection-19": {
+      "src": "/images/projects/seri-wirani-bangi/set/seri-wirani-int-09.jpg",
+      "width": 2400,
+      "height": 1200,
+      "bytes": 176957,
+      "alt": "Design visualisation: the dry kitchen, a dark timber island with bar stools",
+      "span": "half"
+    },
+    "collection-20": {
+      "src": "/images/projects/seri-wirani-bangi/set/seri-wirani-int-10.jpg",
+      "width": 2400,
+      "height": 1200,
+      "bytes": 249938,
+      "alt": "Design visualisation: the dining table and the living room beyond, beside a glass-block wall",
+      "span": "half"
+    },
+    "collection-21": {
+      "src": "/images/projects/seri-wirani-bangi/set/seri-wirani-int-12.jpg",
+      "width": 2400,
+      "height": 1200,
+      "bytes": 144609,
+      "alt": "Design visualisation: the kitchen's tall cabinets and fridge, with the garden through the door",
+      "span": "half"
+    },
+    "collection-22": {
+      "src": "/images/projects/seri-wirani-bangi/set/seri-wirani-int-13.jpg",
+      "width": 2400,
+      "height": 1200,
+      "bytes": 133858,
+      "alt": "Design visualisation: the wet kitchen, a run of timber and white cabinets under a window",
+      "span": "half"
+    },
+    "collection-23": {
+      "src": "/images/projects/seri-wirani-bangi/set/seri-wirani-int-14.jpg",
+      "width": 2400,
+      "height": 1200,
+      "bytes": 161920,
+      "alt": "Design visualisation: the living room and its open stair",
+      "span": "half"
+    },
+    "collection-24": {
+      "src": "/images/projects/seri-wirani-bangi/set/seri-wirani-int-06.jpg",
+      "width": 1200,
+      "height": 2400,
+      "bytes": 155405,
+      "alt": "Design visualisation: a long view from the entrance towards the garden",
+      "span": "narrow"
+    },
+    "collection-25": {
+      "src": "/images/projects/seri-wirani-bangi/set/seri-wirani-int-15.jpg",
+      "width": 1200,
+      "height": 2400,
+      "bytes": 170263,
+      "alt": "Design visualisation: the laundry, a washer and dryer under open shelves",
+      "span": "narrow"
+    }
   },
-  "gallery-1": {
-   "src": "/images/projects/rembayung/rembayung-table-in-sun.jpg",
-   "width": 1800,
-   "height": 2400,
-   "bytes": 274297,
-   "alt": "A timber table and rattan-backed chair by the window in afternoon sun, with planting outside",
-   "caption": "Timber and rattan by the window.",
-   "span": "narrow"
+  "kota-warisan-sepang": {
+    "hero": {
+      "src": "/images/projects/kota-warisan-sepang/kota-warisan-family-hall.jpg",
+      "width": 1469,
+      "height": 720,
+      "bytes": 86671,
+      "alt": "Design visualisation: the upstairs family hall, with a layered ceiling, pale walls and black doors",
+      "focus": "50% 50%"
+    },
+    "card": {
+      "src": "/images/projects/kota-warisan-sepang/kota-warisan-guest-room.jpg",
+      "width": 1404,
+      "height": 768,
+      "bytes": 112568,
+      "alt": "Design visualisation: the guest bedroom, with panelled walls and warm bedside lights",
+      "focus": "50% 50%"
+    },
+    "gallery-0": {
+      "src": "/images/projects/kota-warisan-sepang/kota-warisan-guest-room.jpg",
+      "width": 1404,
+      "height": 768,
+      "bytes": 112568,
+      "alt": "Design visualisation: the guest bedroom, with panelled walls, a ceiling fan and warm bedside lights",
+      "span": "wide"
+    },
+    "gallery-1": {
+      "src": "/images/projects/kota-warisan-sepang/kota-warisan-guest-wardrobe.jpg",
+      "width": 1456,
+      "height": 735,
+      "bytes": 70619,
+      "alt": "Design visualisation: full-height wardrobes with panelled doors in the guest room",
+      "span": "half"
+    },
+    "gallery-2": {
+      "src": "/images/projects/kota-warisan-sepang/kota-warisan-guest-dressing.jpg",
+      "width": 1562,
+      "height": 688,
+      "bytes": 91927,
+      "alt": "Design visualisation: a dressing corner with an arched mirror beside the window",
+      "span": "half"
+    }
   },
-  "gallery-2": {
-   "src": "/images/projects/rembayung/rembayung-batik-frame.jpg",
-   "width": 1800,
-   "height": 2400,
-   "bytes": 394816,
-   "alt": "Blue and white batik stretched across a timber frame beneath the roof, with a rattan lamp below",
-   "caption": "Batik carried on timber frames overhead.",
-   "span": "half"
-  },
-  "gallery-3": {
-   "src": "/images/projects/rembayung/rembayung-long-hall.jpg",
-   "width": 1350,
-   "height": 2400,
-   "bytes": 496948,
-   "alt": "A long dining hall under the A-frame roof, divided down its length by a planted banquette",
-   "caption": "The long hall, divided by a planted banquette.",
-   "span": "half"
-  },
-  "gallery-4": {
-   "src": "/images/projects/rembayung/rembayung-counter-edge.jpg",
-   "width": 1800,
-   "height": 2400,
-   "bytes": 361081,
-   "alt": "Close-up of a timber counter top with a routed groove along its edge, against slatted timber",
-   "caption": "Edge detail on a timber counter.",
-   "span": "narrow"
-  },
-  "gallery-5": {
-   "src": "/images/projects/rembayung/rembayung-rattan-pendant.jpg",
-   "width": 1350,
-   "height": 2400,
-   "bytes": 549299,
-   "alt": "A large rattan pendant lamp hanging under the steel and timber roof, with tables below",
-   "span": "half"
-  },
-  "gallery-6": {
-   "src": "/images/projects/rembayung/rembayung-gable-dining.jpg",
-   "width": 1350,
-   "height": 2400,
-   "bytes": 500497,
-   "alt": "Dining tables with rattan-backed chairs beneath the glazed gable, behind a slatted timber screen",
-   "span": "half"
-  },
-  "gallery-7": {
-   "src": "/images/projects/rembayung/rembayung-stained-glass-screen.jpg",
-   "width": 1350,
-   "height": 2400,
-   "bytes": 576563,
-   "alt": "A partition of corrugated and stained glass in green, blue and amber, hung with woven trays and the Rembayung name",
-   "caption": "Stained glass, woven trays and the restaurant's name.",
-   "span": "half"
-  },
-  "gallery-8": {
-   "src": "/images/projects/rembayung/rembayung-batik-shelves.jpg",
-   "width": 1800,
-   "height": 2400,
-   "bytes": 349601,
-   "alt": "Timber shelving stacked with folded batik cloth above a slatted base",
-   "span": "narrow"
-  },
-  "gallery-9": {
-   "src": "/images/projects/rembayung/rembayung-ground-floor.jpg",
-   "width": 1350,
-   "height": 2400,
-   "bytes": 464388,
-   "alt": "The ground-floor dining room with bentwood chairs, timber blinds and a terracotta and concrete floor",
-   "span": "half"
-  },
-  "gallery-10": {
-   "src": "/images/projects/rembayung/rembayung-upper-dining.jpg",
-   "width": 1350,
-   "height": 2400,
-   "bytes": 543064,
-   "wide": {
-    "src": "/images/projects/rembayung/rembayung-upper-dining-wide.jpg",
-    "width": 2268,
-    "height": 1276,
-    "bytes": 459670
-   },
-   "alt": "Upstairs dining under the pitched timber roof, with rows of tables and planters along the edge",
-   "span": "half"
-  },
-  "gallery-11": {
-   "src": "/images/projects/rembayung/rembayung-brick-wall.jpg",
-   "width": 1350,
-   "height": 2400,
-   "bytes": 567172,
-   "alt": "The dining hall beneath a red brick wall with green and blue stained-glass windows and a mezzanine above",
-   "span": "half"
-  },
-  "gallery-12": {
-   "src": "/images/projects/rembayung/rembayung-service-counter.jpg",
-   "width": 1800,
-   "height": 2400,
-   "bytes": 348532,
-   "alt": "A timber service counter with a slatted front and patterned glass inserts",
-   "span": "narrow"
-  },
-  "gallery-13": {
-   "src": "/images/projects/rembayung/rembayung-screen-and-lantern.jpg",
-   "width": 1350,
-   "height": 2400,
-   "bytes": 426774,
-   "alt": "A slatted timber screen and rattan lantern against the tall glass facade",
-   "span": "half"
+  "warung-soho": {
+    "hero": {
+      "src": "/images/projects/warung-soho/warung-soho-dining.jpg",
+      "width": 1080,
+      "height": 607,
+      "bytes": 101107,
+      "alt": "Design visualisation: the dining room, with green chairs, marble-topped tables and a red service counter",
+      "focus": "50% 50%"
+    },
+    "card": {
+      "src": "/images/projects/warung-soho/warung-soho-dining.jpg",
+      "width": 1080,
+      "height": 607,
+      "bytes": 101107,
+      "alt": "Design visualisation: the dining room of Warung Soho",
+      "focus": "50% 50%"
+    },
+    "gallery-0": {
+      "src": "/images/projects/warung-soho/warung-soho-terrace.jpg",
+      "width": 1080,
+      "height": 607,
+      "bytes": 125853,
+      "alt": "Design visualisation: rattan chairs on the covered terrace, open to the street",
+      "span": "half"
+    },
+    "gallery-1": {
+      "src": "/images/projects/warung-soho/warung-soho-buffet.jpg",
+      "width": 1080,
+      "height": 607,
+      "bytes": 97969,
+      "alt": "Design visualisation: the buffet counter in front of a leaf-pattern mural",
+      "span": "half"
+    },
+    "gallery-2": {
+      "src": "/images/projects/warung-soho/warung-soho-glasshouse.jpg",
+      "width": 1080,
+      "height": 607,
+      "bytes": 124379,
+      "alt": "Design visualisation: tables along a glazed wall with hanging planting and rattan pendants",
+      "span": "half"
+    },
+    "gallery-3": {
+      "src": "/images/projects/warung-soho/warung-soho-counter.jpg",
+      "width": 1080,
+      "height": 607,
+      "bytes": 81681,
+      "alt": "Design visualisation: the red-tiled service counter with timber slatted panels",
+      "span": "half"
+    }
   }
- },
- "ampang": {
-  "hero": {
-   "src": "/images/projects/ampang/ampang-porch.jpg",
-   "width": 2400,
-   "height": 1601,
-   "bytes": 188334,
-   "alt": "The porch: an arched, black-framed front door beside full-height black-framed windows on a white wall",
-   "focus": "50% 55%"
-  },
-  "card": {
-   "src": "/images/projects/ampang/ampang-arched-doors.jpg",
-   "width": 1600,
-   "height": 2400,
-   "bytes": 204474,
-   "alt": "Arched black-framed double doors under a brass lantern",
-   "focus": "50% 50%"
-  },
-  "gallery-0": {
-   "src": "/images/projects/ampang/ampang-facade.jpg",
-   "width": 2400,
-   "height": 1600,
-   "bytes": 486028,
-   "alt": "The white facade with black window frames, wrought-iron balconies and a tiled roof, seen through trees",
-   "span": "wide"
-  },
-  "gallery-1": {
-   "src": "/images/projects/ampang/ampang-arched-doors.jpg",
-   "width": 1600,
-   "height": 2400,
-   "bytes": 204474,
-   "alt": "Arched black-framed double doors under a brass lantern, with a bench beside them",
-   "span": "narrow"
-  },
-  "gallery-2": {
-   "src": "/images/projects/ampang/ampang-foyer-to-dining.jpg",
-   "width": 1600,
-   "height": 2400,
-   "bytes": 293865,
-   "alt": "The foyer, with a black and white floor inlay and crystal chandelier, looking through an arch to the dining table",
-   "span": "half"
-  },
-  "gallery-3": {
-   "src": "/images/projects/ampang/ampang-corridor.jpg",
-   "width": 1600,
-   "height": 2400,
-   "bytes": 310710,
-   "alt": "A narrow panelled corridor ending in an arched glass door, over a black and white geometric floor",
-   "span": "half"
-  },
-  "gallery-4": {
-   "src": "/images/projects/ampang/ampang-prayer-niche.jpg",
-   "width": 1600,
-   "height": 2400,
-   "bytes": 301147,
-   "alt": "A prayer niche with a pointed arch, set into a geometric lattice wall and lit from within",
-   "span": "narrow"
-  },
-  "gallery-5": {
-   "src": "/images/projects/ampang/ampang-powder-room.jpg",
-   "width": 1600,
-   "height": 2400,
-   "bytes": 421902,
-   "alt": "A powder room with floral wallpaper, an arched mirror between wall lanterns, green tiles and a black vanity",
-   "span": "half"
-  },
-  "gallery-6": {
-   "src": "/images/projects/ampang/ampang-black-joinery.jpg",
-   "width": 1600,
-   "height": 2400,
-   "bytes": 199937,
-   "alt": "Black joinery with ribbed vents and turned brass handles",
-   "span": "narrow"
-  },
-  "gallery-7": {
-   "src": "/images/projects/ampang/ampang-velvet-seat.jpg",
-   "width": 1600,
-   "height": 2400,
-   "bytes": 196960,
-   "alt": "A tufted red velvet seat set into an arched recess in white joinery",
-   "span": "half"
-  },
-  "gallery-8": {
-   "src": "/images/projects/ampang/ampang-dressing-arch.jpg",
-   "width": 1600,
-   "height": 2400,
-   "bytes": 224117,
-   "alt": "A timber-lined arch opening into a dressing area with a lit mirror and brass lantern",
-   "span": "half"
-  },
-  "gallery-9": {
-   "src": "/images/projects/ampang/ampang-dressing-room.jpg",
-   "width": 1600,
-   "height": 2400,
-   "bytes": 207410,
-   "alt": "A dark timber wardrobe with lit open shelves beside a dressing table",
-   "span": "narrow"
-  },
-  "gallery-10": {
-   "src": "/images/projects/ampang/ampang-wall-lights.jpg",
-   "width": 1600,
-   "height": 2400,
-   "bytes": 242060,
-   "alt": "Black-shaded brass wall lights against black panelling",
-   "span": "narrow"
-  },
-  "gallery-11": {
-   "src": "/images/projects/ampang/ampang-leather-handles.jpg",
-   "width": 1600,
-   "height": 2400,
-   "bytes": 87577,
-   "alt": "Stitched black leather handles on cream wardrobe doors",
-   "span": "narrow"
-  }
- },
- "seri-wirani-bangi": {
-  "hero": {
-   "src": "/images/projects/seri-wirani-bangi/seri-wirani-dining.jpg",
-   "width": 2400,
-   "height": 1200,
-   "bytes": 234471,
-   "alt": "Design visualisation: the dining room, with a glass-block wall to one side and the garden beyond",
-   "focus": "50% 50%"
-  },
-  "card": {
-   "src": "/images/projects/seri-wirani-bangi/seri-wirani-dining.jpg",
-   "width": 2400,
-   "height": 1200,
-   "bytes": 234471,
-   "alt": "Design visualisation: the dining room beside the garden",
-   "focus": "50% 50%"
-  },
-  "gallery-0": {
-   "src": "/images/projects/seri-wirani-bangi/seri-wirani-living.jpg",
-   "width": 2400,
-   "height": 1200,
-   "bytes": 163505,
-   "alt": "Design visualisation: the living room, with a textured feature wall and sheer curtains to the garden",
-   "span": "wide"
-  },
-  "gallery-1": {
-   "src": "/images/projects/seri-wirani-bangi/seri-wirani-axis.jpg",
-   "width": 1200,
-   "height": 2400,
-   "bytes": 155607,
-   "alt": "Design visualisation: a long view through the house from the entrance towards the garden",
-   "span": "narrow"
-  },
-  "gallery-2": {
-   "src": "/images/projects/seri-wirani-bangi/seri-wirani-dining-kitchen.jpg",
-   "width": 2400,
-   "height": 1200,
-   "bytes": 203863,
-   "alt": "Design visualisation: the dining table, with the kitchen and its timber island behind",
-   "span": "half"
-  },
-  "gallery-3": {
-   "src": "/images/projects/seri-wirani-bangi/seri-wirani-dry-kitchen.jpg",
-   "width": 2400,
-   "height": 1200,
-   "bytes": 177202,
-   "alt": "Design visualisation: the dry kitchen, with a dark timber island and recessed timber shelf against white cabinetry",
-   "span": "half"
-  },
-  "gallery-4": {
-   "src": "/images/projects/seri-wirani-bangi/seri-wirani-kitchen.jpg",
-   "width": 2400,
-   "height": 1200,
-   "bytes": 177671,
-   "alt": "Design visualisation: the kitchen, with timber upper cabinets, pendant lights and an island with stools",
-   "span": "half"
-  },
-  "gallery-5": {
-   "src": "/images/projects/seri-wirani-bangi/seri-wirani-bathroom.jpg",
-   "width": 1350,
-   "height": 2400,
-   "bytes": 293352,
-   "alt": "Design visualisation: the master bathroom, with stone-toned surfaces, black fittings and daylight from a planted lightwell",
-   "span": "narrow"
-  },
-  "gallery-6": {
-   "src": "/images/projects/seri-wirani-bangi/seri-wirani-master-bedroom.jpg",
-   "width": 2400,
-   "height": 1200,
-   "bytes": 199401,
-   "alt": "Design visualisation: the master bedroom, with a textured feature wall, concealed linear lighting and light timber furniture",
-   "span": "half"
-  },
-  "gallery-7": {
-   "src": "/images/projects/seri-wirani-bangi/seri-wirani-facade.jpg",
-   "width": 1200,
-   "height": 2400,
-   "bytes": 128961,
-   "alt": "Design visualisation: the front of the house, white with a timber-framed focal feature",
-   "span": "narrow"
-  }
- },
- "kota-warisan-sepang": {
-  "hero": {
-   "src": "/images/projects/kota-warisan-sepang/kota-warisan-family-hall.jpg",
-   "width": 1469,
-   "height": 720,
-   "bytes": 86671,
-   "alt": "Design visualisation: the upstairs family hall, with a layered ceiling, pale walls and black doors",
-   "focus": "50% 50%"
-  },
-  "card": {
-   "src": "/images/projects/kota-warisan-sepang/kota-warisan-guest-room.jpg",
-   "width": 1404,
-   "height": 768,
-   "bytes": 112568,
-   "alt": "Design visualisation: the guest bedroom, with panelled walls and warm bedside lights",
-   "focus": "50% 50%"
-  },
-  "gallery-0": {
-   "src": "/images/projects/kota-warisan-sepang/kota-warisan-guest-room.jpg",
-   "width": 1404,
-   "height": 768,
-   "bytes": 112568,
-   "alt": "Design visualisation: the guest bedroom, with panelled walls, a ceiling fan and warm bedside lights",
-   "span": "wide"
-  },
-  "gallery-1": {
-   "src": "/images/projects/kota-warisan-sepang/kota-warisan-guest-wardrobe.jpg",
-   "width": 1456,
-   "height": 735,
-   "bytes": 70619,
-   "alt": "Design visualisation: full-height wardrobes with panelled doors in the guest room",
-   "span": "half"
-  },
-  "gallery-2": {
-   "src": "/images/projects/kota-warisan-sepang/kota-warisan-guest-dressing.jpg",
-   "width": 1562,
-   "height": 688,
-   "bytes": 91927,
-   "alt": "Design visualisation: a dressing corner with an arched mirror beside the window",
-   "span": "half"
-  }
- },
- "warung-soho": {
-  "hero": {
-   "src": "/images/projects/warung-soho/warung-soho-dining.jpg",
-   "width": 1080,
-   "height": 607,
-   "bytes": 101107,
-   "alt": "Design visualisation: the dining room, with green chairs, marble-topped tables and a red service counter",
-   "focus": "50% 50%"
-  },
-  "card": {
-   "src": "/images/projects/warung-soho/warung-soho-dining.jpg",
-   "width": 1080,
-   "height": 607,
-   "bytes": 101107,
-   "alt": "Design visualisation: the dining room of Warung Soho",
-   "focus": "50% 50%"
-  },
-  "gallery-0": {
-   "src": "/images/projects/warung-soho/warung-soho-terrace.jpg",
-   "width": 1080,
-   "height": 607,
-   "bytes": 125853,
-   "alt": "Design visualisation: rattan chairs on the covered terrace, open to the street",
-   "span": "half"
-  },
-  "gallery-1": {
-   "src": "/images/projects/warung-soho/warung-soho-buffet.jpg",
-   "width": 1080,
-   "height": 607,
-   "bytes": 97969,
-   "alt": "Design visualisation: the buffet counter in front of a leaf-pattern mural",
-   "span": "half"
-  },
-  "gallery-2": {
-   "src": "/images/projects/warung-soho/warung-soho-glasshouse.jpg",
-   "width": 1080,
-   "height": 607,
-   "bytes": 124379,
-   "alt": "Design visualisation: tables along a glazed wall with hanging planting and rattan pendants",
-   "span": "half"
-  },
-  "gallery-3": {
-   "src": "/images/projects/warung-soho/warung-soho-counter.jpg",
-   "width": 1080,
-   "height": 607,
-   "bytes": 81681,
-   "alt": "Design visualisation: the red-tiled service counter with timber slatted panels",
-   "span": "half"
-  }
- }
 }

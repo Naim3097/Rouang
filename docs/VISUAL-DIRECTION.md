@@ -572,6 +572,40 @@ needs. The rooms still come up over each other as cards (round 12).
   - Desktops and tablets have no sliding toolbar, so nothing changes there. A browser's phone
     emulation has none either, which is why it looked centred in testing.
 
+## Round 17 (14 Dec 2026): project details, a full film, complete sets
+
+- **Selected work (home).** Each open card now carries the client's details for it: name; type and
+  place; ROUANG's role; the scope of work, where given; then the stage, or "Completed" and the year,
+  as the label. Rembayung, the flagship, shows the same through its facts block. The write-ups run
+  to four or five lines, long enough to cross the busier parts of the pictures (the fence slats on
+  Seri Wirani, the shelves on Warung Soho). So every card now has the soft pool that only Ampang's
+  gate had: Milky White behind ink words, a lighter ink behind Milky White ones, flat across the
+  words and fading beyond them. Ampang's home picture is now the corner of its facade.
+- **The full film (Ampang).** After the opening, in place of the first row of photographs: the
+  videographer's film at 16:9, no wider than 1280 px or 128% of the screen's height. Until it is
+  asked for it is a still (the dining room at 1:10) under a dim veil, with "Play the film · 4:45" in
+  the site's own pill. The whole frame is the button. Nothing of the film loads before then. Pressed,
+  it plays with sound and the browser's controls. The still stays over it until the first frame is
+  showing, so it never flashes black. The caption: the title on the left, "Film with sound · 4:45"
+  on the right.
+- **Complete sets with "View more".** Ampang's 56 photographs (after Materials and finishes, on
+  kapur) and Seri Wirani's 26 renders (inside Problems worth solving, on ink) use the gallery's own
+  rows. The first rows, at least seven pictures, are shown; "View more (N)" in the outline pill
+  brings the rest. They are not in the page until then, then load as they near the screen. Focus
+  moves to the first new row. A project with a set no longer repeats its leftover rows as "More
+  photographs" at the end.
+- **Seri Wirani.** "RO (2)", the house from the street corner, follows the opening at 16:9. The
+  three garden views sit beside "How the space was arranged": portrait, wide, portrait in one row,
+  each in its own frame. The set opens on renders not shown higher on the page. In motion has three
+  site clips, cut and graded like the other loops (HDR tone-mapped to standard range).
+- **About.** The founders' own portraits replace the stand-ins: the same 4:5 frame and grade, the
+  eyes on one line a fifth of the way down. The team list has nine names.
+- **The floating button** now shows on desktops and laptops too, 24 px from the bottom-right
+  corner, with the same look and behaviour as on phones: the mark in a black circle, opening
+  sideways to "Discuss your project" (WhatsApp). On pages too short to scroll past the first screen
+  before the footer comes into view (Insights, Projects on a laptop), it appears halfway to the
+  footer instead, so it shows on every page but Contact.
+
 ## Motion from real footage
 
 The site's project films are short silent loops cut from real footage of the finished rooms, never

@@ -203,12 +203,12 @@
   margin-bottom: 1.75rem;
 }
 
-/* One treatment for both stand-ins: a monochrome grade with a little more contrast, which evens
-   out their different backdrops (one mottled brown, one charcoal) and skin tones, and a soft dark
-   vignette that takes the lighter backdrop down towards the darker one and leaves the faces as
-   they are. Framed alike: each photograph's `focus` (app/about/page.tsx) sets its eyes on one line
-   a third of the way down the frame (34%), and its zoom draws it in about that line, so the eyes
-   stay on it and the faces come out the same size. */
+/* One treatment for both portraits: a monochrome grade with a little more contrast and a soft dark
+   vignette. The founders' own portraits (round 17) are already black and white on a dark backdrop,
+   so the grade changes little; it was set for the stand-ins before them, whose backdrops and skin
+   tones differed. Framed alike: each photograph's `focus` (app/about/page.tsx) sets its eyes on one
+   line, a fifth of the way down the frame for these two, and its zoom draws it in so the faces come
+   out the same size. */
 .about-founder-photo {
   filter: grayscale(1) contrast(1.1);
   scale: var(--about-founder-zoom, 1);

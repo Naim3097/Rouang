@@ -1,4 +1,4 @@
-import type { Project } from "@/lib/content";
+import { type Project, projectRole, projectStage } from "@/lib/content";
 
 /**
  * Project facts set out like the title block of an architectural drawing sheet:
@@ -9,17 +9,20 @@ export function TitleBlock({
   tone = "light",
   className = "",
 }: {
-  project: Pick<Project, "type" | "location" | "year" | "scope" | "area" | "sector" | "visualisation">;
+  project: Pick<Project, "type" | "location" | "year" | "scope" | "role" | "stage" | "works" | "area" | "sector" | "visualisation">;
   tone?: "light" | "dark";
   className?: string;
 }) {
+  const stage = projectStage(project);
   const rows: [string, string | null][] = [
     ["Type", project.type],
     ["Location", project.location],
-    ["Our role", project.scope.join(", ")],
+    ["Our role", projectRole(project)],
     ["Area", project.area],
-    // A proposal has a stage, not a completion date.
-    project.visualisation ? ["Stage", ["Design proposal", project.year].filter(Boolean).join(", ")] : ["Completed", project.year],
+    // A project still in design or being built has a stage, not a completion date.
+    stage ? ["Stage", stage] : ["Completed", project.year],
+    // "Scope of work" on a project being built, "Proposed scope" on a proposal (round 17).
+    [project.works?.label ?? "Scope", project.works?.value ?? null],
   ];
   const visible = rows.filter(([, v]) => v);
   const line = tone === "dark" ? "border-kapur/15" : "border-ink/15";

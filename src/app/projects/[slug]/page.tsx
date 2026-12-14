@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { type CSSProperties, ViewTransition } from "react";
+import { ViewTransition } from "react";
 import { CurveRule } from "@/components/brand/Brand";
+import { Collection, GalleryRow, planGallery } from "@/components/projects/Gallery";
 import { shownImage } from "@/components/projects/images";
 import { TitleBlock } from "@/components/projects/TitleBlock";
 import { MoreProjects, otherProjects } from "@/components/projects/MoreProjects";
 import { DraftTag } from "@/components/projects/ProjectIndex";
+import { Reel } from "@/components/projects/Reel";
 import { ButtonLink } from "@/components/ui/Button";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Figure } from "@/components/ui/Figure";
@@ -15,8 +17,8 @@ import { Film, type FilmSource } from "@/components/ui/Film";
 import { HeroImage } from "@/components/ui/HeroImage";
 import { Pending } from "@/components/ui/Section";
 import { Label } from "@/components/ui/Typography";
-import { getProject, getProjects, getServices, type Project, staticSlugs } from "@/lib/content";
-import type { GalleryItem, Image as ImageData } from "@/lib/content/schema";
+import { getProject, getProjects, getServices, type Project, projectRole, projectStage, staticSlugs } from "@/lib/content";
+import type { Image as ImageData } from "@/lib/content/schema";
 import { SHOW_DRAFTS, SHOW_NOTES } from "@/lib/env";
 import { pageMetadata } from "@/lib/seo";
 
@@ -70,11 +72,18 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
   // it. A chapter still awaiting the studio's words (a stub, shown on the development server only)
   // takes none, so the rows fall the same way there as on every deployed site. Chapters are numbered
   // in the order they show, so a missing one leaves no gap in the numbering.
+  // A project with a film of its own opens the case study with it instead of the first row (round 17),
+  // and the rows start with the first chapter. One with a complete set (`collection`) shows the
+  // rest of its photographs there, so the rows left over are not shown again at the end.
   const rows = planGallery(gallery);
-  const lead = rows[0] ?? null;
-  let cursor = 1;
+  const lead = project.reel ? null : (rows[0] ?? null);
+  let cursor = project.reel ? 0 : 1;
   const threaded = visibleChapters.map((c) => (c.body ? (rows[cursor++] ?? null) : null));
-  const remainder = rows.slice(cursor);
+  const remainder = project.collection ? [] : rows.slice(cursor);
+  const collection = project.collection
+    ? { ...project.collection, items: project.collection.items.map((g) => shownImage(g)).filter((g) => g !== null) }
+    : null;
+  const collectionNoun = project.visualisation ? "visualisations" : "photographs";
 
   // The ground the closing section follows: the last section rendered above it (the sections run
   // facts, chapters, In motion, materials, constraints, more photographs). On the same Milky White,
@@ -85,13 +94,17 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
     ? "kapur"
     : project.challenges.length || showStubs
       ? "dark"
-      : project.materials.length
-        ? "deep"
-        : project.loops.length
-          ? "dark"
-          : "kapur";
+      : collection?.after === "materials"
+        ? "kapur"
+        : project.materials.length
+          ? "deep"
+          : project.loops.length
+            ? "dark"
+            : "kapur";
 
-  const facts = [project.sector === "commercial" ? "Commercial" : "Residential", project.type, project.location, project.visualisation ? "Design proposal" : null]
+  // The sector, unless the type already says it ("Residential", round 17), then the stage.
+  const sector = project.sector === "commercial" ? "Commercial" : "Residential";
+  const facts = [project.type === sector ? null : sector, project.type, project.location, projectStage(project)]
     .filter(Boolean)
     .join(" · ");
 
@@ -200,6 +213,8 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
                 <p className="t-caption mt-4 border-l border-rikyu pl-3 text-ink-muted">
                   The images on this page are design visualisations prepared by ROUANG, not photographs of the
                   finished space.
+                  {/* Round 17: a proposal now being built can show real footage from the site. */}
+                  {project.loops.length ? " The clips under In motion were filmed on site." : ""}
                 </p>
               ) : null}
             </div>
@@ -219,7 +234,11 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
               ) : null}
             </div>
           </div>
-          {lead ? <GalleryRow row={lead} className="mt-20 sm:mt-28" /> : null}
+          {project.reel ? (
+            <Reel {...project.reel} className="mt-20 sm:mt-28" />
+          ) : lead ? (
+            <GalleryRow row={lead} className="mt-20 sm:mt-28" />
+          ) : null}
         </div>
       </section>
 
@@ -343,6 +362,20 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
         </section>
       ) : null}
 
+      {/* ——— The complete set of photographs, after the materials (round 17) ——— */}
+      {collection?.after === "materials" && collection.items.length ? (
+        <section data-tone="light" className="bg-kapur text-ink" aria-labelledby="collection-title">
+          <div className="page-x section-y">
+            <Label as="h2" pill className="text-ink-muted">
+              <span id="collection-title">{collection.label}</span>
+            </Label>
+            <div className="mt-10 sm:mt-14">
+              <Collection items={collection.items} show={collection.show} noun={collectionNoun} />
+            </div>
+          </div>
+        </section>
+      ) : null}
+
       {/* ——— Constraints and responses ——— */}
       {project.challenges.length || showStubs ? (
         <section data-tone="dark" className="relative">
@@ -386,6 +419,17 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
                 ) : null}
               </div>
             </div>
+            {/* The complete set, under the constraints it answers (round 17). */}
+            {collection?.after === "challenges" && collection.items.length ? (
+              <div className="mt-20 sm:mt-28">
+                <Label as="h3" pill className="text-mouse">
+                  {collection.label}
+                </Label>
+                <div className="mt-10 sm:mt-14">
+                  <Collection items={collection.items} show={collection.show} noun={collectionNoun} tone="dark" />
+                </div>
+              </div>
+            ) : null}
           </div>
         </section>
       ) : null}
@@ -432,7 +476,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
                   ))}
                 </ul>
                 <p className="t-caption mt-4 text-ink-muted">
-                  ROUANG&rsquo;s role on this project: {project.scope.join(", ").toLowerCase()}.
+                  ROUANG&rsquo;s role on this project: {projectRole(project).toLowerCase()}.
                 </p>
               </div>
             ) : null}
@@ -479,99 +523,4 @@ function openerStill(hero: ImageData, film: Project["film"]): ImageData {
   // When the film covers every screen, the still is always its first frame, so it takes the film's description.
   const alt = film.wide && film.narrow && film.caption ? film.caption : hero.alt;
   return { ...hero, ...narrow, wide, alt };
-}
-
-/*
- * The gallery, in rows. A row is one wide view, or two or three photographs side by side; which one
- * is set in the project's Markdown by each photograph's `span` and its order:
- *   full / wide   a landscape on its own, as a 16:9 view
- *   half          two side by side (consecutive halves pair up)
- *   narrow        three side by side (consecutive narrows group in threes)
- * Every frame is one of three shapes whatever the file's own proportions: portraits 4:5, landscapes
- * 3:2, and anything wider 16:9 (`focus` sets what a crop keeps). In a row the photographs share one
- * height, so tops and feet line up, even where a portrait sits beside a landscape. The row's height
- * is capped by the sizing standard (styles/pages/case-study.css), so a row of portraits is drawn
- * narrower rather than taller. A portrait is never left on its own: it joins the row beside it.
- */
-type GalleryRowData = { wide: boolean; cells: GalleryItem[] };
-
-const PORTRAIT = 4 / 5;
-const LANDSCAPE = 3 / 2;
-const WIDE = 16 / 9;
-
-function frameRatio(item: GalleryItem) {
-  const own = "pending" in item ? ratioOf(item.aspect) : item.width / item.height;
-  return own < 1 ? PORTRAIT : own < 1.65 ? LANDSCAPE : WIDE;
-}
-
-function ratioOf(aspect: string) {
-  const [w, h] = aspect.split("/").map(Number);
-  return w / h;
-}
-
-function planGallery(items: GalleryItem[]): GalleryRowData[] {
-  const rows: GalleryRowData[] = [];
-  for (let i = 0; i < items.length; ) {
-    const first = items[i];
-    if ((first.span === "full" || first.span === "wide") && frameRatio(first) > 1) {
-      rows.push({ wide: true, cells: [first] });
-      i += 1;
-      continue;
-    }
-    const size = first.span === "narrow" ? 3 : 2;
-    let n = 1;
-    while (n < size && i + n < items.length && items[i + n].span === first.span) n += 1;
-    rows.push({ wide: false, cells: items.slice(i, i + n) });
-    i += n;
-  }
-  // A photograph left on its own: a landscape stands as a wide view; a portrait joins the row
-  // before it (or after it) where that row has room, so it is never alone at full width.
-  for (let r = 0; r < rows.length; r += 1) {
-    const row = rows[r];
-    if (row.wide || row.cells.length > 1) continue;
-    if (frameRatio(row.cells[0]) > 1) {
-      row.wide = true;
-      continue;
-    }
-    const host = [rows[r - 1], rows[r + 1]].find((h) => h && !h.wide && h.cells.length < 3);
-    if (!host) continue;
-    if (host === rows[r - 1]) host.cells.push(row.cells[0]);
-    else host.cells.unshift(row.cells[0]);
-    rows.splice(r, 1);
-    r -= 1;
-  }
-  return rows;
-}
-
-function GalleryRow({ row, className = "" }: { row: GalleryRowData; className?: string }) {
-  const ratios = row.cells.map((c) => (row.wide ? WIDE : frameRatio(c)));
-  const sum = ratios.reduce((s, r) => s + r, 0);
-  const first = row.cells[0];
-  // A wide view is never drawn wider than its file, so a small render is not blown up.
-  const max = row.wide && !("pending" in first) ? `${first.width}px` : undefined;
-  // The row's 720px height cap, lowered for a wide view whose file is narrower than 720px × 16:9.
-  const capPx = row.wide && !("pending" in first) ? Math.min(720, first.width / WIDE) : 720;
-  return (
-    <div
-      className={`cs-row ${className}`}
-      style={{ "--cs-sum": sum.toFixed(4), "--cs-gaps": row.cells.length - 1, "--cs-max": max } as CSSProperties}
-    >
-      {row.cells.map((img, k) => (
-        <Figure
-          key={"pending" in img ? img.pending : img.src}
-          image={img}
-          aspect="var(--cs-a)"
-          // Phones: the width of the page. Larger screens: the frame's share of the row, but never
-          // more than the row's height cap, min(72svh, 720px), allows its shape (nor, for a wide
-          // view, its file's own width), as case-study.css draws it. The space after "min(" is
-          // deliberate: next/image only reads a vw share preceded by whitespace when it picks the
-          // widths for the srcset, and without it the smaller files would be left out.
-          sizes={`(min-width: 640px) min( ${Math.ceil((ratios[k] / sum) * 92)}vw, ${Math.ceil(72 * ratios[k])}vh, ${Math.ceil(capPx * ratios[k])}px), 92vw`}
-          className={`cs-cell ${ratios[k] > 1 ? "cs-cell-land" : ""}`}
-          style={{ "--cs-r": ratios[k].toFixed(4) } as CSSProperties}
-          showCaption
-        />
-      ))}
-    </div>
-  );
 }

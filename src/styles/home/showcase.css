@@ -89,7 +89,7 @@
    same place, at rest and open. No shade or panel sits behind them: each photograph is framed, per
    card size, so that its middle is a part of the picture where they read by themselves (Showcase.tsx,
    SPOTS): --sx and --sy the point of the picture kept in view, --sw 1 for Milky White words, 0 for
-   ink. (One card, where no crop can do that, has a soft light pool: [data-pool], below.) */
+   ink. (Every write-up also has a soft pool behind it, below, since round 17.) */
 .showcase-card {
   --sx: var(--x-phone, var(--x-pair, var(--x, 0.5)));
   --sy: var(--y-phone, var(--y-pair, var(--y, 0.5)));
@@ -204,34 +204,42 @@
   margin-top: 0.5rem;
 }
 
+/* Round 17: ROUANG's role and, where there is one, the scope of work, under the type and place. */
+.showcase-role {
+  margin-top: 0.125rem;
+}
+
 .showcase-label {
   margin-top: 0.875rem;
 }
 
-/* One card has no clear ground at its middle: Ampang's front gate, a white wall whose lantern,
-   lattice, gate and house plate all stand round it (Showcase.tsx, SPOTS, `pool`). Its write-up
-   carries a soft pool of Milky White, the hero statement's pool turned light: flat across the words
-   and falling away beyond them, so the ink name reads as a label over the picture and not as part of
-   the plate below it. It rises and fades with the words; the resting card has none. */
-.showcase-card[data-pool] .showcase-words {
+/* Every write-up carries a soft pool, the hero statement's pool: flat across the words and falling
+   away beyond them, so the words read as a label over the picture and not as part of it. Milky White
+   behind ink words, ink (lighter) behind Milky White ones. Until round 17 only Ampang's front gate
+   had one; the write-ups now run to four or five lines (role, scope and stage, round 17), long
+   enough to cross the busier parts of every picture (the fence slats on Seri Wirani, the shelves on
+   Warung Soho), so all of them do. It rises and fades with the words; the resting card has none. */
+.showcase-words {
   isolation: isolate;
 }
 
-.showcase-card[data-pool] .showcase-words::before {
+.showcase-words::before {
+  --pool: calc(243 - 223 * var(--sw));
+  --pool-a: calc(0.86 - 0.28 * var(--sw));
   content: "";
   position: absolute;
   z-index: -1;
   left: 50%;
   top: 50%;
-  width: 16rem;
+  width: calc(100% + 3rem);
   height: calc(100% + 4rem);
   translate: -50% -50%;
   background: radial-gradient(
     closest-side,
-    rgb(243 243 243 / 0.86) 0%,
-    rgb(243 243 243 / 0.8) 50%,
-    rgb(243 243 243 / 0.36) 78%,
-    rgb(243 243 243 / 0) 100%
+    rgb(var(--pool) var(--pool) var(--pool) / var(--pool-a)) 0%,
+    rgb(var(--pool) var(--pool) var(--pool) / calc(var(--pool-a) * 0.93)) 50%,
+    rgb(var(--pool) var(--pool) var(--pool) / calc(var(--pool-a) * 0.42)) 78%,
+    rgb(var(--pool) var(--pool) var(--pool) / 0) 100%
   );
   pointer-events: none;
 }
@@ -242,7 +250,7 @@
    plate just under the middle of the card, so the write-up stands higher there, its foot 1.4rem
    above the plate; on a shorter phone it is already clear and stays in the middle. */
 @media (max-width: 39.999rem) {
-  .showcase-card[data-pool] .showcase-words {
+  .showcase-card[data-plate] .showcase-words {
     top: min(50%, calc(0.546 * max(var(--card-h), 150vw) - 3.25rem));
   }
 }

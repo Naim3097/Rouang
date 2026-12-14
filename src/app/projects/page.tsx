@@ -8,7 +8,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Figure } from "@/components/ui/Figure";
 import { RikyuField } from "@/components/ui/RikyuField";
 import { TitlePair } from "@/components/ui/Typography";
-import { getProjects, type Project } from "@/lib/content";
+import { getProjects, type Project, projectStage } from "@/lib/content";
 import type { Image as ImageData, PendingImage } from "@/lib/content/schema";
 import { pageMetadata } from "@/lib/seo";
 
@@ -107,9 +107,9 @@ export default async function ProjectsPage() {
                 {proposals.length > 0 ? (
                   <div className="plate-group">
                     <div className="mb-10 border-t border-ink/15 pt-6 sm:mb-12">
-                      <h2 className="t-headline">Design proposals</h2>
+                      <h2 className="t-headline">Proposals and work in progress</h2>
                       <p className="t-caption mt-2 max-w-[40rem] text-ink-muted">
-                        Shown in ROUANG&rsquo;s own design visualisations rather than photographs of finished rooms.
+                        Shown in ROUANG&rsquo;s own design visualisations rather than photographs of finished rooms; some are now being built.
                       </p>
                     </div>
                     <Plates projects={proposals} startAt={built.length + 1} heading="h3" />
@@ -170,11 +170,11 @@ function Plates({ projects, startAt, heading: Heading }: { projects: Project[]; 
               </div>
               <p className="t-caption mt-2 text-ink-muted">
                 {[p.type, p.location].filter(Boolean).join(" · ")}
-                {/* The proposal label is never split across two lines. */}
-                {p.visualisation ? (
+                {/* The stage ("Design proposal", "Under construction") is never split across two lines. */}
+                {projectStage(p) ? (
                   <>
                     {" · "}
-                    <span className="whitespace-nowrap">Design proposal</span>
+                    <span className="whitespace-nowrap">{projectStage(p)}</span>
                   </>
                 ) : null}
               </p>

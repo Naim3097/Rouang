@@ -3,7 +3,7 @@ import { Outfit } from "next/font/google";
 import { HideOnLanding } from "@/components/landing/HideOnLanding";
 import { LandingFooter } from "@/components/landing/LandingFooter";
 import { Analytics } from "@/components/layout/Analytics";
-import { MobileActionBar } from "@/components/layout/MobileActionBar";
+import { ContactButton } from "@/components/layout/ContactButton";
 import { PreviewBar } from "@/components/layout/PreviewBar";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
@@ -62,7 +62,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           <SiteFooter nav={nav} />
         </HideOnLanding>
         <HideOnLanding>
-          <MobileActionBar whatsapp={whatsapp} />
+          <ContactButton whatsapp={whatsapp} />
         </HideOnLanding>
         <SmoothScroll />
         <Analytics measurementId={IS_PRODUCTION ? GA_MEASUREMENT_ID : null} adsId={IS_PRODUCTION ? (GOOGLE_ADS?.id ?? null) : null} />

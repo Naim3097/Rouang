@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Project } from "@/lib/content";
-import { publicImage } from "@/lib/content";
+import { projectStage, publicImage } from "@/lib/content";
 import { SHOW_NOTES } from "@/lib/env";
 
 /**
@@ -48,15 +48,15 @@ export function ProjectIndex({ projects, startAt = 1, showRole = false }: { proj
               <span className="t-caption col-span-10 col-start-3 text-ink-muted sm:col-span-3 sm:col-start-auto lg:col-span-3">
                 {p.type}
                 {p.location ? ` · ${p.location}` : ""}
-                {p.visualisation ? <span className="sm:hidden"> · Design proposal</span> : null}
+                {projectStage(p) ? <span className="sm:hidden"> · {projectStage(p)}</span> : null}
                 {/* Each part of the role kept whole: a narrow column would otherwise split "interior / design". */}
                 {showRole ? (
                   <span className="block">
                     ROUANG&rsquo;s role:{" "}
-                    {p.scope.map((s, n) => (
+                    {(p.role ? [p.role] : p.scope).map((s, n, all) => (
                       <span key={s} className="whitespace-nowrap">
                         {s.toLowerCase()}
-                        {n < p.scope.length - 1 ? ", " : ""}
+                        {n < all.length - 1 ? ", " : ""}
                       </span>
                     ))}
                   </span>
@@ -64,7 +64,7 @@ export function ProjectIndex({ projects, startAt = 1, showRole = false }: { proj
               </span>
               <span className="t-caption col-span-10 col-start-3 hidden text-ink-muted sm:col-span-2 sm:col-start-auto sm:block sm:text-right lg:col-span-3">
                 {p.sector === "residential" ? "Residential" : "Commercial"}
-                {p.visualisation ? <span className="block">Design proposal</span> : null}
+                {projectStage(p) ? <span className="block">{projectStage(p)}</span> : null}
               </span>
             </Link>
             {photo ? (

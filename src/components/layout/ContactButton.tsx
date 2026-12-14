@@ -7,14 +7,15 @@ import { Mark } from "@/components/brand/Brand";
 import { track } from "@/lib/analytics";
 
 /**
- * On phones and tablets, the way to start a conversation stays one tap away once the visitor is
- * past the first screen: the mark alone, in a black circle in the corner (round 14, as the client
- * asked, so it covers as little of the page as it can). A tap on the mark opens it sideways to
- * "Discuss your project", which opens the WhatsApp conversation (the enquiry page where no WhatsApp
- * number is set); a second tap on the mark closes it again. Hidden on the contact page, where the
- * form is already in view.
+ * The way to start a conversation stays one tap away once the visitor is past the first screen: the
+ * mark alone, in a black circle in the bottom-right corner (round 14, as the client asked, so it
+ * covers as little of the page as it can). A tap or click on the mark opens it sideways to "Discuss
+ * your project", which opens the WhatsApp conversation (the enquiry page where no WhatsApp number is
+ * set); a second one on the mark closes it again. Phones and tablets from round 14; every screen
+ * size from round 17, with the same look and behaviour on desktop. Hidden on the contact page, where
+ * the form is already in view, and on the landing pages, which have their own (layout.tsx).
  */
-export function MobileActionBar({ whatsapp }: { whatsapp: string | null }) {
+export function ContactButton({ whatsapp }: { whatsapp: string | null }) {
   const pathname = usePathname();
   const [visible, setVisible] = useState(false);
   // Open only on the page where it was opened: a new page starts with the mark alone.
@@ -24,59 +25,51 @@ export function MobileActionBar({ whatsapp }: { whatsapp: string | null }) {
   const panelId = useId();
 
   useEffect(() => {
-    // The button only exists below 1024px, so nothing is watched on larger screens.
-    const phone = window.matchMedia("(max-width: 1023px)");
-    let stop: (() => void) | null = null;
-
-    const start = () => {
-      // Out of the way while the footer or an enquiry form is on screen: it would cover their links
-      // and fields, and a form in view is already the next step. It closes as it goes.
-      const blocking = new Set<Element>();
-      let pastHero = false;
-      let frame = 0;
-      const sync = () => {
-        const next = pastHero && blocking.size === 0;
-        setVisible(next);
-        if (!next) setOpenOn(null);
-      };
-      const measure = () => {
-        frame = 0;
-        const next = window.scrollY > window.innerHeight * 0.8;
-        if (next !== pastHero) {
-          pastHero = next;
-          sync();
-        }
-      };
-      const onScroll = () => {
-        if (!frame) frame = requestAnimationFrame(measure);
-      };
-      const io = new IntersectionObserver((entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) blocking.add(e.target);
-          else blocking.delete(e.target);
-        }
+    // Out of the way while the footer or an enquiry form is on screen: it would cover their links
+    // and fields, and a form in view is already the next step. It closes as it goes.
+    const blocking = new Set<Element>();
+    let pastHero = false;
+    let frame = 0;
+    const sync = () => {
+      const next = pastHero && blocking.size === 0;
+      setVisible(next);
+      if (!next) setOpenOn(null);
+    };
+    // Past the first screen (80% of it). On a page too short for that before the footer comes into
+    // view (Insights, Projects on a laptop), halfway to the footer instead, so it shows on every
+    // page (round 17).
+    const footer = document.querySelector("footer");
+    const isPastHero = () => {
+      const vh = window.innerHeight;
+      const beforeFooter = footer ? footer.getBoundingClientRect().top + window.scrollY - vh : Infinity;
+      return window.scrollY > Math.min(vh * 0.8, Math.max(0, beforeFooter) * 0.5);
+    };
+    const measure = () => {
+      frame = 0;
+      const next = isPastHero();
+      if (next !== pastHero) {
+        pastHero = next;
         sync();
-      });
-      document.querySelectorAll("footer, form").forEach((el) => io.observe(el));
-      pastHero = window.scrollY > window.innerHeight * 0.8;
+      }
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(measure);
+    };
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) blocking.add(e.target);
+        else blocking.delete(e.target);
+      }
       sync();
-      window.addEventListener("scroll", onScroll, { passive: true });
-      return () => {
-        window.removeEventListener("scroll", onScroll);
-        io.disconnect();
-        if (frame) cancelAnimationFrame(frame);
-      };
-    };
-
-    const apply = () => {
-      stop?.();
-      stop = phone.matches ? start() : null;
-    };
-    apply();
-    phone.addEventListener("change", apply);
+    });
+    document.querySelectorAll("footer, form").forEach((el) => io.observe(el));
+    pastHero = isPastHero();
+    sync();
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
-      phone.removeEventListener("change", apply);
-      stop?.();
+      window.removeEventListener("scroll", onScroll);
+      io.disconnect();
+      if (frame) cancelAnimationFrame(frame);
     };
   }, [pathname]);
 
@@ -92,7 +85,7 @@ export function MobileActionBar({ whatsapp }: { whatsapp: string | null }) {
       data-action-bar
       aria-label="Contact ROUANG"
       // With reduced motion it fades in and out where it stands instead of sliding up.
-      className={`fixed bottom-3 right-3 z-40 transition-[translate,opacity] duration-500 ease-[var(--ease-brand)] motion-reduce:translate-y-0 motion-reduce:transition-opacity lg:hidden ${
+      className={`fixed bottom-3 right-3 z-40 transition-[translate,opacity] duration-500 ease-[var(--ease-brand)] motion-reduce:translate-y-0 motion-reduce:transition-opacity lg:bottom-6 lg:right-6 ${
         visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-[130%] opacity-0"
       }`}
       aria-hidden={!visible}
@@ -124,7 +117,7 @@ export function MobileActionBar({ whatsapp }: { whatsapp: string | null }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => {
-                  track("whatsapp_click", { location: "mobile_bar" });
+                  track("whatsapp_click", { location: "contact_button" });
                   close();
                 }}
                 className={linkClass}
@@ -136,7 +129,7 @@ export function MobileActionBar({ whatsapp }: { whatsapp: string | null }) {
               <Link
                 href="/contact"
                 onClick={() => {
-                  track("cta_click", { location: "mobile_bar" });
+                  track("cta_click", { location: "contact_button" });
                   close();
                 }}
                 className={linkClass}

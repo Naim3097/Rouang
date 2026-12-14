@@ -11,7 +11,7 @@ import { Pending } from "@/components/ui/Section";
 import { Label, TitlePair } from "@/components/ui/Typography";
 import { placeholderImagery } from "@/config/media";
 import { processSteps, processSummary } from "@/config/process";
-import { getProject, getProjects, getService, getServices, projectImage, publicImage, staticSlugs } from "@/lib/content";
+import { getProject, getProjects, getService, getServices, projectCredit, projectImage, publicImage, staticSlugs } from "@/lib/content";
 import type { Image as ImageData } from "@/lib/content/schema";
 import { SHOW_DRAFTS, SHOW_NOTES } from "@/lib/env";
 import { serviceSchema } from "@/lib/schema";
@@ -159,7 +159,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
                   ? ` · ${shownFeature.project.location}`
                   : ""}{" "}
                 ·{" "}
-                {shownFeature.project.visualisation ? "Design proposal by ROUANG" : `${shownFeature.project.scope.join(", ")} by ROUANG`}
+                {projectCredit(shownFeature.project)}
               </p>
             ) : null}
           </div>

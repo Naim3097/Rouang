@@ -3,7 +3,7 @@ import Link from "next/link";
 import { type CSSProperties, ViewTransition } from "react";
 import { Label } from "@/components/ui/Typography";
 import type { Project } from "@/lib/content";
-import { publicImage } from "@/lib/content";
+import { projectStage, publicImage } from "@/lib/content";
 
 /**
  * The foot of every case study, just before the footer (round 11): the other projects, so a visitor
@@ -57,7 +57,7 @@ export function MoreProjects({ projects }: { projects: Project[] }) {
                   </div>
                   <h3 className="t-title mt-5">{p.title}</h3>
                   {facts ? <p className="t-caption mt-1 text-ink-muted">{facts}</p> : null}
-                  {p.visualisation ? <p className="t-label mt-3 text-ink-muted">Design proposal</p> : null}
+                  {projectStage(p) ? <p className="t-label mt-3 text-ink-muted">{projectStage(p)}</p> : null}
                 </Link>
               </li>
             );

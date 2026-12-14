@@ -233,6 +233,7 @@ export const placeholderImagery = {
   // Stand-ins only, until the studio's own portraits arrive. Like every photograph here they are
   // provisional: publicImage() drops them from production and the launch check blocks a live build
   // while they are referenced, so a stranger's face never goes live under a founder's name.
+  // Unused since round 17, when the founders' own portraits arrived (studioImagery, below).
   founderPortraitA: {
     src: unsplash("1625850902501-cc6baef3e3b2"),
     alt: "Head-and-shoulders portrait of a man in a black T-shirt against a dark mottled backdrop",
@@ -289,6 +290,23 @@ export const studioImagery = {
     width: 2400,
     height: 1601,
     focus: "50% 70%",
+    provisional: false,
+  },
+  // The founders' own portraits (round 17, 14 Dec 2026), supplied by the client: black-and-white
+  // studio portraits on a dark backdrop. Shown at the head of each founder's column on About, in place
+  // of the stand-ins above. Exported as supplied, metadata removed.
+  founderZhafiri: {
+    src: "/images/team/zhafiri-zainol.jpg",
+    alt: "Portrait of Zhafiri Zainol",
+    width: 1024,
+    height: 1536,
+    provisional: false,
+  },
+  founderShaidee: {
+    src: "/images/team/shaidee-hafizi-khalid.jpg",
+    alt: "Portrait of Shaidee Hafizi Khalid",
+    width: 960,
+    height: 1280,
     provisional: false,
   },
 } satisfies Record<string, Image>;

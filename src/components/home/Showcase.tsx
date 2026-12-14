@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import type { Project } from "@/lib/content";
-import { publicImage } from "@/lib/content";
+import { projectRole, projectStage, publicImage } from "@/lib/content";
 import { RevealFocus } from "./RevealFocus";
 import { ShowcasePointer } from "./ShowcasePointer";
 
@@ -12,9 +12,9 @@ import { ShowcasePointer } from "./ShowcasePointer";
  * its photograph in grey under a dark veil, with only its name (and "Design proposal" on a proposal)
  * set sideways in the middle of the card. Hovering or focusing a card opens it: it widens a little
  * while the others narrow, its photograph comes up to full colour, the sideways words fade and the
- * write-up (name, facts and, on a proposal, its label) rises into the middle of the card, the same
- * place on every card, with no shade behind it (SPOTS; one card, Ampang's gate, has a soft light
- * pool instead). The pointer leaving the row closes it again.
+ * write-up (name, type and place, ROUANG's role, the scope where there is one, and the stage or year
+ * completed) rises into the middle of the card, the same place on every card, over a soft pool
+ * (SPOTS; styles/home/showcase.css). The pointer leaving the row closes it again.
  * Touch screens have no hover: on a large one held on its side the row holds while the page scrolls
  * and the cards open one after another, left to right; on phones and upright tablets the cards are
  * stacked and the one at the middle of the screen opens as it passes. On large landscape screens the
@@ -32,8 +32,8 @@ const GROW = 2;
 
 /**
  * How each photograph is framed so that the write-up, which stands in the middle of every card, falls
- * on a part of the open, full-colour picture where it reads by itself (no shade, panel or gradient
- * behind it, but for `pool`, below). `x` and `y` are the point of the picture the crop keeps in
+ * on the clearest part of the open, full-colour picture (with a soft pool behind it since round 17,
+ * styles/home/showcase.css). `x` and `y` are the point of the picture the crop keeps in
  * view (0 its left or top edge, 1 its right or bottom), as for object-position: a picture can only
  * move as far as its edges allow, so a tall picture in a tall card keeps its middle where it is.
  * `ink` sets the words in ink on a pale picture; otherwise they are Milky White, as on the resting
@@ -45,16 +45,17 @@ const GROW = 2;
  * the figures): Seri Wirani by a few dark pixels of the garden fence, Warung Soho's label on the
  * counter top, and Ampang, whose front gate (round 10) has its lantern, lattice, gate and house
  * plate all round the middle of the white wall, with only a narrow strip of plain wall between
- * them. That one card alone has `pool`: a soft pool of Milky White behind its write-up, the hero
- * statement's pool turned light, so the name reads as a label over the picture and not as part of
- * the plate beneath it (styles/home/showcase.css). `row` is the row of four on
+ * them. That card had a soft pool of Milky White behind its write-up; in round 17, when the
+ * write-ups grew to four or five lines, every card was given one. `plate` (the gate) raises the
+ * write-up above the house plate on tall phones. The gate is no longer on the home page (Ampang's
+ * `feature` is), but keeps its entry for as long as it is the project's card. `row` is the row of four on
  * large landscape screens, `pair` the two across of tablets (and the resting crop of a phone on its
  * side, where the cards stay at rest: styles/home/showcase.css), `phone` one across; each falls back
  * to `pair`, then `row`. A photograph not listed has ink words in the middle of a centred crop.
  */
 type Spot = { x: number; y: number; ink?: true };
 type Regime = "row" | "pair" | "phone";
-const SPOTS: Record<string, { row: Spot; pool?: true } & Partial<Record<Regime, Spot>>> = {
+const SPOTS: Record<string, { row: Spot; plate?: true } & Partial<Record<Regime, Spot>>> = {
   // The white wall of the front gate: ink words over the pool. Each crop puts the middle of the card
   // on the strip of plain wall between the house plate and the gate (52% across the picture), so the
   // resting card's sideways name stands on it, clear of both, and the resting strip in the row shows
@@ -65,7 +66,13 @@ const SPOTS: Record<string, { row: Spot; pool?: true } & Partial<Record<Regime, 
     row: { x: 0.5625, y: 0.5, ink: true },
     pair: { x: 1, y: 0.5, ink: true },
     phone: { x: 0.8, y: 0, ink: true },
-    pool: true,
+    plate: true,
+  },
+  // Round 17: the corner of the facade the client chose for the home page (MR5_7679): black shutters,
+  // a lantern and a wrought-iron balcony on white, under leaves, with pale sky and plain wall to the
+  // right. Ink words, the crop held to the right, where the picture is palest.
+  "ampang-7679": {
+    row: { x: 1, y: 0.5, ink: true },
   },
   // The pale wall under the garden fence, beside the window.
   "seri-wirani-dining": {
@@ -113,7 +120,8 @@ export function Showcase({ projects }: { projects: Project[] }) {
           style={{ "--n": shown.length, "--grow": GROW } as CSSProperties}
         >
           {shown.map((p, nth) => {
-            const img = publicImage(p.card ?? p.hero);
+            // The project's own home-page picture where it has one (Ampang, round 17), else its listing card.
+            const img = publicImage(p.feature ?? p.card ?? p.hero);
             const photo = img && !("pending" in img) ? img : null;
             const name = photo?.src.split("/").pop()?.replace(/\.\w+$/, "") ?? null;
             const aspect = photo ? photo.width / photo.height : null;
@@ -126,7 +134,7 @@ export function Showcase({ projects }: { projects: Project[] }) {
                     href={`/projects/${p.slug}`}
                     className="showcase-card"
                     style={spotStyle(name, aspect) as CSSProperties}
-                    data-pool={name && aspect && SPOTS[name]?.pool ? "" : undefined}
+                    data-plate={name && aspect && SPOTS[name]?.plate ? "" : undefined}
                   >
                     {photo && aspect ? (
                       <div className="showcase-photo" aria-hidden="true">
@@ -162,28 +170,38 @@ export function Showcase({ projects }: { projects: Project[] }) {
  * for the eye only; the write-up below is the card's own.
  */
 function SideWords({ project: p }: { project: Project }) {
+  const stage = projectStage(p);
   return (
     <div className="showcase-side" aria-hidden="true">
       <span className="showcase-side-name">{p.title}</span>
-      {p.visualisation ? <span className="t-label">Design proposal</span> : null}
+      {stage ? <span className="t-label">{stage}</span> : null}
     </div>
   );
 }
 
 /**
- * The open card's write-up, in the middle of the card: the name, the facts and, on a proposal, its
- * label. No "View project": the whole card is the link, and a fourth line would stand on more of the
- * picture, where the words are already short of clear ground on three of the four (measured). The
- * link reads "Seri Wirani, House · Bangi, Design proposal".
+ * The open card's write-up, in the middle of the card: the name, then the project's facts as the
+ * client set them out for this section (round 17): type and place, ROUANG's role, the scope of work
+ * where there is one, and where it stands, its stage or the year it was completed. No "View project":
+ * the whole card is the link. The link reads "Seri Wirani, Residential · Bangi, Selangor, Design &
+ * Construction, Scope of work: Renovation & Extension, Under construction".
  */
 function CardWords({ project: p }: { project: Project }) {
-  // "House: refurbishment and extension" reads as "House" here; the case study has the rest.
-  const facts = [p.type.split(":")[0].trim(), p.location?.split(",")[0].trim()].filter(Boolean).join(" · ");
+  // "House: refurbishment and extension" (Kota Warisan) reads as "House" here; the case study has the rest.
+  const facts = [p.type.split(":")[0].trim(), p.location].filter(Boolean).join(" · ");
+  const stage = projectStage(p);
+  const status = stage ?? (p.year ? `Completed ${p.year}` : null);
   return (
     <div className="showcase-words">
       <h3 className="showcase-name t-headline">{p.title}</h3>
       {facts ? <p className="showcase-facts t-meta">{facts}</p> : null}
-      {p.visualisation ? <p className="showcase-label t-label">Design proposal</p> : null}
+      <p className="showcase-role t-meta">{projectRole(p)}</p>
+      {p.works ? (
+        <p className="showcase-role t-meta">
+          {p.works.label}: {p.works.value}
+        </p>
+      ) : null}
+      {status ? <p className="showcase-label t-label">{status}</p> : null}
     </div>
   );
 }

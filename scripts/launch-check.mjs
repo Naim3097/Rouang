@@ -175,7 +175,7 @@ const manual = [
   `CIDB registration ${process.env.STUDIO_CIDB_NO || studioSrc.match(/env\("STUDIO_CIDB_NO"\)\s*\?\?\s*"([^"]+)"/)?.[1] || "(not supplied)"} checked on the CIDB public register; the site states no grade`,
   "Company approves the copy condensed from its profile: About, founders' biographies, service pages, process step lines, home page",
   "Team members named on the About page are happy to be named",
-  "Rembayung: owners' consent to publish the project; scope wording (interior design only) confirmed",
+  "Rembayung: owners' consent to publish the project; ROUANG's role as the client gave it in round 17 (Design & Fit-Out, where the site said interior design only until then) confirmed",
   "Home page as reviewed needs Rembayung published: until it is, the hero shows a still photograph instead of the film, the flagship is the first published built project with no run of photographs after it, and Inside a project is left out (the section numbers close up)",
   "Google Business Profile created and verified with the same name, address and phone as the site",
   "Every project film is real footage of that project. The one exception, the home hero's generated film of Rembayung's hall, is captioned \"Interior design · Visualisation\" wherever it shows and is never presented as footage",

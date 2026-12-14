@@ -77,7 +77,7 @@ current description of the business. It settled the following, which the site no
   +6012-347 7170, for WhatsApp, when the client asked for the phone's floating button to open a
   WhatsApp conversation (round 14). It is now the default in `src/config/studio.ts`, so the
   WhatsApp links show everywhere they were built for:
-  - the floating button;
+  - the floating button (on every screen size since round 17, 14 Dec 2026);
   - the phone menu;
   - the home enquiry panel;
   - the contact page;
@@ -92,17 +92,31 @@ current description of the business. It settled the following, which the site no
   addresses. Confirm the TikTok account (`@rouang_official`), which is linked although the profile
   does not name it, and the Facebook page address the site uses
   (`facebook.com/profile.php?id=61571364632150`); LinkedIn, if any.
-- **Founding year** and **portraits**. No portraits of the founders were supplied.
+- **Founding year.** Still needed.
+- **Founders' portraits (round 17, 14 Dec 2026).** Supplied by the client and shown on About in
+  place of the stand-ins, named in their alt text. The brief spells the first founder "Zhafri"; the
+  site keeps "Zhafiri Zainol", as in the company profile. Confirm which is right.
 - **Team photograph (About, Our team).** Since 7 Dec 2026 the About page shows the team photo
   supplied by the agency (MR5_8678) in place of the stock stand-in; it is shown in
   production. Still to confirm: the photographer's name, for a credit (none is shown until then), and
   that each of the seven people in it agrees to appear on the website. The alt text describes the
   picture without naming anyone.
 - **Team consent.** Everyone named on the About page should be happy to be named.
+- **New team members (round 17, 14 Dec 2026).** Sofia (Designer), Sarah (Quantity Surveyor; "QS" in
+  the brief) and Zulkarnain (Project Executive) were added beside the colleagues with the same
+  roles, so the list now has nine names. If they replace Qaesya, Najihah and Nurul Syazana rather
+  than join them, say so and those three come off. Their full names, if they want them shown.
 
 ## 3. Projects
 
 **Rembayung**
+- **ROUANG's role (round 17, 14 Dec 2026).** The client set Rembayung's details for Selected work as
+  Food & Beverage (F&B), "Our role: Design & Fit-Out", completed 2025. Until then the site described
+  ROUANG's part as interior design only, and the year as 2026. The new role and year now show on
+  the home page, the case study and the listings. The home page film's caption still reads
+  "Interior design · Visualisation" (it names the kind of work shown, a generated view of the
+  hall). Confirm that "Design & Fit-Out" is right, that ROUANG carried out the fit-out, and the
+  year. (warning)
 - Owners' consent to name, photograph and publish the project. (blocker)
 - Permission and credit for the photographs (iPhone, October 2025 to January 2026). (blocker)
 - The Rembayung photographs on the site are now the client's own edited set (the ZIP supplied on
@@ -159,9 +173,27 @@ current description of the business. It settled the following, which the site no
   to publish must cover this photograph, number and estate name included.
 - Videographer's name and permission to use clips from the film `ROUANG_1.mp4` on the website: the
   case study now opens with one and shows three more. (blocker)
-- Full-size photographs over 10 MB (the wide room shots and HDR frames): download from Drive into
-  `ROUANG/drive-large/` if more choice is wanted.
+- Full-size photographs: covered by the AMPANG ZIP of 14 Dec 2026 (56 originals, up to 8192 px).
 - The brief, concept and main design decisions.
+- **Round 17 (14 Dec 2026): new opening, the full film, the whole shoot.**
+  - **Opening.** The case study now opens on the front of the house ("Ampang Work Page Hero
+    Section", MR5_7686), which shows the house number and part of the estate's name, like the card.
+    The owners' consent must cover it. (blocker, with the above)
+  - **Home page picture.** Selected work now shows "Ampang Homepage Thumbnail" (MR5_7679), a corner
+    of the facade; the other listings keep the gate.
+  - **The highlight film** ("Ruoang highlight_2.mp4", 4:44, with sound) plays in full after the
+    opening, on request. It opens and closes on the front of the house, gates and number included.
+    It shows a person in the kitchen and another in a bedroom, and has a music track. Confirm the
+    people agree to appear, that the music is licensed for use on the website, and the
+    videographer's name and permission. (blocker)
+  - **Compressed for the web** from 1.1 GB to two files, at 50 fps with sound: AV1 1080p (46.8 MB)
+    for browsers that play it, H.264 720p (48.3 MB) for the rest. Both are under GitHub's 50 MB
+    warning, and add about 95 MB to the repository. A smaller H.264 (lower bit rate, or 25 fps) is
+    possible if the size matters more than the motion.
+  - **All 56 photographs** from the AMPANG ZIP are under "Photographs" after Materials and finishes,
+    seven at first and the rest behind "View more". One (MR5_8589) shows a person in the foyer;
+    confirm they agree to appear. The ZIP's files are the originals (up to 8192 px), exported at
+    2400 px.
 - **Re-cut the Ampang films from `ROUANG_1.mp4`.** The opening film and the three loops on the site
   were re-looped in December 2026 from the previous cuts' frames (a second-generation encode), as
   the source was not on hand. Put the file in `ROUANG/drive-large/` and run
@@ -169,13 +201,35 @@ current description of the business. It settled the following, which the site no
   square or 4:5 phone cut of the opening film, framed on the headboard and the bed, would show more
   of the room on short phones.
 
-**Seri Wirani, Bangi** and **Kota Warisan, Sepang** (design proposals)
+**Seri Wirani, Bangi** (round 17: now under construction)
+- **Details (14 Dec 2026).** Residential, Bangi, Selangor; "Our role: Design & Construction"; stage:
+  under construction; scope of work: renovation and extension. The renders stay labelled as design
+  visualisations. Still to confirm: who the architect of record is for the extension.
+- **Site clips.** The three "In motion" clips are construction footage from the client's iPhone
+  (filmed in HDR, with GPS coordinates, which were removed). The first shows a worker from behind,
+  standing on a trestle in sandals with no helmet; the second a worker far off. Confirm they may be
+  published, and that showing work without safety gear is acceptable to ROUANG. (warning)
+- **All 26 renders** from the EXTERIOR and INTERIOR ZIPs are under "Problems worth solving", seven
+  at first and the rest behind "View more", at full size (the request for full-size renders is
+  covered). "RO (2)" now follows the opening, and "Seri Wirani Outdoor 3, 1, 2" (RO 3, RO 6 and
+  RO 5) sit beside "How the space was arranged", which describes the side garden as an extension of
+  the interior.
 - Owners' consent to publish, without names. Spelling of Seri or Sri Wirani.
+- Confirm the concept and constraint notes paraphrased from the decks.
+
+**Kota Warisan, Sepang** (design proposal)
+- Not in the round-17 brief, so its details are unchanged ("Interior design", design proposal).
+  Give its role and stage in the same terms if it should match the others.
+- Owners' consent to publish, without names.
 - Confirm the concept and constraint notes paraphrased from the decks.
 - Full-size renders (most are over the connector limit).
 
 **Warung Soho**
-- What it is, where, whether it was built, ROUANG's role, and full-resolution renders.
+- **Details (14 Dec 2026).** Food & Beverage (F&B), Hartamas, Kuala Lumpur; "Our role: Design
+  Development"; stage: design proposal; proposed scope: interior fit-out.
+- **Spelling.** The brief writes "Warong Soho"; the site keeps "Warung Soho", as the Drive folder
+  spells it. Confirm which.
+- Full-resolution renders.
 
 ## 4. Articles (drafts)
 

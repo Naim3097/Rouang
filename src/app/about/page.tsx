@@ -57,16 +57,16 @@ const capabilityImagery = {
 
 /*
  * A headshot at the head of each founder's column, in the order of `founders` (Zhafiri, then
- * Shaidee). Stand-ins until the founders' own portraits arrive: previews only, never captioned,
- * alt="". The two are presented alike (about.css, about-founder): the same 4:5 frame, the same
- * monochrome grade, the eyes on one line a third of the way down and the faces drawn at the same
- * size. `focus` sets each photograph's eyes on that line, and `zoom` draws in, about the eyes, a
- * photograph taken from further back: the first stand-in's face is 1.6 times smaller in its
- * picture than the second's. A new portrait needs only these two values set afresh.
+ * Shaidee): their own portraits from round 17 (14 Dec 2026). The two are presented alike (about.css,
+ * about-founder): the same 4:5 frame, the same monochrome grade, the eyes on one line and the faces
+ * drawn at the same size. `focus` sets each photograph's eyes on that line, and `zoom` draws in a
+ * photograph taken from further back. Shaidee's portrait is cropped close above the head, so its
+ * eyes can come no lower than a fifth of the way down the frame; Zhafiri's are set on the same line
+ * (measured: eyes at 20% in both, faces 30% of the frame's width).
  */
 const founderImagery = [
-  { image: publicImage(placeholderImagery.founderPortraitA), focus: "50% 47%", zoom: 1.6 },
-  { image: publicImage(placeholderImagery.founderPortraitB), focus: "50% 20%", zoom: 1 },
+  { image: publicImage(studioImagery.founderZhafiri), focus: "50% 68%", zoom: 1 },
+  { image: publicImage(studioImagery.founderShaidee), focus: "50% 0%", zoom: 1.1 },
 ];
 
 /** The frame's width (about-founder-figure: 14rem, a fifth of the screen, 18rem at most), times the zoom. */
@@ -255,8 +255,7 @@ export default async function AboutPage() {
               </h2>
               {/* Two columns, one per founder, from tablets (stacked on phones): a headshot at the head of
                   each (the same 4:5 frame and capped width for both, at the column's start), then the
-                  name, role, degrees and biography. Stand-in headshots until the founders' own
-                  portraits arrive; in production the columns read as text alone. about.css (about-founder). */}
+                  name, role, degrees and biography. about.css (about-founder). */}
               <div className="mt-14 grid gap-x-[var(--grid-gap)] gap-y-16 md:grid-cols-2">
                 {founders.map((f, i) => {
                   const picture = founderImagery[i];
@@ -264,8 +263,9 @@ export default async function AboutPage() {
                     <article key={f.name} className="border-t border-ink/15 pt-8">
                       {picture?.image ? (
                         <Figure
-                          // A stranger beside a founder's name: never captioned, never described.
-                          image={{ ...picture.image, alt: "", focus: picture.focus }}
+                          // A stand-in (a stranger) beside a founder's name is never described; the
+                          // founder's own portrait is.
+                          image={{ ...picture.image, alt: picture.image.provisional ? "" : picture.image.alt, focus: picture.focus }}
                           aspect="4/5"
                           sizes={founderSizes(picture.zoom)}
                           className="about-founder-figure"
@@ -319,12 +319,9 @@ export default async function AboutPage() {
                 ))}
               </ul>
               <div className="mt-10">
-                <Pending title="Founders’ portraits, team photograph and founding year">
-                  The founders&rsquo; headshots are stand-ins of strangers, shown in previews only and never
-                  captioned. Still owed: a head-and-shoulders portrait of each founder, shot alike (backdrop, light,
-                  distance), to replace them. The team photograph is the team&rsquo;s own, from the Ampang shoot: its
-                  photographer&rsquo;s name, for a credit, and each person&rsquo;s agreement to appear in it are still
-                  to be confirmed.
+                <Pending title="Team photograph and founding year">
+                  The team photograph is the team&rsquo;s own, from the Ampang shoot: its photographer&rsquo;s name,
+                  for a credit, and each person&rsquo;s agreement to appear in it are still to be confirmed.
                   {studio.foundingYear ? "" : " The year ROUANG was founded is also still needed."}
                 </Pending>
               </div>

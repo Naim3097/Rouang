@@ -1,4 +1,4 @@
-import { getProject, getProjects, publicImage, staticSlugs } from "@/lib/content";
+import { getProject, getProjects, projectCredit, projectStage, publicImage, staticSlugs } from "@/lib/content";
 import { asJpeg, brandCard, OG_SIZE } from "@/lib/og";
 
 export const alt = "ROUANG project";
@@ -16,9 +16,9 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   return asJpeg(
     await brandCard({
       // A render on a share card must say what it is, just as it does on the page.
-      kicker: p ? [p.type, p.location, p.visualisation ? "Design proposal" : null].filter(Boolean).join(" · ") : "Project",
+      kicker: p ? [p.type, p.location, projectStage(p)].filter(Boolean).join(" · ") : "Project",
       title: p ? p.title : "ROUANG",
-      follow: p ? (p.visualisation ? "Design proposal by ROUANG" : "Interior design by ROUANG") : undefined,
+      follow: p ? projectCredit(p) : undefined,
       image: img && !("pending" in img) ? img.src : null,
     }),
   );

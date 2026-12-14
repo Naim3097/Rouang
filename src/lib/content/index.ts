@@ -108,6 +108,25 @@ export function projectImage(project: Project | null | undefined, file: string):
   return img && !("pending" in img) ? img : null;
 }
 
+/**
+ * A project's facts as they are set out wherever it is listed (round 17): ROUANG's role, and where
+ * it stands, either its stage ("Under construction", "Design proposal") or the year it was
+ * completed. A render-only project with no stage of its own reads as a design proposal.
+ */
+export function projectRole(p: Pick<Project, "role" | "scope">): string {
+  return p.role ?? p.scope.join(", ");
+}
+
+export function projectStage(p: Pick<Project, "stage" | "visualisation">): string | null {
+  return p.stage ?? (p.visualisation ? "Design proposal" : null);
+}
+
+/** "Design & Construction by ROUANG": the line under a project's name on share cards and service pages. */
+export function projectCredit(p: Pick<Project, "role" | "scope" | "visualisation">): string {
+  if (p.role) return `${p.role} by ROUANG`;
+  return p.visualisation ? "Design proposal by ROUANG" : `${p.scope.join(", ")} by ROUANG`;
+}
+
 export async function getProjects(): Promise<Project[]> {
   "use cache";
   contentLife();

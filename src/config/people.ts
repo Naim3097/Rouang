@@ -2,8 +2,8 @@
  * The people at ROUANG, from the company profile (November 2026, pp.6–8).
  *
  * Names and roles are published as the company gave them; the founders' biographies are condensed
- * from the profile without adding to it. No portraits have been supplied, so the About page lists
- * everyone as text only.
+ * from the profile without adding to it. The founders' portraits were supplied in round 17; the
+ * rest of the team is listed as text under the team's photograph.
  */
 
 export type Founder = {
@@ -41,13 +41,18 @@ export const founders: Founder[] = [
 
 /**
  * The team below the founders, in the order of the profile's chart (p.8), each next to the person
- * they work with. The profile's "Head of Designer" is published as Head of Design.
+ * they work with. The profile's "Head of Designer" is published as Head of Design. Sofia, Sarah and
+ * Zulkarnain were added in round 17 (14 Dec 2026) with the designations the client gave ("QS"
+ * published in full), each beside the colleague with the same role.
  */
 export const team: { name: string; role: string }[] = [
   { name: "Husna", role: "Head of Design" },
   { name: "Qaesya", role: "Designer" },
+  { name: "Sofia", role: "Designer" },
   { name: "Arif Safuan", role: "Head of Operation" },
   { name: "Nurul Syazana", role: "Project Executive" },
+  { name: "Zulkarnain", role: "Project Executive" },
   { name: "Najihah", role: "Quantity Surveyor" },
+  { name: "Sarah", role: "Quantity Surveyor" },
   { name: "Ainul Shahira", role: "HR & Finance" },
 ];

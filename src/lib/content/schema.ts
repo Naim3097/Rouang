@@ -85,8 +85,23 @@ export const projectSchema = z.strictObject({
   type: z.string(),
   location: z.string().nullable().default(null),
   year: z.string().nullable().default(null),
-  /** What ROUANG actually did on this project. */
+  /** What ROUANG actually did on this project, as a kind of service (captions, listings, the home hero). */
   scope: z.array(z.string()).min(1),
+  /**
+   * ROUANG's role as the studio states it, e.g. "Design & Construction" (round 17). Shown as "Our
+   * role" wherever the project's facts are set out; without one, `scope` stands in.
+   */
+  role: z.string().nullable().default(null),
+  /**
+   * Where a project that is not finished stands, e.g. "Under construction" or "Design proposal"
+   * (round 17). Shown instead of the completion year.
+   */
+  stage: z.string().nullable().default(null),
+  /**
+   * The extent of the work, with its own label: "Scope of work" on a project being built,
+   * "Proposed scope" on a proposal (round 17).
+   */
+  works: z.strictObject({ label: z.string(), value: z.string() }).nullable().default(null),
   summary: z.string(),
   standfirst: z.string().nullable().default(null),
   area: z.string().nullable().default(null),
@@ -120,6 +135,41 @@ export const projectSchema = z.strictObject({
       source: z.string(),
     })
     .refine((f) => f.wide || f.narrow, "Give the film a wide clip, a narrow clip or both")
+    .nullable()
+    .default(null),
+  /**
+   * A full-length film of the finished project, with its soundtrack, played on request with the
+   * browser's own controls (round 17). It takes the place of the first row of photographs, straight
+   * after the opening. `av1` is a smaller AV1 encode for the browsers that play it; `src` is H.264
+   * for every other. Both made by scripts/media/reel.cjs.
+   */
+  reel: z
+    .strictObject({
+      src: z.string().startsWith("/"),
+      av1: z.string().startsWith("/").optional(),
+      poster: z.string().startsWith("/"),
+      width: z.number().int().positive(),
+      height: z.number().int().positive(),
+      /** Running time in seconds, shown on the poster. */
+      seconds: z.number().positive(),
+      title: z.string().min(3),
+      source: z.string(),
+    })
+    .nullable()
+    .default(null),
+  /**
+   * A complete set of photographs or renders, shown after one of the case study's sections: a few
+   * rows at first, the rest on request ("View more") so they load only when asked for (round 17).
+   * `after` names the section it follows; `show` how many pictures are shown at first (rounded to
+   * whole rows). Rows are laid out as the gallery's are, by each picture's `span`.
+   */
+  collection: z
+    .strictObject({
+      after: z.enum(["materials", "challenges"]),
+      label: z.string(),
+      show: z.number().int().positive().default(7),
+      items: z.array(galleryItem).min(1),
+    })
     .nullable()
     .default(null),
   /** Further short loops of real footage, shown together as a band in the case study. */

@@ -18,14 +18,15 @@
 .site-footer-body {
   position: relative;
   padding-top: var(--footer-open);
-  /* Below 1024px the phone action bar (MobileActionBar) floats at the foot of the screen: the legal
-     lines keep clear of it. */
+  /* Below 1024px the legal lines keep well clear of the foot of the screen, where the floating
+     contact button (ContactButton) sits until the footer comes into view. */
   padding-bottom: 7rem;
 }
 
 @media (width >= 64rem) {
   .site-footer-body {
-    /* The same distance as the side margins, so the band is framed evenly. */
+    /* The same distance as the side margins, so the band is framed evenly. The contact button,
+       on desktop too from round 17, is already gone by the time the footer is in view. */
     padding-bottom: var(--page-gutter);
   }
 }

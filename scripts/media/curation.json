@@ -145,10 +145,25 @@
       "kind": "photo",
       "source": "Drive: MARKETING & BRANDING/Ampang/PHOTOGRAPHER (professional shoot, 1 to 2 September 2026). Frames showing the house number and street name are deliberately excluded.",
       "hero": {
-        "file": "MR5_7700-HDR.jpg",
-        "out": "ampang-porch",
-        "alt": "The porch: an arched, black-framed front door beside full-height black-framed windows on a white wall",
-        "focus": "50% 55%"
+        "file": "MR5_7686-HDR (1).jpg",
+        "out": "ampang-front-elevation",
+        "alt": "The front of the house: a white facade under a grey tiled roof, behind black wrought-iron gates",
+        "note": "Round 17 (14 Dec 2026): the client's chosen opener ('Ampang Work Page Hero Section .jpeg', the same frame as MR5_7686-HDR). It shows the house number and part of the estate name, as the round-10 gate card does; neither is ever written in the alt text or copy. A 3:4 crop for phones, the whole frame as the wide file.",
+        "crop": {
+          "aspect": [
+            3,
+            4
+          ],
+          "focusX": 0.5
+        },
+        "focus": "50% 50%",
+        "wide": {
+          "aspect": [
+            3,
+            2
+          ],
+          "focusY": 0.5
+        }
       },
       "card": {
         "file": "MR5_7710-HDR.jpg",
@@ -241,6 +256,344 @@
           "role": "material",
           "alt": "Stitched black leather handles on cream wardrobe doors"
         }
+      ],
+      "collection": [
+        {
+          "file": "MR5_7881-HDR.jpg",
+          "out": "set/ampang-7881",
+          "alt": "The living room's black-framed sofa set around a dark coffee table, under sheer and gold curtains",
+          "span": "half"
+        },
+        {
+          "file": "MR5_8040-HDR.jpg",
+          "out": "set/ampang-8040",
+          "alt": "The dining room: a long black table under crystal chandeliers, with a lit arched niche at its end",
+          "span": "half"
+        },
+        {
+          "file": "MR5_7760-HDR.jpg",
+          "out": "set/ampang-7760",
+          "alt": "A panelled corridor under crystal chandeliers, ending in an arched glass door over a black and white floor",
+          "span": "narrow"
+        },
+        {
+          "file": "MR5_7750-HDR.jpg",
+          "out": "set/ampang-7750",
+          "alt": "The prayer niche, lit from within, set into the lattice wall",
+          "span": "narrow"
+        },
+        {
+          "file": "MR5_8090-HDR.jpg",
+          "out": "set/ampang-8090",
+          "alt": "The kitchen island under a chandelier, with an arched glazed door at the end",
+          "span": "narrow"
+        },
+        {
+          "file": "MR5_8190-HDR.jpg",
+          "out": "set/ampang-8190",
+          "alt": "The walk-in wardrobe: white wardrobes, a fluted island and a red velvet seat in an arched recess",
+          "span": "half"
+        },
+        {
+          "file": "MR5_8449-HDR.jpg",
+          "out": "set/ampang-8449",
+          "alt": "The master bedroom: an upholstered headboard wall between botanical murals",
+          "span": "half"
+        },
+        {
+          "file": "MR5_7674.jpg",
+          "out": "set/ampang-7674",
+          "alt": "The white facade with black shutters and wrought-iron balconies, behind a tree",
+          "span": "half"
+        },
+        {
+          "file": "MR5_7686-HDR (1).jpg",
+          "out": "set/ampang-7686",
+          "alt": "The front of the house: a white facade and grey tiled roof behind black wrought-iron gates",
+          "span": "half"
+        },
+        {
+          "file": "MR5_7705-HDR.jpg",
+          "out": "set/ampang-7705",
+          "alt": "The porch: an arched, black-framed front door between tall black-framed windows",
+          "span": "half"
+        },
+        {
+          "file": "MR5_7730-HDR.jpg",
+          "out": "set/ampang-7730",
+          "alt": "The prayer room: a lit, pointed-arch niche in a geometric lattice wall, over a patterned carpet",
+          "span": "half"
+        },
+        {
+          "file": "MR5_7630 (1).jpg",
+          "out": "set/ampang-7630",
+          "alt": "The white house's upper floors under a grey tiled roof, framed by leaves",
+          "span": "narrow"
+        },
+        {
+          "file": "MR5_7679.jpg",
+          "out": "set/ampang-7679",
+          "alt": "A corner of the white facade: black shutters, a wrought-iron balcony and wall lanterns",
+          "span": "narrow"
+        },
+        {
+          "file": "MR5_7810.jpg",
+          "out": "set/ampang-7810",
+          "alt": "Black joinery with ribbed vents and long brass handles",
+          "span": "narrow"
+        },
+        {
+          "file": "MR5_7790-HDR.jpg",
+          "out": "set/ampang-7790",
+          "alt": "The powder room: floral wallpaper, an arched mirror between wall lanterns, green tiles and a black vanity",
+          "span": "half"
+        },
+        {
+          "file": "MR5_7871-HDR.jpg",
+          "out": "set/ampang-7871",
+          "alt": "The formal living room: cream armchairs, built-in shelves and a gold panel lit in its white wall",
+          "span": "half"
+        },
+        {
+          "file": "MR5_7827.jpg",
+          "out": "set/ampang-7827",
+          "alt": "Twin nickel handles on cream panelled doors",
+          "span": "narrow"
+        },
+        {
+          "file": "MR5_7941-HDR.jpg",
+          "out": "set/ampang-7941",
+          "alt": "From the foyer, a black-framed arch opens onto the dining table beyond a black and white floor inlay",
+          "span": "narrow"
+        },
+        {
+          "file": "MR5_7956-HDR.jpg",
+          "out": "set/ampang-7956",
+          "alt": "A black timber portal with brass wall lights around the home lift",
+          "span": "narrow"
+        },
+        {
+          "file": "MR5_7891-HDR.jpg",
+          "out": "set/ampang-7891",
+          "alt": "A gold panel set into white panelling between black wall lights",
+          "span": "half"
+        },
+        {
+          "file": "MR5_8045-HDR.jpg",
+          "out": "set/ampang-8045",
+          "alt": "The dining room from its corner, with a tall arched mirror and the lit niche",
+          "span": "half"
+        },
+        {
+          "file": "MR5_8060-HDR.jpg",
+          "out": "set/ampang-8060",
+          "alt": "An arched, black-framed glazed door between glass shelves",
+          "span": "half"
+        },
+        {
+          "file": "MR5_8065-HDR (1).jpg",
+          "out": "set/ampang-8065",
+          "alt": "The kitchen through a wide rounded black arch, under a brass chandelier",
+          "span": "half"
+        },
+        {
+          "file": "MR5_8070-HDR.jpg",
+          "out": "set/ampang-8070",
+          "alt": "Through the black arch to the kitchen island and an arched glazed door",
+          "span": "half"
+        },
+        {
+          "file": "MR5_8075-HDR.jpg",
+          "out": "set/ampang-8075",
+          "alt": "The laundry: black cabinetry around a washing machine, with a marble splashback",
+          "span": "half"
+        },
+        {
+          "file": "MR5_7966-HDR.jpg",
+          "out": "set/ampang-7966",
+          "alt": "White built-in shelving beside a backlit golden stone panel",
+          "span": "narrow"
+        },
+        {
+          "file": "MR5_7996-HDR.jpg",
+          "out": "set/ampang-7996",
+          "alt": "Black-shaded brass wall lights against black panelling",
+          "span": "narrow"
+        },
+        {
+          "file": "MR5_8080-HDR.jpg",
+          "out": "set/ampang-8080",
+          "alt": "A washing machine set into black cabinetry beside louvred doors",
+          "span": "narrow"
+        },
+        {
+          "file": "MR5_8095-HDR.jpg",
+          "out": "set/ampang-8095",
+          "alt": "The kitchen's black cabinetry and marble-topped island, with an arched glazed door beyond",
+          "span": "half"
+        },
+        {
+          "file": "MR5_8105-HDR.jpg",
+          "out": "set/ampang-8105",
+          "alt": "Black cabinetry and a black range hood over a strongly veined marble counter",
+          "span": "half"
+        },
+        {
+          "file": "MR5_8120-HDR.jpg",
+          "out": "set/ampang-8120",
+          "alt": "Tall black cabinets with louvred doors around the fridge, behind the marble island",
+          "span": "half"
+        },
+        {
+          "file": "MR5_8125-HDR.jpg",
+          "out": "set/ampang-8125",
+          "alt": "Down the length of the marble island to an arched glazed door",
+          "span": "half"
+        },
+        {
+          "file": "MR5_8085-HDR.jpg",
+          "out": "set/ampang-8085",
+          "alt": "A black cabinet between brass wall lights, with a veined marble splashback",
+          "span": "narrow"
+        },
+        {
+          "file": "MR5_8157.jpg",
+          "out": "set/ampang-8157",
+          "alt": "A pull-out shelf unit inside the black kitchen cabinetry",
+          "span": "narrow"
+        },
+        {
+          "file": "MR5_8220-HDR.jpg",
+          "out": "set/ampang-8220",
+          "alt": "The fluted wardrobe island, lit at its base",
+          "span": "narrow"
+        },
+        {
+          "file": "MR5_8205-HDR.jpg",
+          "out": "set/ampang-8205",
+          "alt": "The walk-in wardrobe's fluted, lit island under a crystal chandelier",
+          "span": "half"
+        },
+        {
+          "file": "MR5_8240-HDR.jpg",
+          "out": "set/ampang-8240",
+          "alt": "The walk-in wardrobe from the far end: the island, a vanity and the velvet seat beyond",
+          "span": "half"
+        },
+        {
+          "file": "MR5_8245-HDR.jpg",
+          "out": "set/ampang-8245",
+          "alt": "A twin bedroom: a floral mural over two beds, a desk and oval mirrors by the window",
+          "span": "half"
+        },
+        {
+          "file": "MR5_8275-HDR.jpg",
+          "out": "set/ampang-8275",
+          "alt": "White wardrobes with a lit, glass-fronted display column",
+          "span": "half"
+        },
+        {
+          "file": "MR5_8310-HDR.jpg",
+          "out": "set/ampang-8310",
+          "alt": "A bedroom with a pale upholstered bed and roman blinds",
+          "span": "half"
+        },
+        {
+          "file": "MR5_8315-HDR.jpg",
+          "out": "set/ampang-8315",
+          "alt": "A bed set into an alcove between white wardrobes",
+          "span": "half"
+        },
+        {
+          "file": "MR5_8360-HDR.jpg",
+          "out": "set/ampang-8360",
+          "alt": "A bedroom with a long landscape mural over blue velvet panelling, and a study nook beyond",
+          "span": "half"
+        },
+        {
+          "file": "MR5_8365-HDR.jpg",
+          "out": "set/ampang-8365",
+          "alt": "A study nook with a blue velvet banquette, framed in black",
+          "span": "half"
+        },
+        {
+          "file": "MR5_8375-HDR.jpg",
+          "out": "set/ampang-8375",
+          "alt": "Twin beds against a blue velvet headboard wall under a landscape mural",
+          "span": "half"
+        },
+        {
+          "file": "MR5_8414-HDR.jpg",
+          "out": "set/ampang-8414",
+          "alt": "The home cinema: recliners facing the screen between dark shelving",
+          "span": "half"
+        },
+        {
+          "file": "MR5_8419-HDR.jpg",
+          "out": "set/ampang-8419",
+          "alt": "The home cinema from the side, under its lit ceiling coffer",
+          "span": "half"
+        },
+        {
+          "file": "MR5_8459-HDR.jpg",
+          "out": "set/ampang-8459",
+          "alt": "From the master bed to the arched, timber-lined dressing alcove",
+          "span": "half"
+        },
+        {
+          "file": "MR5_8260-HDR.jpg",
+          "out": "set/ampang-8260",
+          "alt": "Oval mirrors hung over a white desk at the window",
+          "span": "narrow"
+        },
+        {
+          "file": "MR5_8265-HDR.jpg",
+          "out": "set/ampang-8265",
+          "alt": "An oval mirror hung from the ceiling over a white desk",
+          "span": "narrow"
+        },
+        {
+          "file": "MR5_8469-HDR.jpg",
+          "out": "set/ampang-8469",
+          "alt": "Inside the dressing alcove: lit timber shelves and a brass lantern",
+          "span": "narrow"
+        },
+        {
+          "file": "MR5_8499-HDR.jpg",
+          "out": "set/ampang-8499",
+          "alt": "A corner of the master bedroom: the headboard, a bedside lamp and a botanical mural",
+          "span": "narrow"
+        },
+        {
+          "file": "MR5_8519-HDR.jpg",
+          "out": "set/ampang-8519",
+          "alt": "The master bathroom under a crystal chandelier, seen through black-framed arches",
+          "span": "narrow"
+        },
+        {
+          "file": "MR5_8525-HDR.jpg",
+          "out": "set/ampang-8525",
+          "alt": "A bath framed by black arches",
+          "span": "narrow"
+        },
+        {
+          "file": "MR5_8489-HDR.jpg",
+          "out": "set/ampang-8489",
+          "alt": "The dressing alcove's timber arch beside a window desk",
+          "span": "half"
+        },
+        {
+          "file": "MR5_8589.jpg",
+          "out": "set/ampang-8589",
+          "alt": "The foyer's black and white floor inlay, with a person walking through to the dining room beyond",
+          "span": "half"
+        },
+        {
+          "file": "MR5_8534-HDR.jpg",
+          "out": "set/ampang-8534",
+          "alt": "The staircase beside a lit wall of framed film posters",
+          "span": "narrow"
+        }
       ]
     },
     "seri-wirani-bangi": {
@@ -314,6 +667,164 @@
           "span": "narrow",
           "role": "whole",
           "alt": "Design visualisation: the front of the house, white with a timber-framed focal feature"
+        }
+      ],
+      "collection": [
+        {
+          "file": "RO (1).png",
+          "out": "set/seri-wirani-ext-01",
+          "alt": "Design visualisation: the front of the house, white, with a timber-framed glass-block feature over the porch",
+          "span": "half"
+        },
+        {
+          "file": "RO_Int (3).png",
+          "out": "set/seri-wirani-int-03",
+          "alt": "Design visualisation: from the sofa across to the garden, framed by sheer curtains",
+          "span": "half"
+        },
+        {
+          "file": "RO (10).png",
+          "out": "set/seri-wirani-ext-10",
+          "alt": "Design visualisation: a paved courtyard with a built-in bench and planting",
+          "span": "narrow"
+        },
+        {
+          "file": "RO (4).png",
+          "out": "set/seri-wirani-ext-04",
+          "alt": "Design visualisation: a bathroom with a glass shower, stone-toned surfaces and a planted lightwell",
+          "span": "narrow"
+        },
+        {
+          "file": "RO (11).png",
+          "out": "set/seri-wirani-ext-11",
+          "alt": "Design visualisation: the upper terrace, looking down over the timber-framed glass block",
+          "span": "narrow"
+        },
+        {
+          "file": "RO_Int (4)A.png",
+          "out": "set/seri-wirani-int-04",
+          "alt": "Design visualisation: the living room, a textured feature wall with the television and the stair beside it",
+          "span": "half"
+        },
+        {
+          "file": "RO_Int (11).png",
+          "out": "set/seri-wirani-int-11",
+          "alt": "Design visualisation: the kitchen, timber upper cabinets above an island with stools",
+          "span": "half"
+        },
+        {
+          "file": "RO (2).png",
+          "out": "set/seri-wirani-ext-02",
+          "alt": "Design visualisation: the house from the street corner, its white walls, flat canopies and timber-framed glass block",
+          "span": "half"
+        },
+        {
+          "file": "RO (7).png",
+          "out": "set/seri-wirani-ext-07",
+          "alt": "Design visualisation: a breeze-block screen beside a tall glazed door in textured white walls",
+          "span": "half"
+        },
+        {
+          "file": "RO (8).png",
+          "out": "set/seri-wirani-ext-08",
+          "alt": "Design visualisation: a covered side terrace with a planter and a breeze-block screen",
+          "span": "half"
+        },
+        {
+          "file": "RO (6).png",
+          "out": "set/seri-wirani-ext-06",
+          "alt": "Design visualisation: the house from the garden, its glass doors open to the lawn under a timber-screened balcony",
+          "span": "half"
+        },
+        {
+          "file": "RO (3).png",
+          "out": "set/seri-wirani-ext-03",
+          "alt": "Design visualisation: the side garden, a lawn under the canopy with a table beyond",
+          "span": "narrow"
+        },
+        {
+          "file": "RO (5).png",
+          "out": "set/seri-wirani-ext-05",
+          "alt": "Design visualisation: the side garden, a lawn along the house below timber screens",
+          "span": "narrow"
+        },
+        {
+          "file": "RO (9).png",
+          "out": "set/seri-wirani-ext-09",
+          "alt": "Design visualisation: the front of the house in a tall view",
+          "span": "narrow"
+        },
+        {
+          "file": "RO_Int (1).png",
+          "out": "set/seri-wirani-int-01",
+          "alt": "Design visualisation: the entrance, a timber bench beside a glazed door to the courtyard",
+          "span": "half"
+        },
+        {
+          "file": "RO_Int (2).png",
+          "out": "set/seri-wirani-int-02",
+          "alt": "Design visualisation: from the entrance bench into the house",
+          "span": "half"
+        },
+        {
+          "file": "RO_Int (5).png",
+          "out": "set/seri-wirani-int-05",
+          "alt": "Design visualisation: the living room from the garden side",
+          "span": "half"
+        },
+        {
+          "file": "RO_Int (7).png",
+          "out": "set/seri-wirani-int-07",
+          "alt": "Design visualisation: the dining room, with a glass-block screen and the garden beyond",
+          "span": "half"
+        },
+        {
+          "file": "RO_Int (8).png",
+          "out": "set/seri-wirani-int-08",
+          "alt": "Design visualisation: the dining table, with the kitchen island behind",
+          "span": "half"
+        },
+        {
+          "file": "RO_Int (9).png",
+          "out": "set/seri-wirani-int-09",
+          "alt": "Design visualisation: the dry kitchen, a dark timber island with bar stools",
+          "span": "half"
+        },
+        {
+          "file": "RO_Int (10)A.png",
+          "out": "set/seri-wirani-int-10",
+          "alt": "Design visualisation: the dining table and the living room beyond, beside a glass-block wall",
+          "span": "half"
+        },
+        {
+          "file": "RO_Int (12).png",
+          "out": "set/seri-wirani-int-12",
+          "alt": "Design visualisation: the kitchen's tall cabinets and fridge, with the garden through the door",
+          "span": "half"
+        },
+        {
+          "file": "RO_Int (13).png",
+          "out": "set/seri-wirani-int-13",
+          "alt": "Design visualisation: the wet kitchen, a run of timber and white cabinets under a window",
+          "span": "half"
+        },
+        {
+          "file": "RO_Int (14).png",
+          "out": "set/seri-wirani-int-14",
+          "alt": "Design visualisation: the living room and its open stair",
+          "span": "half"
+        },
+        {
+          "file": "RO_Int (6).png",
+          "out": "set/seri-wirani-int-06",
+          "alt": "Design visualisation: a long view from the entrance towards the garden",
+          "span": "narrow"
+        },
+        {
+          "file": "RO_Int (15).png",
+          "out": "set/seri-wirani-int-15",
+          "alt": "Design visualisation: the laundry, a washer and dryer under open shelves",
+          "span": "narrow"
         }
       ]
     },
