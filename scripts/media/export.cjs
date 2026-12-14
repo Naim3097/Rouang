@@ -135,5 +135,5 @@ async function exportOne(project, kind, entry) {
       if (r.wide) console.log(`${project}/${entry.out}-wide`, `${r.wide.width}x${r.wide.height} ${(r.wide.bytes / 1024) | 0} KB`);
     }
   }
-  fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 1));
+  fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + "\n"); // the committed layout
 })();

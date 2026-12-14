@@ -110,11 +110,6 @@ export const projectSchema = z.strictObject({
     .strictObject({ credit: z.string().nullable().default(null), permissionConfirmed: z.boolean().default(false) })
     .default({ credit: null, permissionConfirmed: false }),
   hero: z.union([image, pendingImage]).nullable().default(null),
-  /**
-   * Open the case study with the hero full-bleed under the title even though its file is narrower
-   * than 1800 px, which would otherwise open inset at a size it can hold (round 12).
-   */
-  heroBleed: z.boolean().default(false),
   /** The picture used for this project in listings. It may be the case-study opener too (round 12). */
   card: z.union([image, pendingImage]).nullable().default(null),
   /**

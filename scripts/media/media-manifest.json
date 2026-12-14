@@ -1007,11 +1007,17 @@
   },
   "kota-warisan-sepang": {
     "hero": {
-      "src": "/images/projects/kota-warisan-sepang/kota-warisan-family-hall.jpg",
-      "width": 1469,
-      "height": 720,
-      "bytes": 86671,
-      "alt": "Design visualisation: the upstairs family hall, with a layered ceiling, pale walls and black doors",
+      "src": "/images/projects/kota-warisan-sepang/kota-warisan-front.jpg",
+      "width": 1800,
+      "height": 2400,
+      "bytes": 374543,
+      "wide": {
+        "src": "/images/projects/kota-warisan-sepang/kota-warisan-front-wide.jpg",
+        "width": 2400,
+        "height": 1200,
+        "bytes": 233216
+      },
+      "alt": "Design visualisation: the front of the house: two storeys of white walls, arched windows and grey roofs behind black gates",
       "focus": "50% 50%"
     },
     "card": {
@@ -1039,6 +1045,435 @@
       "span": "half"
     },
     "gallery-2": {
+      "src": "/images/projects/kota-warisan-sepang/kota-warisan-guest-dressing.jpg",
+      "width": 1562,
+      "height": 688,
+      "bytes": 91927,
+      "alt": "Design visualisation: a dressing corner with an arched mirror beside the window",
+      "span": "half"
+    },
+    "collection-0": {
+      "src": "/images/projects/kota-warisan-sepang/set/kota-warisan-living-03.jpg",
+      "width": 2400,
+      "height": 1193,
+      "bytes": 243343,
+      "alt": "Design visualisation: the living room, sofas and armchairs around a coffee table before an arched black door, under a lit coffered ceiling",
+      "span": "wide"
+    },
+    "collection-1": {
+      "src": "/images/projects/kota-warisan-sepang/set/kota-warisan-dining-02.jpg",
+      "width": 2400,
+      "height": 1200,
+      "bytes": 364891,
+      "alt": "Design visualisation: the dining room, a long table before tall black-framed windows, with a marble display wall to one side",
+      "span": "half"
+    },
+    "collection-2": {
+      "src": "/images/projects/kota-warisan-sepang/set/kota-warisan-kitchen-02.jpg",
+      "width": 2400,
+      "height": 1200,
+      "bytes": 235994,
+      "alt": "Design visualisation: the kitchen with a marble island and bar stools under a branching chandelier",
+      "span": "half"
+    },
+    "collection-3": {
+      "src": "/images/projects/kota-warisan-sepang/set/kota-warisan-family-hall-01.jpg",
+      "width": 1600,
+      "height": 2400,
+      "bytes": 329264,
+      "alt": "Design visualisation: the family hall: a low sofa facing a television on a panelled wall, on herringbone floors",
+      "span": "narrow"
+    },
+    "collection-4": {
+      "src": "/images/projects/kota-warisan-sepang/set/kota-warisan-master-bathroom-03.jpg",
+      "width": 1200,
+      "height": 2400,
+      "bytes": 163358,
+      "alt": "Design visualisation: the freestanding bath behind a black-framed glass screen, under a globe chandelier",
+      "span": "narrow",
+      "focus": "50% 70%"
+    },
+    "collection-5": {
+      "src": "/images/projects/kota-warisan-sepang/set/kota-warisan-corridor-01.jpg",
+      "width": 1600,
+      "height": 2400,
+      "bytes": 262881,
+      "alt": "Design visualisation: the corridor to the master bedroom, herringbone floors running to an arched doorway",
+      "span": "narrow"
+    },
+    "collection-6": {
+      "src": "/images/projects/kota-warisan-sepang/set/kota-warisan-master-bedroom-02.jpg",
+      "width": 2400,
+      "height": 1600,
+      "bytes": 329560,
+      "alt": "Design visualisation: the master bedroom from the side, the four-poster bed facing a television wall",
+      "span": "half"
+    },
+    "collection-7": {
+      "src": "/images/projects/kota-warisan-sepang/set/kota-warisan-wardrobe-02.jpg",
+      "width": 2400,
+      "height": 2400,
+      "bytes": 485824,
+      "alt": "Design visualisation: the walk-in wardrobe's lit glass display of bags and shoes beside a dressing table",
+      "span": "half"
+    },
+    "collection-8": {
+      "src": "/images/projects/kota-warisan-sepang/set/kota-warisan-exterior-02.jpg",
+      "width": 2400,
+      "height": 1200,
+      "bytes": 215253,
+      "alt": "Design visualisation: the house from the corner of the street, two storeys of white walls, arches and grey roofs behind black gates",
+      "span": "wide"
+    },
+    "collection-9": {
+      "src": "/images/projects/kota-warisan-sepang/set/kota-warisan-exterior-01.jpg",
+      "width": 2400,
+      "height": 2400,
+      "bytes": 620999,
+      "alt": "Design visualisation: the side of the house: white walls, arched windows and black frames, with stepping stones across the lawn",
+      "span": "half",
+      "focus": "50% 35%"
+    },
+    "collection-10": {
+      "src": "/images/projects/kota-warisan-sepang/set/kota-warisan-exterior-04.jpg",
+      "width": 2400,
+      "height": 2400,
+      "bytes": 713877,
+      "alt": "Design visualisation: the house from the garden, a covered porch on white columns and stepping stones across the lawn",
+      "span": "half",
+      "focus": "50% 35%"
+    },
+    "collection-11": {
+      "src": "/images/projects/kota-warisan-sepang/set/kota-warisan-exterior-03.jpg",
+      "width": 2400,
+      "height": 1200,
+      "bytes": 233216,
+      "alt": "Design visualisation: the front of the house: two storeys of white walls, arched windows and grey roofs behind black gates",
+      "span": "wide"
+    },
+    "collection-12": {
+      "src": "/images/projects/kota-warisan-sepang/set/kota-warisan-living-01.jpg",
+      "width": 2400,
+      "height": 1200,
+      "bytes": 266217,
+      "alt": "Design visualisation: the living room: a pale sectional sofa facing a television wall, black-framed doors to each side",
+      "span": "wide"
+    },
+    "collection-13": {
+      "src": "/images/projects/kota-warisan-sepang/set/kota-warisan-living-02.jpg",
+      "width": 2400,
+      "height": 1116,
+      "bytes": 246197,
+      "alt": "Design visualisation: the living room from the television wall: the sofa before an arched black door, tall black-framed windows to the right",
+      "span": "half"
+    },
+    "collection-14": {
+      "src": "/images/projects/kota-warisan-sepang/set/kota-warisan-living-04.jpg",
+      "width": 2400,
+      "height": 2400,
+      "bytes": 468821,
+      "alt": "Design visualisation: the living room from above the sofas, towards a marble fireplace with a television over it",
+      "span": "half"
+    },
+    "collection-15": {
+      "src": "/images/projects/kota-warisan-sepang/set/kota-warisan-dining-01.jpg",
+      "width": 2400,
+      "height": 2400,
+      "bytes": 571578,
+      "alt": "Design visualisation: the dining table set for ten under a linear pendant, black-framed windows on either side",
+      "span": "half"
+    },
+    "collection-16": {
+      "src": "/images/projects/kota-warisan-sepang/set/kota-warisan-dining-03.jpg",
+      "width": 2400,
+      "height": 2400,
+      "bytes": 579421,
+      "alt": "Design visualisation: the dining room at an angle, a lit marble display wall beside the table",
+      "span": "half"
+    },
+    "collection-17": {
+      "src": "/images/projects/kota-warisan-sepang/set/kota-warisan-kitchen-01.jpg",
+      "width": 2400,
+      "height": 1200,
+      "bytes": 208355,
+      "alt": "Design visualisation: the kitchen: dark timber cabinets around a marble splashback, and an arched black door",
+      "span": "wide"
+    },
+    "collection-18": {
+      "src": "/images/projects/kota-warisan-sepang/set/kota-warisan-kitchen-03.jpg",
+      "width": 2400,
+      "height": 2400,
+      "bytes": 353098,
+      "alt": "Design visualisation: the kitchen from one end, a long dark island under a lit ceiling",
+      "span": "half"
+    },
+    "collection-19": {
+      "src": "/images/projects/kota-warisan-sepang/set/kota-warisan-kitchen-04.jpg",
+      "width": 2400,
+      "height": 1193,
+      "bytes": 242863,
+      "alt": "Design visualisation: the kitchen island and bar stools before a marble wall with lit shelves",
+      "span": "half"
+    },
+    "collection-20": {
+      "src": "/images/projects/kota-warisan-sepang/kota-warisan-family-hall.jpg",
+      "width": 1469,
+      "height": 720,
+      "bytes": 86671,
+      "alt": "Design visualisation: the upstairs family hall, with a layered ceiling, pale walls and black doors",
+      "span": "wide"
+    },
+    "collection-21": {
+      "src": "/images/projects/kota-warisan-sepang/set/kota-warisan-family-hall-02.jpg",
+      "width": 1600,
+      "height": 2400,
+      "bytes": 312766,
+      "alt": "Design visualisation: the family hall: a low grey sofa on a patterned rug, between dark panelled doors",
+      "span": "half"
+    },
+    "collection-22": {
+      "src": "/images/projects/kota-warisan-sepang/set/kota-warisan-entertainment-03.jpg",
+      "width": 2400,
+      "height": 2400,
+      "bytes": 470122,
+      "alt": "Design visualisation: the entertainment room from a corner, a pool table on herringbone floors under a curved timber ceiling",
+      "span": "half"
+    },
+    "collection-23": {
+      "src": "/images/projects/kota-warisan-sepang/set/kota-warisan-entertainment-01.jpg",
+      "width": 2400,
+      "height": 1200,
+      "bytes": 246445,
+      "alt": "Design visualisation: the entertainment room, with a pool table, a drum kit, beanbags and a wall of framed album covers",
+      "span": "half"
+    },
+    "collection-24": {
+      "src": "/images/projects/kota-warisan-sepang/set/kota-warisan-entertainment-02.jpg",
+      "width": 2400,
+      "height": 1200,
+      "bytes": 274730,
+      "alt": "Design visualisation: the entertainment room, with a pool table, an upright piano and a lit cabinet of model cars",
+      "span": "half"
+    },
+    "collection-25": {
+      "src": "/images/projects/kota-warisan-sepang/set/kota-warisan-corridor-02.jpg",
+      "width": 2400,
+      "height": 1200,
+      "bytes": 180939,
+      "alt": "Design visualisation: a landing with a black-framed bar counter between two arched doorways",
+      "span": "wide"
+    },
+    "collection-26": {
+      "src": "/images/projects/kota-warisan-sepang/set/kota-warisan-master-bedroom-01.jpg",
+      "width": 2400,
+      "height": 2400,
+      "bytes": 558684,
+      "alt": "Design visualisation: the master bedroom: a black four-poster bed under a timber-beamed vaulted ceiling and a round chandelier",
+      "span": "half"
+    },
+    "collection-27": {
+      "src": "/images/projects/kota-warisan-sepang/set/kota-warisan-master-bedroom-03.jpg",
+      "width": 2400,
+      "height": 1600,
+      "bytes": 336884,
+      "alt": "Design visualisation: the four-poster bed beside arched balcony doors, a television on the wall opposite",
+      "span": "half"
+    },
+    "collection-28": {
+      "src": "/images/projects/kota-warisan-sepang/set/kota-warisan-master-bedroom-04.jpg",
+      "width": 2400,
+      "height": 1600,
+      "bytes": 357649,
+      "alt": "Design visualisation: the master bedroom towards its arched balcony doors, the four-poster bed to one side",
+      "span": "half"
+    },
+    "collection-29": {
+      "src": "/images/projects/kota-warisan-sepang/set/kota-warisan-master-bedroom-07.jpg",
+      "width": 2400,
+      "height": 1592,
+      "bytes": 359965,
+      "alt": "Design visualisation: arched bookshelves and two desks either side of the way through to the walk-in wardrobe",
+      "span": "half"
+    },
+    "collection-30": {
+      "src": "/images/projects/kota-warisan-sepang/set/kota-warisan-master-bedroom-05.jpg",
+      "width": 1600,
+      "height": 2400,
+      "bytes": 342767,
+      "alt": "Design visualisation: the master bedroom from the bed, under the timber-beamed vaulted ceiling",
+      "span": "half"
+    },
+    "collection-31": {
+      "src": "/images/projects/kota-warisan-sepang/set/kota-warisan-master-bedroom-06.jpg",
+      "width": 1600,
+      "height": 2400,
+      "bytes": 373965,
+      "alt": "Design visualisation: a study desk in the master suite, by the way through to the walk-in wardrobe",
+      "span": "half"
+    },
+    "collection-32": {
+      "src": "/images/projects/kota-warisan-sepang/set/kota-warisan-wardrobe-01.jpg",
+      "width": 2400,
+      "height": 2400,
+      "bytes": 440730,
+      "alt": "Design visualisation: the walk-in wardrobe: a central island under a crystal chandelier, an oval mirror on the far wall",
+      "span": "half"
+    },
+    "collection-33": {
+      "src": "/images/projects/kota-warisan-sepang/set/kota-warisan-wardrobe-03.jpg",
+      "width": 2400,
+      "height": 2400,
+      "bytes": 418171,
+      "alt": "Design visualisation: the wardrobe island before the lit display, full-height cabinets to the right",
+      "span": "half"
+    },
+    "collection-34": {
+      "src": "/images/projects/kota-warisan-sepang/set/kota-warisan-wardrobe-04.jpg",
+      "width": 2400,
+      "height": 2400,
+      "bytes": 304257,
+      "alt": "Design visualisation: a curved passage past the wardrobe, on herringbone floors, to an arched door",
+      "span": "half"
+    },
+    "collection-35": {
+      "src": "/images/projects/kota-warisan-sepang/set/kota-warisan-wardrobe-05.jpg",
+      "width": 2374,
+      "height": 2400,
+      "bytes": 471159,
+      "alt": "Design visualisation: the walk-in wardrobe from the entrance, the island under a crystal chandelier",
+      "span": "half"
+    },
+    "collection-36": {
+      "src": "/images/projects/kota-warisan-sepang/set/kota-warisan-master-bathroom-01.jpg",
+      "width": 1600,
+      "height": 2400,
+      "bytes": 226832,
+      "alt": "Design visualisation: the master bathroom: a freestanding bath in a marble niche under a globe chandelier",
+      "span": "half"
+    },
+    "collection-37": {
+      "src": "/images/projects/kota-warisan-sepang/set/kota-warisan-master-bathroom-02.jpg",
+      "width": 1200,
+      "height": 2400,
+      "bytes": 283750,
+      "alt": "Design visualisation: the master bathroom: an arched black-framed shower door beside the vanity, on a black-and-white tiled floor",
+      "span": "half",
+      "focus": "50% 60%"
+    },
+    "collection-38": {
+      "src": "/images/projects/kota-warisan-sepang/set/kota-warisan-master-bathroom-04.jpg",
+      "width": 1200,
+      "height": 2400,
+      "bytes": 232621,
+      "alt": "Design visualisation: the double vanity, two octagonal mirrors above a marble top",
+      "span": "half"
+    },
+    "collection-39": {
+      "src": "/images/projects/kota-warisan-sepang/set/kota-warisan-master-bathroom-05.jpg",
+      "width": 1200,
+      "height": 2400,
+      "bytes": 200939,
+      "alt": "Design visualisation: a freestanding bath against marble walls, beside an arched window",
+      "span": "half",
+      "focus": "50% 55%"
+    },
+    "collection-40": {
+      "src": "/images/projects/kota-warisan-sepang/set/kota-warisan-bedroom-3-01.jpg",
+      "width": 2400,
+      "height": 2400,
+      "bytes": 514976,
+      "alt": "Design visualisation: a bedroom with botanical wallpaper behind the bed, an arched alcove and a dressing table by the window",
+      "span": "half"
+    },
+    "collection-41": {
+      "src": "/images/projects/kota-warisan-sepang/set/kota-warisan-bedroom-3-02.jpg",
+      "width": 2400,
+      "height": 2400,
+      "bytes": 476018,
+      "alt": "Design visualisation: the bed against botanical wallpaper, with a pendant light and a fluted bedside table",
+      "span": "half"
+    },
+    "collection-42": {
+      "src": "/images/projects/kota-warisan-sepang/set/kota-warisan-bedroom-3-03.jpg",
+      "width": 2400,
+      "height": 2400,
+      "bytes": 434958,
+      "alt": "Design visualisation: the same bedroom from its door, the bed between a dressing table and an arched alcove",
+      "span": "half"
+    },
+    "collection-43": {
+      "src": "/images/projects/kota-warisan-sepang/set/kota-warisan-bedroom-3-04.jpg",
+      "width": 2400,
+      "height": 2400,
+      "bytes": 373167,
+      "alt": "Design visualisation: the same bedroom towards its door, past full-height wardrobes and a desk under the window",
+      "span": "half"
+    },
+    "collection-44": {
+      "src": "/images/projects/kota-warisan-sepang/set/kota-warisan-bedroom-4-01.jpg",
+      "width": 2400,
+      "height": 1203,
+      "bytes": 246141,
+      "alt": "Design visualisation: a dark-walled bedroom with a desk under the window and a lit shelf of racing helmets",
+      "span": "half"
+    },
+    "collection-45": {
+      "src": "/images/projects/kota-warisan-sepang/set/kota-warisan-bedroom-4-02.jpg",
+      "width": 2400,
+      "height": 1203,
+      "bytes": 236024,
+      "alt": "Design visualisation: the dark-walled bedroom facing the bed, between a helmet display and glass-fronted wardrobes",
+      "span": "half"
+    },
+    "collection-46": {
+      "src": "/images/projects/kota-warisan-sepang/set/kota-warisan-bedroom-2-01.jpg",
+      "width": 2400,
+      "height": 2400,
+      "bytes": 445542,
+      "alt": "Design visualisation: a bedroom with a pegboard wall and a racing seat at a gaming desk beside the bed",
+      "span": "half"
+    },
+    "collection-47": {
+      "src": "/images/projects/kota-warisan-sepang/set/kota-warisan-bedroom-2-02.jpg",
+      "width": 2400,
+      "height": 2400,
+      "bytes": 440776,
+      "alt": "Design visualisation: the bed beneath a racing-car drawing on the wall, beside the racing seat",
+      "span": "half"
+    },
+    "collection-48": {
+      "src": "/images/projects/kota-warisan-sepang/set/kota-warisan-bedroom-2-03.jpg",
+      "width": 2400,
+      "height": 2400,
+      "bytes": 406704,
+      "alt": "Design visualisation: the same bedroom past the racing seat to a pegboard wall and arched windows",
+      "span": "half"
+    },
+    "collection-49": {
+      "src": "/images/projects/kota-warisan-sepang/set/kota-warisan-bedroom-2-04.jpg",
+      "width": 2400,
+      "height": 2400,
+      "bytes": 269172,
+      "alt": "Design visualisation: the same bedroom's wardrobe and glass-fronted helmet cabinet, a desk by the arched window",
+      "span": "half"
+    },
+    "collection-50": {
+      "src": "/images/projects/kota-warisan-sepang/kota-warisan-guest-room.jpg",
+      "width": 1404,
+      "height": 768,
+      "bytes": 112568,
+      "alt": "Design visualisation: the guest bedroom, with panelled walls, a ceiling fan and warm bedside lights",
+      "span": "wide"
+    },
+    "collection-51": {
+      "src": "/images/projects/kota-warisan-sepang/kota-warisan-guest-wardrobe.jpg",
+      "width": 1456,
+      "height": 735,
+      "bytes": 70619,
+      "alt": "Design visualisation: full-height wardrobes with panelled doors in the guest room",
+      "span": "half"
+    },
+    "collection-52": {
       "src": "/images/projects/kota-warisan-sepang/kota-warisan-guest-dressing.jpg",
       "width": 1562,
       "height": 688,

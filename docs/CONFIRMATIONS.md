@@ -223,14 +223,22 @@ current description of the business. It settled the following, which the site no
   Give its role and stage in the same terms if it should match the others.
 - Owners' consent to publish, without names.
 - Confirm the concept and constraint notes paraphrased from the decks.
-- Full-size renders (most are over the connector limit).
+- **Full-size renders received (14 Dec 2026)**, the PERSPECTIVES ZIP: all 53 visualisations are now
+  on the case study, near the foot of the page, the first eight shown and the rest behind "View
+  more". The room names in the files ("girls", "boys") are not used in any description.
+- **Opening picture.** The case study now opens full-bleed on the front of the house (EXTERIOR
+  FACADE (3)) instead of the upstairs family hall, which exists only as a 1469 px preview, too small
+  to fill a screen. Confirm, or send the family hall at full size.
+- **Street views.** Two renders show the house from the street, gates and fence included; neither
+  shows a house number. The owners' consent should cover them.
 
 **Warung Soho**
 - **Details (14 Dec 2026).** Food & Beverage (F&B), Hartamas, Kuala Lumpur; "Our role: Design
   Development"; stage: design proposal; proposed scope: interior fit-out.
 - **Spelling.** The brief writes "Warong Soho"; the site keeps "Warung Soho", as the Drive folder
   spells it. Confirm which.
-- Full-resolution renders.
+- Full-resolution renders. Since 14 Dec 2026 the case study opens full-bleed like the others, so its
+  1080 px opening render is enlarged on large screens and looks soft there.
 
 **Services before-and-after (14 Dec 2026)**
 - The client supplied a real pair: one living room during construction and finished. It replaces

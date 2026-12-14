@@ -830,40 +830,436 @@
     },
     "kota-warisan-sepang": {
       "kind": "render",
-      "source": "Drive: MARKETING & BRANDING/Kota Warisan - Sepang (design visualisations, September 2026). Only the small preview JPEGs could be downloaded; the full-size renders are over the connector's 10 MB limit.",
+      "source": "The client's PERSPECTIVES ZIP (14 Dec 2026): the complete set of design visualisations, 49 full-size renders (4000 to 8000 px) and the four small previews used before.",
       "hero": {
-        "file": "Family Hall 2.jpeg",
-        "out": "kota-warisan-family-hall",
-        "alt": "Design visualisation: the upstairs family hall, with a layered ceiling, pale walls and black doors",
+        "file": "EXTERIOR FACADE/EXTERIOR FACADE (3).png",
+        "out": "kota-warisan-front",
+        "alt": "Design visualisation: the front of the house: two storeys of white walls, arched windows and grey roofs behind black gates",
+        "crop": {
+          "aspect": [
+            3,
+            4
+          ],
+          "focusX": 0.52,
+          "focusY": 0.5
+        },
+        "wide": {
+          "aspect": [
+            2,
+            1
+          ],
+          "focusY": 0.5
+        },
         "focus": "50% 50%"
       },
       "card": {
-        "file": "BEDROOM 5_GUEST (1).jpeg",
+        "file": "GUEST ROOM/BEDROOM 5_GUEST (1).jpeg",
         "out": "kota-warisan-guest-room",
         "alt": "Design visualisation: the guest bedroom, with panelled walls and warm bedside lights",
         "focus": "50% 50%"
       },
       "gallery": [
         {
-          "file": "BEDROOM 5_GUEST (1).jpeg",
+          "file": "GUEST ROOM/BEDROOM 5_GUEST (1).jpeg",
           "out": "kota-warisan-guest-room",
           "span": "wide",
           "role": "space",
           "alt": "Design visualisation: the guest bedroom, with panelled walls, a ceiling fan and warm bedside lights"
         },
         {
-          "file": "BEDROOM 5_GUEST (2).jpeg",
+          "file": "GUEST ROOM/BEDROOM 5_GUEST (2).jpeg",
           "out": "kota-warisan-guest-wardrobe",
           "span": "half",
           "role": "material",
           "alt": "Design visualisation: full-height wardrobes with panelled doors in the guest room"
         },
         {
-          "file": "BEDROOM 5_GUEST (3).jpeg",
+          "file": "GUEST ROOM/BEDROOM 5_GUEST (3).jpeg",
           "out": "kota-warisan-guest-dressing",
           "span": "half",
           "role": "space",
           "alt": "Design visualisation: a dressing corner with an arched mirror beside the window"
+        }
+      ],
+      "collection": [
+        {
+          "file": "LIVING/LIVING (3).png",
+          "out": "set/kota-warisan-living-03",
+          "alt": "Design visualisation: the living room, sofas and armchairs around a coffee table before an arched black door, under a lit coffered ceiling",
+          "span": "wide",
+          "crop": {
+            "aspect": [
+              1000,
+              497
+            ],
+            "focusX": 0.5,
+            "focusY": 0.497
+          }
+        },
+        {
+          "file": "DINING/DINING (2).png",
+          "out": "set/kota-warisan-dining-02",
+          "alt": "Design visualisation: the dining room, a long table before tall black-framed windows, with a marble display wall to one side",
+          "span": "half"
+        },
+        {
+          "file": "KITCHEN/KITCHEN (2).png",
+          "out": "set/kota-warisan-kitchen-02",
+          "alt": "Design visualisation: the kitchen with a marble island and bar stools under a branching chandelier",
+          "span": "half"
+        },
+        {
+          "file": "FAMILY HALL 1/FAMILY HALL 1 (1).png",
+          "out": "set/kota-warisan-family-hall-01",
+          "alt": "Design visualisation: the family hall: a low sofa facing a television on a panelled wall, on herringbone floors",
+          "span": "narrow"
+        },
+        {
+          "file": "MASTER BATHROOM/MASTER BATHROOM (3).png",
+          "out": "set/kota-warisan-master-bathroom-03",
+          "alt": "Design visualisation: the freestanding bath behind a black-framed glass screen, under a globe chandelier",
+          "span": "narrow",
+          "focus": "50% 70%"
+        },
+        {
+          "file": "CORRIDOR MASTER BEDROOM/CORRIDOR MASTER BEDROOM (1).png",
+          "out": "set/kota-warisan-corridor-01",
+          "alt": "Design visualisation: the corridor to the master bedroom, herringbone floors running to an arched doorway",
+          "span": "narrow"
+        },
+        {
+          "file": "MASTER BEDROOM/MASTER BEDROOM (2).png",
+          "out": "set/kota-warisan-master-bedroom-02",
+          "alt": "Design visualisation: the master bedroom from the side, the four-poster bed facing a television wall",
+          "span": "half"
+        },
+        {
+          "file": "WARDROBE/WARDROBE (2).png",
+          "out": "set/kota-warisan-wardrobe-02",
+          "alt": "Design visualisation: the walk-in wardrobe's lit glass display of bags and shoes beside a dressing table",
+          "span": "half"
+        },
+        {
+          "file": "EXTERIOR FACADE/EXTERIOR FACADE (2).png",
+          "out": "set/kota-warisan-exterior-02",
+          "alt": "Design visualisation: the house from the corner of the street, two storeys of white walls, arches and grey roofs behind black gates",
+          "span": "wide"
+        },
+        {
+          "file": "EXTERIOR FACADE/EXTERIOR FACADE (1).png",
+          "out": "set/kota-warisan-exterior-01",
+          "alt": "Design visualisation: the side of the house: white walls, arched windows and black frames, with stepping stones across the lawn",
+          "span": "half",
+          "focus": "50% 35%"
+        },
+        {
+          "file": "EXTERIOR FACADE/EXTERIOR FACADE (4).png",
+          "out": "set/kota-warisan-exterior-04",
+          "alt": "Design visualisation: the house from the garden, a covered porch on white columns and stepping stones across the lawn",
+          "span": "half",
+          "focus": "50% 35%"
+        },
+        {
+          "file": "EXTERIOR FACADE/EXTERIOR FACADE (3).png",
+          "out": "set/kota-warisan-exterior-03",
+          "alt": "Design visualisation: the front of the house: two storeys of white walls, arched windows and grey roofs behind black gates",
+          "span": "wide"
+        },
+        {
+          "file": "LIVING/LIVING (1).png",
+          "out": "set/kota-warisan-living-01",
+          "alt": "Design visualisation: the living room: a pale sectional sofa facing a television wall, black-framed doors to each side",
+          "span": "wide"
+        },
+        {
+          "file": "LIVING/LIVING (2).png",
+          "out": "set/kota-warisan-living-02",
+          "alt": "Design visualisation: the living room from the television wall: the sofa before an arched black door, tall black-framed windows to the right",
+          "span": "half",
+          "crop": {
+            "aspect": [
+              43,
+              20
+            ],
+            "focusX": 0.5,
+            "focusY": 0.465
+          }
+        },
+        {
+          "file": "LIVING/LIVING (4).png",
+          "out": "set/kota-warisan-living-04",
+          "alt": "Design visualisation: the living room from above the sofas, towards a marble fireplace with a television over it",
+          "span": "half"
+        },
+        {
+          "file": "DINING/DINING (1).png",
+          "out": "set/kota-warisan-dining-01",
+          "alt": "Design visualisation: the dining table set for ten under a linear pendant, black-framed windows on either side",
+          "span": "half"
+        },
+        {
+          "file": "DINING/DINING (3).png",
+          "out": "set/kota-warisan-dining-03",
+          "alt": "Design visualisation: the dining room at an angle, a lit marble display wall beside the table",
+          "span": "half"
+        },
+        {
+          "file": "KITCHEN/KITCHEN (1).png",
+          "out": "set/kota-warisan-kitchen-01",
+          "alt": "Design visualisation: the kitchen: dark timber cabinets around a marble splashback, and an arched black door",
+          "span": "wide"
+        },
+        {
+          "file": "KITCHEN/KITCHEN (3).png",
+          "out": "set/kota-warisan-kitchen-03",
+          "alt": "Design visualisation: the kitchen from one end, a long dark island under a lit ceiling",
+          "span": "half"
+        },
+        {
+          "file": "KITCHEN/KITCHEN (4).png",
+          "out": "set/kota-warisan-kitchen-04",
+          "alt": "Design visualisation: the kitchen island and bar stools before a marble wall with lit shelves",
+          "span": "half",
+          "crop": {
+            "aspect": [
+              1000,
+              497
+            ],
+            "focusX": 0.5,
+            "focusY": 0.497
+          }
+        },
+        {
+          "file": "FAMILY HALL 2/Family Hall 2.jpeg",
+          "out": "kota-warisan-family-hall",
+          "alt": "Design visualisation: the upstairs family hall, with a layered ceiling, pale walls and black doors",
+          "span": "wide"
+        },
+        {
+          "file": "FAMILY HALL 1/FAMILY HALL 1 (2).png",
+          "out": "set/kota-warisan-family-hall-02",
+          "alt": "Design visualisation: the family hall: a low grey sofa on a patterned rug, between dark panelled doors",
+          "span": "half"
+        },
+        {
+          "file": "ENTERTAINMENT ROOM/ENTERTAINMENT ROOM (3).png",
+          "out": "set/kota-warisan-entertainment-03",
+          "alt": "Design visualisation: the entertainment room from a corner, a pool table on herringbone floors under a curved timber ceiling",
+          "span": "half"
+        },
+        {
+          "file": "ENTERTAINMENT ROOM/ENTERTAINMENT ROOM (1).png",
+          "out": "set/kota-warisan-entertainment-01",
+          "alt": "Design visualisation: the entertainment room, with a pool table, a drum kit, beanbags and a wall of framed album covers",
+          "span": "half"
+        },
+        {
+          "file": "ENTERTAINMENT ROOM/ENTERTAINMENT ROOM (2).png",
+          "out": "set/kota-warisan-entertainment-02",
+          "alt": "Design visualisation: the entertainment room, with a pool table, an upright piano and a lit cabinet of model cars",
+          "span": "half"
+        },
+        {
+          "file": "CORRIDOR MASTER BEDROOM/CORRIDOR MASTER BEDROOM (2).png",
+          "out": "set/kota-warisan-corridor-02",
+          "alt": "Design visualisation: a landing with a black-framed bar counter between two arched doorways",
+          "span": "wide"
+        },
+        {
+          "file": "MASTER BEDROOM/MASTER BEDROOM (1).png",
+          "out": "set/kota-warisan-master-bedroom-01",
+          "alt": "Design visualisation: the master bedroom: a black four-poster bed under a timber-beamed vaulted ceiling and a round chandelier",
+          "span": "half"
+        },
+        {
+          "file": "MASTER BEDROOM/MASTER BEDROOM (3).png",
+          "out": "set/kota-warisan-master-bedroom-03",
+          "alt": "Design visualisation: the four-poster bed beside arched balcony doors, a television on the wall opposite",
+          "span": "half"
+        },
+        {
+          "file": "MASTER BEDROOM/MASTER BEDROOM (4).png",
+          "out": "set/kota-warisan-master-bedroom-04",
+          "alt": "Design visualisation: the master bedroom towards its arched balcony doors, the four-poster bed to one side",
+          "span": "half"
+        },
+        {
+          "file": "MASTER BEDROOM/MASTER BEDROOM (7).png",
+          "out": "set/kota-warisan-master-bedroom-07",
+          "alt": "Design visualisation: arched bookshelves and two desks either side of the way through to the walk-in wardrobe",
+          "span": "half",
+          "crop": {
+            "aspect": [
+              300,
+              199
+            ],
+            "focusX": 0.5,
+            "focusY": 0.4975
+          }
+        },
+        {
+          "file": "MASTER BEDROOM/MASTER BEDROOM (5).png",
+          "out": "set/kota-warisan-master-bedroom-05",
+          "alt": "Design visualisation: the master bedroom from the bed, under the timber-beamed vaulted ceiling",
+          "span": "half"
+        },
+        {
+          "file": "MASTER BEDROOM/MASTER BEDROOM (6).png",
+          "out": "set/kota-warisan-master-bedroom-06",
+          "alt": "Design visualisation: a study desk in the master suite, by the way through to the walk-in wardrobe",
+          "span": "half"
+        },
+        {
+          "file": "WARDROBE/WARDROBE (1).png",
+          "out": "set/kota-warisan-wardrobe-01",
+          "alt": "Design visualisation: the walk-in wardrobe: a central island under a crystal chandelier, an oval mirror on the far wall",
+          "span": "half"
+        },
+        {
+          "file": "WARDROBE/WARDROBE (3).png",
+          "out": "set/kota-warisan-wardrobe-03",
+          "alt": "Design visualisation: the wardrobe island before the lit display, full-height cabinets to the right",
+          "span": "half"
+        },
+        {
+          "file": "WARDROBE/WARDROBE (4).png",
+          "out": "set/kota-warisan-wardrobe-04",
+          "alt": "Design visualisation: a curved passage past the wardrobe, on herringbone floors, to an arched door",
+          "span": "half"
+        },
+        {
+          "file": "WARDROBE/WARDROBE (5).png",
+          "out": "set/kota-warisan-wardrobe-05",
+          "alt": "Design visualisation: the walk-in wardrobe from the entrance, the island under a crystal chandelier",
+          "span": "half",
+          "crop": {
+            "aspect": [
+              989,
+              1000
+            ],
+            "focusX": 0.4945,
+            "focusY": 0.5
+          }
+        },
+        {
+          "file": "MASTER BATHROOM/MASTER BATHROOM (1).png",
+          "out": "set/kota-warisan-master-bathroom-01",
+          "alt": "Design visualisation: the master bathroom: a freestanding bath in a marble niche under a globe chandelier",
+          "span": "half"
+        },
+        {
+          "file": "MASTER BATHROOM/MASTER BATHROOM (2).png",
+          "out": "set/kota-warisan-master-bathroom-02",
+          "alt": "Design visualisation: the master bathroom: an arched black-framed shower door beside the vanity, on a black-and-white tiled floor",
+          "span": "half",
+          "focus": "50% 60%"
+        },
+        {
+          "file": "MASTER BATHROOM/MASTER BATHROOM (4).png",
+          "out": "set/kota-warisan-master-bathroom-04",
+          "alt": "Design visualisation: the double vanity, two octagonal mirrors above a marble top",
+          "span": "half"
+        },
+        {
+          "file": "MASTER BATHROOM/MASTER BATHROOM (5).png",
+          "out": "set/kota-warisan-master-bathroom-05",
+          "alt": "Design visualisation: a freestanding bath against marble walls, beside an arched window",
+          "span": "half",
+          "focus": "50% 55%"
+        },
+        {
+          "file": "BEDROOM 3_GIRL/BEDROOM 03_GIRLS (1).png",
+          "out": "set/kota-warisan-bedroom-3-01",
+          "alt": "Design visualisation: a bedroom with botanical wallpaper behind the bed, an arched alcove and a dressing table by the window",
+          "span": "half"
+        },
+        {
+          "file": "BEDROOM 3_GIRL/BEDROOM 03_GIRLS (2).png",
+          "out": "set/kota-warisan-bedroom-3-02",
+          "alt": "Design visualisation: the bed against botanical wallpaper, with a pendant light and a fluted bedside table",
+          "span": "half"
+        },
+        {
+          "file": "BEDROOM 3_GIRL/BEDROOM 03_GIRLS (3).png",
+          "out": "set/kota-warisan-bedroom-3-03",
+          "alt": "Design visualisation: the same bedroom from its door, the bed between a dressing table and an arched alcove",
+          "span": "half"
+        },
+        {
+          "file": "BEDROOM 3_GIRL/BEDROOM 03_GIRLS (4).png",
+          "out": "set/kota-warisan-bedroom-3-04",
+          "alt": "Design visualisation: the same bedroom towards its door, past full-height wardrobes and a desk under the window",
+          "span": "half"
+        },
+        {
+          "file": "BEDROOM 4_BOYS/BEDROOM 04_BOYS (1).png",
+          "out": "set/kota-warisan-bedroom-4-01",
+          "alt": "Design visualisation: a dark-walled bedroom with a desk under the window and a lit shelf of racing helmets",
+          "span": "half",
+          "crop": {
+            "aspect": [
+              399,
+              200
+            ],
+            "focusX": 0.49875,
+            "focusY": 0.5
+          }
+        },
+        {
+          "file": "BEDROOM 4_BOYS/BEDROOM 04_BOYS (2).png",
+          "out": "set/kota-warisan-bedroom-4-02",
+          "alt": "Design visualisation: the dark-walled bedroom facing the bed, between a helmet display and glass-fronted wardrobes",
+          "span": "half",
+          "crop": {
+            "aspect": [
+              399,
+              200
+            ],
+            "focusX": 0.49875,
+            "focusY": 0.5
+          }
+        },
+        {
+          "file": "BEDROOM_2 BOYS/BEDROOM 2_BOYS (1).png",
+          "out": "set/kota-warisan-bedroom-2-01",
+          "alt": "Design visualisation: a bedroom with a pegboard wall and a racing seat at a gaming desk beside the bed",
+          "span": "half"
+        },
+        {
+          "file": "BEDROOM_2 BOYS/BEDROOM 2_BOYS (2).png",
+          "out": "set/kota-warisan-bedroom-2-02",
+          "alt": "Design visualisation: the bed beneath a racing-car drawing on the wall, beside the racing seat",
+          "span": "half"
+        },
+        {
+          "file": "BEDROOM_2 BOYS/BEDROOM 2_BOYS (3).png",
+          "out": "set/kota-warisan-bedroom-2-03",
+          "alt": "Design visualisation: the same bedroom past the racing seat to a pegboard wall and arched windows",
+          "span": "half"
+        },
+        {
+          "file": "BEDROOM_2 BOYS/BEDROOM 2_BOYS (4).png",
+          "out": "set/kota-warisan-bedroom-2-04",
+          "alt": "Design visualisation: the same bedroom's wardrobe and glass-fronted helmet cabinet, a desk by the arched window",
+          "span": "half"
+        },
+        {
+          "file": "GUEST ROOM/BEDROOM 5_GUEST (1).jpeg",
+          "out": "kota-warisan-guest-room",
+          "alt": "Design visualisation: the guest bedroom, with panelled walls, a ceiling fan and warm bedside lights",
+          "span": "wide"
+        },
+        {
+          "file": "GUEST ROOM/BEDROOM 5_GUEST (2).jpeg",
+          "out": "kota-warisan-guest-wardrobe",
+          "alt": "Design visualisation: full-height wardrobes with panelled doors in the guest room",
+          "span": "half"
+        },
+        {
+          "file": "GUEST ROOM/BEDROOM 5_GUEST (3).jpeg",
+          "out": "kota-warisan-guest-dressing",
+          "alt": "Design visualisation: a dressing corner with an arched mirror beside the window",
+          "span": "half"
         }
       ]
     },

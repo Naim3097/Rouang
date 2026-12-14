@@ -491,7 +491,8 @@ and motion curves.
   is gone; Chinese Black (#141414) is the brand's black, the same as every dark section.
 - **More projects keeps the photographs' own colours**: the black and white of round 11 is gone.
 - **Rembayung opens full-screen on its listing card's picture** ("rembayung 4", cropped at the right
-  edge), the project's `heroBleed` overriding the rule that opens a file under 1800 px inset.
+  edge), the project's `heroBleed` overriding the rule that opens a file under 1800 px inset. (Since
+  14 Dec 2026 every case study opens full-bleed and the flag is gone.)
 
 ## Round 13 (8 Dec 2026): Inside a project redesigned
 
@@ -609,6 +610,20 @@ needs. The rooms still come up over each other as cards (round 12).
   still does where no WhatsApp number is set, as it then leads to the enquiry form). On pages too short to scroll past the first screen
   before the footer comes into view (Insights, Projects on a laptop), it appears halfway to the
   footer instead, so it shows on every page but Contact.
+
+## 14 Dec 2026: every case study opens full-bleed; Kota Warisan's complete set
+
+- **One opener for every case study.** The rule that opened a render under 1800 px inset (Kota
+  Warisan, Warung Soho) is gone, and so is Rembayung's `heroBleed` exception to it: every case
+  study opens on its picture across the full width, four-fifths of the screen high, with the title
+  set on it. Kota Warisan opens on the front of the house from its full-size set (a 3:4 cut for
+  phones, the whole 2:1 view on large screens); Warung Soho's render is 1080 px wide and is enlarged.
+- **Kota Warisan's complete set**: 53 design visualisations (`collection`, after the materials),
+  the first eight shown (living, dining, kitchen, family hall, bath, corridor, master bedroom,
+  wardrobe, none repeating the page above) and 45 behind "View more", room by room from the
+  street. Exported like Seri Wirani's: the light render grade, 2400 px on the long edge, metadata
+  removed. Black bands baked into seven renders are cut away from the originals first, and a crop's
+  `focus` keeps each bath and roofline in its frame.
 
 ## Motion from real footage
 

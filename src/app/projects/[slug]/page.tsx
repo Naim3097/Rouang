@@ -108,56 +108,14 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
     .filter(Boolean)
     .join(" · ");
 
-  // Images too small to fill a large screen open inset, at a size they can hold, unless the project
-  // asks for its opener full-bleed (heroBleed: Rembayung opens on its listing card, round 12).
-  const insetHero = !!hero && !("pending" in hero) && hero.width < 1800 && !project.film && !project.heroBleed;
   const single = project.loops.length === 1;
 
   return (
     <article>
-      {insetHero && hero && !("pending" in hero) ? (
-        <header data-tone="dark" className="relative">
-          <div className="page-x pb-16 pt-[calc(var(--header-h)+1.5rem)] sm:pb-24">
-            <Breadcrumbs tone="dark" items={[{ name: "Projects", href: "/projects" }, { name: project.title, href: `/projects/${project.slug}` }]} />
-            <div className="page-grid mt-16 gap-y-8 sm:mt-24">
-              <div className="col-span-12 lg:col-span-8">
-                <h1 className="flex flex-col">
-                  <span className="t-headline-hero mt-4 block">
-                    {project.title}
-                    {project.isDraft ? <DraftTag placeholder={project.placeholder} /> : null}
-                  </span>
-                  <span className="t-label order-first block text-kapur">{facts}</span>
-                </h1>
-              </div>
-              <p className="t-sub col-span-12 max-w-[40rem] self-end text-kapur/85 lg:col-span-4">{project.standfirst ?? project.summary}</p>
-            </div>
-            {/* A render keeps its own proportions, uncropped. It is never wider than its file, nor
-                taller than min(75svh, 760px), so a landscape phone still sees all of it. */}
-            <ViewTransition name={`project-${project.slug}`} share="project-image" default="none">
-              <div
-                className="relative mx-auto mt-14 w-full sm:mt-20"
-                style={{
-                  maxWidth: `min(${hero.width}px, min(75svh, 760px) * ${(hero.width / hero.height).toFixed(4)})`,
-                  aspectRatio: `${hero.width}/${hero.height}`,
-                }}
-              >
-                <Image
-                  src={hero.src}
-                  alt={hero.alt}
-                  fill
-                  loading="eager"
-                  fetchPriority="high"
-                  sizes={`min(${hero.width}px, 92vw, ${Math.ceil((75 * hero.width) / hero.height)}vh, ${Math.ceil((760 * hero.width) / hero.height)}px)`}
-                  quality={85}
-                  className="object-cover"
-                />
-              </div>
-            </ViewTransition>
-          </div>
-        </header>
-      ) : (
-      /* ——— Opening: the photograph with the title set on it. Four-fifths of the screen, not all of
-         it, so the first line of the case study already shows beneath it. ——— */
+      {/* ——— Opening: the photograph with the title set on it, full-bleed on every case study (14 Dec
+         2026: Kota Warisan and Warung Soho opened inset before, their renders being under 1800 px).
+         Four-fifths of the screen, not all of it, so the first line of the case study already shows
+         beneath it. ——— */}
       <header data-tone="dark" className="relative min-h-[80svh] overflow-hidden">
         <div className="absolute inset-0">
           {hero ? (
@@ -193,7 +151,6 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
           </div>
         </div>
       </header>
-      )}
 
       {/* ——— Facts and scope ——— */}
       <section data-tone="light" className="bg-kapur text-ink">

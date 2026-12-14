@@ -27,8 +27,8 @@ photography:
 # so the photograph a visitor chose on Projects is the one the page opens on. The hero file is the card
 # cropped at its right edge, leaving out a stepladder, a downlight carton and plastic-wrapped
 # furniture that a full-width frame would show; the pavilion is kept in a portrait frame by its focus.
-# The glazed gable that opened the page until then is now the gallery's last photograph.
-heroBleed: true
+# The glazed gable that opened the page until then is now the gallery's last photograph. (It opened
+# full-bleed through a heroBleed flag until 14 Dec 2026, when every case study did.)
 hero:
   src: /images/projects/rembayung/edited/rembayung-pavilion-hall-hero.jpg
   alt: "Rembayung's dining hall under its timber-lined A-frame roof: a timber pavilion bearing the restaurant's name over a terracotta-tiled floor, with a mezzanine and the glazed gable beyond"
