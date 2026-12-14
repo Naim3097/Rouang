@@ -145,7 +145,8 @@ function Plates({ projects, startAt, heading: Heading }: { projects: Project[]; 
   return (
     <ul className={`grid gap-x-[var(--grid-gap)] gap-y-[clamp(3rem,6vw,5rem)] sm:grid-cols-2 ${threes ? "lg:grid-cols-3" : ""}`}>
       {projects.map((p, i) => {
-        const img = shownImage(p.card ?? p.hero);
+        // The home page's picture where the project asks for it here (Ampang, round 17: `featureIn`).
+        const img = shownImage((p.featureIn.includes("projects") ? p.feature : null) ?? p.card ?? p.hero);
         const n = startAt + i;
         return (
           <li key={p.slug} data-sector={p.sector}>

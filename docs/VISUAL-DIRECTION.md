@@ -581,7 +581,8 @@ needs. The rooms still come up over each other as cards (round 12).
   Seri Wirani, the shelves on Warung Soho). So every card now has the soft pool that only Ampang's
   gate had: Milky White behind ink words, a lighter ink behind Milky White ones, flat across the
   words and fading beyond them. Ampang's home picture is now the corner of its facade, and the
-  "More projects" row at the foot of the other case studies shows it too (`morePicture`).
+  "More projects" row at the foot of the other case studies and the Projects page ("Work") show it
+  too (`featureIn`), the Projects plate on the band with the eave, window and balcony.
 - **The full film (Ampang).** After the opening, in place of the first row of photographs: the
   videographer's film at 16:9, no wider than 1280 px or 128% of the screen's height. Until it is
   asked for it is a still (the dining room at 1:10) under a dim veil, with "Play the film · 4:45" in

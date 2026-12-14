@@ -179,9 +179,9 @@ current description of the business. It settled the following, which the site no
   - **Opening.** The case study now opens on the front of the house ("Ampang Work Page Hero
     Section", MR5_7686), which shows the house number and part of the estate's name, like the card.
     The owners' consent must cover it. (blocker, with the above)
-  - **Home page picture.** Selected work and the "More projects" row now show "Ampang Homepage
-    Thumbnail" (MR5_7679), a corner of the facade. Projects, the service pages and the picture
-    shown when the page is shared keep the gate.
+  - **Home page picture.** Selected work, the "More projects" row and the Projects page ("Work")
+    now show "Ampang Homepage Thumbnail" (MR5_7679), a corner of the facade. The service pages,
+    About's project list and the picture shown when the page is shared keep the gate.
   - **The highlight film** ("Ruoang highlight_2.mp4", 4:44, with sound) plays in full after the
     opening, on request. It opens and closes on the front of the house, gates and number included.
     It shows a person in the kitchen and another in a bedroom, and has a music track. Confirm the

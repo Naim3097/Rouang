@@ -124,11 +124,12 @@ export const projectSchema = z.strictObject({
    */
   feature: z.union([image, pendingImage]).nullable().default(null),
   /**
-   * Which of those two pictures the "More projects" row at the foot of every case study shows:
-   * the listing card (the default) or the home page's `feature` (Ampang, round 17, at the client's
-   * request). A project without a `feature` shows its card either way.
+   * Listings that show the home page's `feature` instead of the card: "more-projects" (the row at
+   * the foot of every case study) and "projects" (the Projects page, "Work" in the menu). Ampang
+   * uses both, at the client's request (round 17). The service pages, About's index and the picture
+   * shown when the page is shared keep the card. A project without a `feature` shows its card.
    */
-  morePicture: z.enum(["card", "feature"]).default("card"),
+  featureIn: z.array(z.enum(["more-projects", "projects"])).default([]),
   /**
    * Silent loop of real footage from the project, opening the case study. Never AI-generated.
    * `wide` plays on screens 1024 px and wider, `narrow` below; with only one of them, the other
