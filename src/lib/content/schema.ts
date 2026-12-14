@@ -118,10 +118,17 @@ export const projectSchema = z.strictObject({
   /** The picture used for this project in listings. It may be the case-study opener too (round 12). */
   card: z.union([image, pendingImage]).nullable().default(null),
   /**
-   * The home page's flagship photograph (01 Work), where it should differ from the listing card.
-   * Without one the home page shows the card (round 11).
+   * The project's picture on the home page (the flagship in 01 Work, round 11, or its card in the
+   * showcase, round 17), where it should differ from the listing card. Without one the home page
+   * shows the card.
    */
   feature: z.union([image, pendingImage]).nullable().default(null),
+  /**
+   * Which of those two pictures the "More projects" row at the foot of every case study shows:
+   * the listing card (the default) or the home page's `feature` (Ampang, round 17, at the client's
+   * request). A project without a `feature` shows its card either way.
+   */
+  morePicture: z.enum(["card", "feature"]).default("card"),
   /**
    * Silent loop of real footage from the project, opening the case study. Never AI-generated.
    * `wide` plays on screens 1024 px and wider, `narrow` below; with only one of them, the other

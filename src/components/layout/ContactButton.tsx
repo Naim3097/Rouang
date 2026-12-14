@@ -9,9 +9,9 @@ import { track } from "@/lib/analytics";
 /**
  * The way to start a conversation stays one tap away once the visitor is past the first screen: the
  * mark alone, in a black circle in the bottom-right corner (round 14, as the client asked, so it
- * covers as little of the page as it can). A tap or click on the mark opens it sideways to "Discuss
- * your project", which opens the WhatsApp conversation (the enquiry page where no WhatsApp number is
- * set); a second one on the mark closes it again. Phones and tablets from round 14; every screen
+ * covers as little of the page as it can). A tap or click on the mark opens it sideways to "WhatsApp
+ * ROUANG", which opens the WhatsApp conversation (round 17; "Discuss your project", to the enquiry
+ * page, where no WhatsApp number is set); a second one on the mark closes it again. Phones and tablets from round 14; every screen
  * size from round 17, with the same look and behaviour on desktop. Hidden on the contact page, where
  * the form is already in view, and on the landing pages, which have their own (layout.tsx).
  */
@@ -76,7 +76,9 @@ export function ContactButton({ whatsapp }: { whatsapp: string | null }) {
   if (pathname.startsWith("/contact")) return null;
 
   const close = () => setOpenOn(null);
-  const label = "Discuss your project";
+  // Round 17 (14 Dec 2026, the client's follow-up): it names where it goes, "WhatsApp ROUANG".
+  // Without a WhatsApp number it leads to the enquiry form, so it keeps "Discuss your project".
+  const label = whatsapp ? "WhatsApp ROUANG" : "Discuss your project";
   const linkClass =
     "t-meta flex min-h-13 items-center whitespace-nowrap pl-5 pr-1 text-kapur outline-offset-[-3px]";
 
@@ -123,7 +125,7 @@ export function ContactButton({ whatsapp }: { whatsapp: string | null }) {
                 className={linkClass}
               >
                 {label}
-                <span className="visually-hidden"> on WhatsApp (opens WhatsApp)</span>
+                <span className="visually-hidden"> (opens WhatsApp)</span>
               </a>
             ) : (
               <Link

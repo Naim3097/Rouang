@@ -11,8 +11,9 @@ import { projectStage, publicImage } from "@/lib/content";
  * opened out of a circle on hover.
  *
  * Every other visible project, up to four, starting with the one after this in the site's order, so
- * each case study leads on in turn. Each card is its photograph at 4:5, the name and the facts under
- * it, and "Design proposal" on a proposal. The photographs keep their own colours (round 12) and
+ * each case study leads on in turn. Each card is its photograph at 4:5 (the listing card, or the home
+ * page's picture where the project asks for it: `morePicture`), the name and the facts under it, and
+ * the stage where there is one. The photographs keep their own colours (round 12) and
  * push in slightly under the pointer (styles/pages/case-study.css, "More projects").
  *
  * Phones and tablets: one row that is swiped sideways, the next card showing at its edge. From 64rem:
@@ -33,7 +34,7 @@ export function MoreProjects({ projects }: { projects: Project[] }) {
         </div>
         <ul className="more-list" style={{ "--n": projects.length } as CSSProperties}>
           {projects.map((p) => {
-            const img = publicImage(p.card ?? p.hero);
+            const img = publicImage((p.morePicture === "feature" ? p.feature : null) ?? p.card ?? p.hero);
             const photo = img && !("pending" in img) ? img : null;
             // "House: refurbishment and extension" reads as "House" on a card; the case study has the rest.
             const facts = [p.type.split(":")[0].trim(), p.location?.split(",")[0].trim()].filter(Boolean).join(" · ");

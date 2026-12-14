@@ -41,13 +41,17 @@ card:
   focus: "55% 60%"
 # Round 17: the home page's Selected work shows a corner of the facade instead of the gate (the
 # client's "Ampang Homepage Thumbnail", the photographer's MR5_7679, the same file as in the
-# collection below). Projects and the other listings keep the gate.
+# collection below), and since the client's follow-up the "More projects" row too (morePicture).
+# Projects, the service pages and the shared-link picture keep the gate.
 feature:
   src: /images/projects/ampang/set/ampang-7679.jpg
   alt: "A corner of the white facade: black shutters, a wrought-iron balcony and wall lanterns"
   width: 1600
   height: 2400
   focus: "50% 50%"
+# Round 17 (14 Dec 2026, after the push): the client asked for the same picture in "More projects" at
+# the foot of the other case studies.
+morePicture: feature
 # Round 17: the film that opened the case study (the master bedroom's headboard wall, below) gave
 # way to the front of the house; its clips stay in public/films for now. The loops are unchanged.
 # Real footage from the videographer's film (ROUANG_1.mp4), reviewed frame by frame: no people,

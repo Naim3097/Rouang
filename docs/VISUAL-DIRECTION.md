@@ -580,7 +580,8 @@ needs. The rooms still come up over each other as cards (round 12).
   to four or five lines, long enough to cross the busier parts of the pictures (the fence slats on
   Seri Wirani, the shelves on Warung Soho). So every card now has the soft pool that only Ampang's
   gate had: Milky White behind ink words, a lighter ink behind Milky White ones, flat across the
-  words and fading beyond them. Ampang's home picture is now the corner of its facade.
+  words and fading beyond them. Ampang's home picture is now the corner of its facade, and the
+  "More projects" row at the foot of the other case studies shows it too (`morePicture`).
 - **The full film (Ampang).** After the opening, in place of the first row of photographs: the
   videographer's film at 16:9, no wider than 1280 px or 128% of the screen's height. Until it is
   asked for it is a still (the dining room at 1:10) under a dim veil, with "Play the film · 4:45" in
@@ -602,7 +603,8 @@ needs. The rooms still come up over each other as cards (round 12).
   eyes on one line a fifth of the way down. The team list has nine names.
 - **The floating button** now shows on desktops and laptops too, 24 px from the bottom-right
   corner, with the same look and behaviour as on phones: the mark in a black circle, opening
-  sideways to "Discuss your project" (WhatsApp). On pages too short to scroll past the first screen
+  sideways to "WhatsApp ROUANG" (the client's follow-up; it read "Discuss your project" before, and
+  still does where no WhatsApp number is set, as it then leads to the enquiry form). On pages too short to scroll past the first screen
   before the footer comes into view (Insights, Projects on a laptop), it appears halfway to the
   footer instead, so it shows on every page but Contact.
 
