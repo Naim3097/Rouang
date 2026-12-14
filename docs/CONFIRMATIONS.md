@@ -232,6 +232,13 @@ current description of the business. It settled the following, which the site no
   spells it. Confirm which.
 - Full-resolution renders.
 
+**Services before-and-after (14 Dec 2026)**
+- The client supplied a real pair: one living room during construction and finished. It replaces
+  the two stand-in kitchens, so the comparison now also shows in production. It carries no caption.
+- **Which project?** Confirm the house, so the pair can be captioned or linked to its case study.
+- **Consent.** Confirm the owners agree to their finished living room being shown. Neither photo
+  shows a name or an address.
+
 ## 4. Articles (drafts)
 
 - Restaurant decisions: review, and add one or two examples from ROUANG's own work.

@@ -76,24 +76,6 @@ export const placeholderImagery = {
     credit: "Unsplash, unsplash.com/photos/KqAN5HRBgDk",
     provisional: true,
   },
-  // Services hero: a before-and-after pair. Two different kitchens, not one room twice: stand-ins
-  // until the studio supplies a real pair taken from the same spot.
-  beforeKitchen: {
-    src: unsplash("1618832515490-e181c4794a45"),
-    alt: "A kitchen during renovation, its cabinets wrapped in plastic sheeting",
-    width: 2400,
-    height: 1600,
-    credit: "Unsplash, unsplash.com/photos/UqNEbyRQ660",
-    provisional: true,
-  },
-  afterKitchen: {
-    src: unsplash("1601760561441-16420502c7e0"),
-    alt: "A finished white kitchen with a window over the sink and a pendant light",
-    width: 2400,
-    height: 1600,
-    credit: "Unsplash, unsplash.com/photos/1by_GbwEMwc",
-    provisional: true,
-  },
   // Services: who we work with
   forHomes: {
     src: unsplash("1605774337664-7a846e9cdf17"),
@@ -307,6 +289,26 @@ export const studioImagery = {
     alt: "Portrait of Shaidee Hafizi Khalid",
     width: 960,
     height: 1280,
+    provisional: false,
+  },
+  // The Services before-and-after (14 Dec 2026), supplied by the client: one living room during
+  // construction and finished, from nearly the same spot. They replace the two stand-in kitchens. The
+  // two shots differ a little in place and lens, so the finished one was scaled and moved to sit on
+  // the first (fitted on the back wall: shelving, cabinet, cornice) and both cut to the same 3:2
+  // frame; the slider's line then parts one room. Metadata removed. Which project it is, and so any
+  // caption naming it, waits on the client (docs/CONFIRMATIONS.md).
+  servicesBefore: {
+    src: "/images/services/living-room-before.jpg",
+    alt: "A living room during construction: bare plasterboard walls and ceiling with taped joints, empty shelving either side of a framed panel, and the floor under protective sheeting",
+    width: 1500,
+    height: 1000,
+    provisional: false,
+  },
+  servicesAfter: {
+    src: "/images/services/living-room-after.jpg",
+    alt: "The same living room finished: white panelled walls, lit shelves and cabinets, a crystal chandelier, grey armchairs, and a gold calligraphy panel lit from behind",
+    width: 1500,
+    height: 1000,
     provisional: false,
   },
 } satisfies Record<string, Image>;

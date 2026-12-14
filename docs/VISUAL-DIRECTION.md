@@ -343,6 +343,8 @@ edge. Each page's rules are in its own stylesheet (src/styles/pages).
   first screen. The line follows a drag on the photographs or the handle, and the keys on the handle
   (a slider); a vertical swipe still scrolls the page. Once both photographs are in and half the
   frame is in view, the line makes one slow sweep to show that it moves, never with reduced motion.
+  Since 14 Dec 2026 the pair is the studio's own: one living room during construction and finished,
+  the finished shot fitted onto the first and both cut to one 3:2 frame, so the line parts one room.
   01 Capabilities follows the client's reference: on wide screens a photograph the full height of the
   band on the left (40%, 46% from 1280 px) carries the label and its line in light type, and on the
   right, on the quiet grey, the three capabilities are numbered rows parted by hairlines, each with
@@ -377,12 +379,11 @@ edge. Each page's rules are in its own stylesheet (src/styles/pages).
 **Temporary photographs.** Where the studio has no photograph of its own yet, the client allowed
 photographs from Unsplash as stand-ins, so the new layouts can be judged with real pictures in place
 (`placeholderImagery` and `insightImagery` in src/config/media.ts). They are temporary: none shows a
-ROUANG project, none is captioned or described as one, and their alt text is generic. The
-before-and-after pair is two different kitchens, standing in until the studio supplies a pair taken
-from the same spot. `publicImage()` drops every one of them from production, where each layout takes
-its form without the picture (an Insights card is words alone, the Capabilities panel is dark, the
-comparison is left out), and the launch check blocks a production build while any is still
-referenced. Replace each with the studio's own photograph, then delete its entry.
+ROUANG project, none is captioned or described as one, and their alt text is generic. (The
+before-and-after pair was two different kitchens until the studio supplied its own on 14 Dec 2026.)
+`publicImage()` drops every one of them from production, where each layout takes its form without
+the picture (an Insights card is words alone, the Capabilities panel is dark), and the launch check
+blocks a production build while any is still referenced. Replace each with the studio's own photograph, then delete its entry.
 
 ## Photography: what was chosen and why
 

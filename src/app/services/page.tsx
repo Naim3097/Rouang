@@ -5,7 +5,7 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Figure } from "@/components/ui/Figure";
 import { CtaPanel } from "@/components/ui/RikyuField";
 import { Label, TitlePair } from "@/components/ui/Typography";
-import { placeholderImagery } from "@/config/media";
+import { placeholderImagery, studioImagery } from "@/config/media";
 import { areaLabel } from "@/config/studio";
 import { getServices, publicImage } from "@/lib/content";
 import type { Image as ImageData } from "@/lib/content/schema";
@@ -53,12 +53,12 @@ function sectorSizes(image: ImageData) {
 /*
  * Temporary photographs (src/config/media.ts), dropped from production by publicImage(): the page
  * then keeps its words and its layout without them. None shows a ROUANG project, so none is
- * captioned. The before-and-after pair are two different kitchens, stand-ins until the studio
- * supplies a real pair taken from the same spot; BeforeAfter takes that pair as it is.
+ * captioned. The before-and-after pair is the studio's own (14 Dec 2026): one living room during
+ * construction and finished, cut to the same frame so the line parts one room (src/config/media.ts).
  */
 const comparison = {
-  before: publicImage(placeholderImagery.beforeKitchen),
-  after: publicImage(placeholderImagery.afterKitchen),
+  before: publicImage(studioImagery.servicesBefore),
+  after: publicImage(studioImagery.servicesAfter),
 };
 const capabilityImagery = {
   lead: publicImage(placeholderImagery.capabilitiesLead),
