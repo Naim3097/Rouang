@@ -278,8 +278,14 @@ current description of the business. It settled the following, which the site no
   - The line under the form's button depends on the lead sheet: without it, "Nothing is sent until
     you press send there"; with it, that the answers are saved in ROUANG's enquiry records. The
     privacy notice names both Google Sheets and WhatsApp (see section 5).
-  - The Contact page's form still posts to the server, which needs SUPABASE_* or RESEND_API_KEY
-    and ENQUIRY_NOTIFY_* set on Vercel to deliver anything.
+  - The home and Contact pages' form posts to the server, which delivers to the same Google Sheet
+    (15 Dec 2026); SUPABASE_* and RESEND_API_KEY with ENQUIRY_NOTIFY_* remain optional on top. Nothing
+    tells ROUANG that a row has arrived: someone has to look at the sheet, or turn on its
+    notifications (Tools > Notification settings).
+- **Every entry point is in the sheet, labelled** (15 Dec 2026, the client's request): the three
+  forms, and presses on WhatsApp, phone and email links, which have no name or number. WhatsApp
+  messages from those links end in a short code, "(Ref: WA-…)", to match the chat to its row; please
+  tell whoever answers WhatsApp what it is for.
 - **Ampang's full film plays on the page**, as on the case study: people appear in it briefly, and
   it opens and closes on the front of the house.
 
@@ -296,9 +302,7 @@ current description of the business. It settled the following, which the site no
   "What you have to give us" now say which answers each form requires, checked against the forms'
   own rules; the date is 3 December 2026. Approve in English and Malay, with the landing form's line
   ("We use these details to reply to your enquiry and to keep a record of it", and its Malay).
-  Still to add for the adviser's review: Cloudflare Turnstile as a processor; the referrer and the
-  90-day storage of campaign tags in the visitor's browser (`src/lib/landing/attribution.ts`); and
-  that the generate_lead analytics event carries the budget range and the kind of project.
+  Still to add for the adviser's review: Cloudflare Turnstile as a processor; and that the generate_lead analytics event carries the budget range and the kind of project.
   **15 December 2026:** "Who else handles it" now names Google Sheets (the landing page's lead
   sheet) and WhatsApp (Meta), and "Keeping it safe" says a spreadsheet as well as a database; the
   date is 15 December 2026. Approve in English and Malay, with the line under the landing form's
@@ -306,6 +310,10 @@ current description of the business. It settled the following, which the site no
   too: someone needs to delete old rows. The sheet is held in the website agency's Google account and
   shared with ROUANG, so both sections now name the agency as well (not by name); confirm ROUANG
   agrees to the agency holding its enquiries, in writing.
+  "What we collect" now also covers the referrer, the 90-day storage of campaign tags in the visitor's
+  browser on every page, and the record of presses on contact links with WhatsApp's reference code.
+  The line under the home and Contact forms changed from "only to reply to your enquiry" to "to reply
+  to your enquiry and to keep a record of it" (and its Malay), as the landing form's already said.
   Also for the adviser: on the landing form the privacy line sits directly under "Send enquiry"
   (and is tied to the form for screen readers); on the shortest phones it is just below the first
   screen. Moving it above the button would push the button off the first screen there. Confirm the

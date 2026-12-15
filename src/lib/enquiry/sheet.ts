@@ -1,23 +1,26 @@
 import "server-only";
 import type { Attribution, Touch } from "@/lib/landing/attribution";
-import type { Lead } from "./validate";
+import { CLICK_ENTRY, FORM_ENTRY, formEntry, type ClickKind } from "./entry";
+import type { Enquiry, Lead } from "./validate";
 
 /**
- * The landing page's record of its WhatsApp enquiries (December 2026, the client's request): a
- * Google Sheet shared with ROUANG, written by a small Apps Script web app inside it
- * (docs/lead-sheet/Code.gs, set up as docs/LEAD-SHEET.md describes).
+ * Every enquiry the site can see, in one Google Sheet (December 2026, the client's request), labelled
+ * by its entry point (entry.ts). The Sheet is shared with ROUANG and written by a small Apps Script
+ * web app inside it (docs/lead-sheet/Code.gs, set up as docs/LEAD-SHEET.md describes).
  *
- * When the visitor presses "Send on WhatsApp", WhatsApp opens with their answers as before, and the
- * form posts the same answers to app/api/lead-sheet/route.ts in the background, which checks them
- * as the server form would (lib/enquiry/validate.ts, leadSchema) and passes them on here. One row per
- * lead: the same lead sent again (the visitor went back and changed an answer) updates its row.
+ * - The landing form: when the visitor presses "Send on WhatsApp", WhatsApp opens with their answers,
+ *   and the form posts the same answers to app/api/lead-sheet/route.ts in the background, which
+ *   checks them as the server form would (validate.ts, leadSchema). One row per lead: the same lead
+ *   sent again (the visitor went back and changed an answer) updates its row.
+ * - The home and Contact pages' form: from its server action (action.ts), as one of its deliveries.
+ * - WhatsApp, phone and email links: that one was pressed, and where (components/layout/EntryPoints.tsx).
  *
  * Off until both are set, server-side only (never NEXT_PUBLIC):
  *   LEAD_SHEET_URL     the web app's address (https://script.google.com/macros/s/…/exec)
  *   LEAD_SHEET_SECRET  the key setup() shows in the script's log
- * While it is off the form sends nothing anywhere and says so ("Nothing is sent until you press
- * send there"); while it is on the form says the answers go to ROUANG's records
- * (config/landing-b.ts, whatsappSend.privacy / privacyRecorded). The page is static, so a change to
+ * While it is off the landing form sends nothing anywhere and says so ("Nothing is sent until you
+ * press send there"); while it is on it says the answers go to ROUANG's records
+ * (config/landing-b.ts, whatsappSend.privacy / privacyRecorded). The pages are static, so a change to
  * either value takes effect at the next deployment.
  */
 
@@ -48,7 +51,7 @@ function sheetConfig(): SheetConfig | null {
   return null;
 }
 
-/** Whether the landing form records its leads in the Sheet (read at build time by the page). */
+/** Whether enquiries are recorded in the Sheet (read at build time by the static pages). */
 export function leadSheetConfigured() {
   return sheetConfig() !== null;
 }
@@ -74,33 +77,71 @@ function cameFrom(attribution: Attribution | null) {
   return "Direct";
 }
 
-export type SheetLead = Pick<Lead, "projectType" | "propertyType" | "budget" | "timeline" | "location" | "name" | "phone" | "email" | "details">;
+/** Which row it is, how the visitor came in, and from where. */
+type Source = { id: string; entry: string; page: string | null; attribution: Attribution | null };
+
+/** The landing form's lead. */
+export function recordLeadInSheet(lead: Lead, source: Omit<Source, "entry" | "page">) {
+  return record(
+    { ...source, entry: FORM_ENTRY.landing, page: lead.sourcePath },
+    {
+      name: lead.name,
+      phone: lead.phone,
+      email: lead.email,
+      planning: lead.projectType,
+      property: lead.propertyType,
+      budget: lead.budget,
+      start: lead.timeline,
+      area: lead.location,
+      details: lead.details,
+    },
+  );
+}
+
+/** The home or Contact page's form. */
+export function recordEnquiryInSheet(enquiry: Enquiry, source: Omit<Source, "entry" | "page">) {
+  return record(
+    { ...source, entry: formEntry(enquiry.sourcePath), page: enquiry.sourcePath },
+    {
+      name: enquiry.name,
+      phone: enquiry.phone,
+      email: enquiry.email,
+      planning: enquiry.projectType,
+      property: enquiry.category === "residential" ? "Home" : "Business",
+      budget: enquiry.budget,
+      start: enquiry.timeline,
+      area: enquiry.location,
+      details: enquiry.message,
+    },
+  );
+}
+
+/** A press on a WhatsApp, phone or email link. `once`: the script leaves a row it already has alone, as the team may have filled it in. */
+export function recordClickInSheet(kind: ClickKind, place: string, source: Omit<Source, "entry">) {
+  return record({ ...source, entry: CLICK_ENTRY[kind].label }, { details: place ? `Button: ${place.replace(/_/g, " ")}` : "" }, true);
+}
 
 /**
- * One lead to the Sheet. True once the script confirms it wrote the row. Errors are logged without
- * the visitor's details.
+ * One row to the Sheet. True once the script confirms it. Errors are logged without the visitor's
+ * details.
  */
-export async function recordLeadInSheet(lead: SheetLead, attribution: Attribution | null, id: string): Promise<boolean> {
+async function record(source: Source, answers: Record<string, string | null>, once = false): Promise<boolean> {
   const config = sheetConfig();
   if (!config) return false;
-  const last = attribution?.last ?? null;
-  const first = attribution?.first ?? null;
+  const last = source.attribution?.last ?? null;
+  const first = source.attribution?.first ?? null;
   const payload = {
     secret: config.secret,
-    id,
-    name: lead.name,
-    phone: lead.phone,
-    email: lead.email ?? "",
-    planning: lead.projectType,
-    property: lead.propertyType,
-    budget: lead.budget,
-    start: lead.timeline,
-    area: lead.location,
-    details: lead.details ?? "",
-    cameFrom: cameFrom(attribution),
+    once,
+    id: source.id,
+    entry: source.entry,
+    ...answers,
+    cameFrom: cameFrom(source.attribution),
     campaign: last?.utm_campaign ?? first?.utm_campaign ?? "",
+    content: last?.utm_content ?? first?.utm_content ?? "",
     // Kept so a lead that becomes a project can be reported back to Google Ads as a conversion.
     gclid: last?.gclid ?? first?.gclid ?? "",
+    page: source.page ?? "",
   };
   let problem = "";
   for (let attempt = 1; attempt <= ATTEMPTS; attempt++) {
@@ -127,7 +168,7 @@ export async function recordLeadInSheet(lead: SheetLead, attribution: Attributio
       problem = `no answer (${err instanceof Error ? err.name : "error"})`;
     }
   }
-  console.error(`[lead-sheet] The lead was not recorded: ${problem}. See docs/LEAD-SHEET.md.`);
+  console.error(`[lead-sheet] ${source.entry} not recorded: ${problem}. See docs/LEAD-SHEET.md.`);
   return false;
 }
 

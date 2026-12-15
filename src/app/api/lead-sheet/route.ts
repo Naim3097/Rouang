@@ -1,41 +1,27 @@
 import { hashIp } from "@/lib/enquiry/deliver";
-import { leadSheetConfigured, recordLeadInSheet } from "@/lib/enquiry/sheet";
+import { CLICK_ID, type ClickKind } from "@/lib/enquiry/entry";
+import { limitedInMemory } from "@/lib/enquiry/limit";
+import { leadSheetConfigured, recordClickInSheet, recordLeadInSheet } from "@/lib/enquiry/sheet";
 import { leadSchema, parseAttribution } from "@/lib/enquiry/validate";
 
 /*
- * The landing form's background record of a WhatsApp enquiry (lib/enquiry/sheet.ts): the answers
- * are checked as the server form checks them, then written to ROUANG's Google Sheet. The visitor's
- * WhatsApp opens whatever this answers, so nothing here is ever shown to them.
+ * What the browser adds to ROUANG's Google Sheet in the background (lib/enquiry/sheet.ts):
+ * - the landing form's answers as its WhatsApp opens, checked as the server form checks them;
+ * - a press on a WhatsApp, phone or email link (components/layout/EntryPoints.tsx): which link, the
+ *   page and the campaign, never a name or a number.
+ * The visitor's WhatsApp, call or email opens whatever this answers, so nothing here is ever shown to
+ * them.
  *
- * Guards: same-site requests only, a small body, the form's spam traps (the hidden field a person
- * never fills; a form finished in under 2.5 seconds), and a per-address limit. The limit is kept in
- * the server's memory, so it is per instance: a brake on a script, not a guarantee. The Sheet updates
- * a lead's row rather than adding one when the same lead is sent again.
+ * Guards: same-site requests only, a small body, a limit per address (clicks and leads counted
+ * apart, so one never uses up the other), and for the form its spam traps (the hidden field a person
+ * never fills; a form finished in under 2.5 seconds).
  */
 
 const MAX_BODY = 16_000;
-const WINDOW_MS = 10 * 60_000;
-const MAX_PER_WINDOW = 6;
-const recent = new Map<string, number[]>();
+const MAX_LEADS = 6;
+const MAX_CLICKS = 10;
 
 const FIELDS = ["variant", "projectType", "propertyType", "budget", "location", "timeline", "name", "phone", "email", "details", "sourcePath"] as const;
-
-/** True when this address has sent too many in the window; counts this one otherwise. */
-function limited(key: string | null) {
-  if (!key) return false;
-  const now = Date.now();
-  if (recent.size > 1000) {
-    for (const [k, times] of recent) if (!times.some((t) => now - t < WINDOW_MS)) recent.delete(k);
-  }
-  const times = (recent.get(key) ?? []).filter((t) => now - t < WINDOW_MS);
-  if (times.length >= MAX_PER_WINDOW) {
-    recent.set(key, times);
-    return true;
-  }
-  times.push(now);
-  recent.set(key, times);
-  return false;
-}
 
 const done = (status: number, ok = false) => Response.json({ ok }, { status, headers: { "cache-control": "no-store" } });
 
@@ -66,13 +52,26 @@ export async function POST(request: Request) {
   const data = body as Record<string, unknown>;
   const str = (key: string) => (typeof data[key] === "string" ? (data[key] as string) : "");
 
+  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || request.headers.get("x-real-ip") || null;
+  const address = hashIp(ip) ?? "unknown";
+
+  const click = str("click");
+  if (click) {
+    const kind = CLICK_ID.exec(click)?.[1] as ClickKind | undefined;
+    const page = str("sourcePath");
+    const place = str("place");
+    if (!kind || !/^\/[^\s?#]{0,299}$/.test(page) || !/^\w{0,60}$/.test(place.replace(/-/g, "_"))) return done(400);
+    if (limitedInMemory(`click:${address}`, MAX_CLICKS)) return done(429);
+    const recorded = await recordClickInSheet(kind, place, { id: click, page, attribution: parseAttribution(str("attribution")) });
+    return done(recorded ? 200 : 502, recorded);
+  }
+
   // The spam traps: answered as if recorded, so a script learns nothing.
   if (str("company_website") !== "") return done(200, true);
   const elapsed = Number(data.elapsed_ms);
   if (Number.isFinite(elapsed) && elapsed >= 0 && elapsed < 2500) return done(200, true);
 
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || request.headers.get("x-real-ip") || null;
-  if (limited(hashIp(ip))) return done(429);
+  if (limitedInMemory(`lead:${address}`, MAX_LEADS)) return done(429);
 
   // The lead's id: one per page view, made in the browser (StepForm).
   const id = str("id");
@@ -81,6 +80,6 @@ export async function POST(request: Request) {
   const parsed = leadSchema.safeParse({ ...Object.fromEntries(FIELDS.map((f) => [f, str(f)])), attribution: str("attribution") });
   if (!parsed.success) return done(400);
 
-  const ok = await recordLeadInSheet(parsed.data, parseAttribution(parsed.data.attribution), id);
+  const ok = await recordLeadInSheet(parsed.data, { id, attribution: parseAttribution(parsed.data.attribution) });
   return done(ok ? 200 : 502, ok);
 }

@@ -2,10 +2,12 @@ import "server-only";
 import { createHash } from "node:crypto";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import type { Attribution, Touch } from "@/lib/landing/attribution";
+import { leadSheetConfigured } from "./sheet";
 import type { StoredEnquiry } from "./validate";
 
 /**
- * Where enquiries go. Supabase is the system of record; email is a notification.
+ * Where enquiries go. Supabase, where it is set up, is the system of record; ROUANG's Google Sheet
+ * (sheet.ts) has every enquiry from every entry point; email is a notification.
  * Secrets stay on the server: this module can never be imported by client code.
  */
 
@@ -20,7 +22,7 @@ function supabase(): SupabaseClient | null {
 }
 
 export function deliveryConfigured() {
-  return { database: !!supabase(), email: !!(process.env.RESEND_API_KEY && process.env.ENQUIRY_NOTIFY_TO && process.env.ENQUIRY_NOTIFY_FROM) };
+  return { database: !!supabase(), sheet: leadSheetConfigured(), email: !!(process.env.RESEND_API_KEY && process.env.ENQUIRY_NOTIFY_TO && process.env.ENQUIRY_NOTIFY_FROM) };
 }
 
 /** IPs are never stored. A salted hash is kept only to rate-limit repeat submissions. */

@@ -2,7 +2,10 @@
 
 import { headers } from "next/headers";
 import { after } from "next/server";
+import { randomUUID } from "node:crypto";
 import { deliveryConfigured, hashIp, isRateLimited, notifyByEmail, storeEnquiry, verifyTurnstile } from "./deliver";
+import { limitedInMemory } from "./limit";
+import { recordEnquiryInSheet, recordLeadInSheet } from "./sheet";
 import {
   CONTACT_REQUIRED,
   composeLeadMessage,
@@ -47,20 +50,23 @@ function spamCheck(formData: FormData, notSent: string): string | null {
 
 /**
  * Rate limit, Turnstile, then delivery, shared by both forms. It only reports success once the
- * enquiry has been stored in the database, or, if no database is configured, once the
- * notification email has been accepted.
+ * enquiry has been stored: in the database, or, if none is configured, in ROUANG's Google Sheet
+ * (`toSheet`), or, failing that too, once the notification email has been accepted.
  */
 async function protectAndDeliver(
   formData: FormData,
   enquiry: StoredEnquiry,
   messages: Messages,
+  toSheet: (id: string) => Promise<boolean>,
 ): Promise<{ ok: true; id: string | null } | { ok: false; message: string }> {
   const h = await headers();
   const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || null;
   const ipHash = hashIp(ip);
+  const configured = deliveryConfigured();
 
   // Checked before Turnstile, so a rate-limited request does not spend the visitor's one-use token.
-  if (await isRateLimited(ipHash)) {
+  // The same four in ten minutes without a database, counted in memory.
+  if (configured.database ? await isRateLimited(ipHash) : !!ipHash && limitedInMemory(`form:${ipHash}`, 4)) {
     return { ok: false, message: "We've received several messages from you in the last few minutes. Please wait a little before sending another." };
   }
 
@@ -68,18 +74,24 @@ async function protectAndDeliver(
     return { ok: false, message: "We couldn't confirm you're not a bot. Please try again." };
   }
 
-  const configured = deliveryConfigured();
-  if (!configured.database && !configured.email) {
-    console.error("[enquiry] No delivery configured: set SUPABASE_URL and SUPABASE_SECRET_KEY, or RESEND_API_KEY.");
+  if (!configured.database && !configured.sheet && !configured.email) {
+    console.error("[enquiry] No delivery configured: set LEAD_SHEET_URL and LEAD_SHEET_SECRET, SUPABASE_URL and SUPABASE_SECRET_KEY, or RESEND_API_KEY.");
     return { ok: false, message: messages.offline };
   }
 
   if (configured.database) {
     const result = await storeEnquiry(enquiry, { ipHash, userAgent: h.get("user-agent") });
     if (!result.stored) return { ok: false, message: messages.notSent };
-    // Stored safely: the notification can go after the response is sent.
-    after(() => notifyByEmail(enquiry, result.id));
+    // Stored safely: the Sheet's row and the notification can go after the response is sent.
+    after(() => Promise.all([toSheet(result.id), notifyByEmail(enquiry, result.id)]));
     return { ok: true, id: result.id };
+  }
+  if (configured.sheet) {
+    const id = randomUUID();
+    if (await toSheet(id)) {
+      after(() => notifyByEmail(enquiry, id));
+      return { ok: true, id };
+    }
   }
   const sent = await notifyByEmail(enquiry, null);
   if (!sent) return { ok: false, message: messages.notSent };
@@ -115,8 +127,12 @@ export async function submitEnquiry(_prev: EnquiryState, formData: FormData): Pr
     return fail("Please check the highlighted fields.", fieldErrors);
   }
 
-  const enquiry = parsed.data;
-  const result = await protectAndDeliver(formData, enquiry, { notSent: NOT_SENT, offline: OFFLINE });
+  // The tags in the address, or those the visitor arrived with on another page.
+  const attribution = parseAttribution(String(formData.get("attribution") ?? ""));
+  const enquiry = { ...parsed.data, utm: parsed.data.utm ?? utmString(attribution) };
+  const result = await protectAndDeliver(formData, enquiry, { notSent: NOT_SENT, offline: OFFLINE }, (id) =>
+    recordEnquiryInSheet(enquiry, { id, attribution }),
+  );
   if (!result.ok) return fail(result.message);
 
   return { status: "success", firstName: enquiry.name.split(/\s+/)[0], category: enquiry.category };
@@ -201,7 +217,7 @@ export async function submitLead(_prev: LeadState, formData: FormData): Promise<
     landingVariant: lead.variant,
   };
 
-  const result = await protectAndDeliver(formData, enquiry, messages);
+  const result = await protectAndDeliver(formData, enquiry, messages, (id) => recordLeadInSheet(lead, { id, attribution }));
   if (!result.ok) return fail(result.message);
 
   return {

@@ -6,6 +6,7 @@ import { Mark } from "@/components/brand/Brand";
 import { budgets, categories, projectTypes, timelines, type Category } from "@/config/enquiry";
 import { track } from "@/lib/analytics";
 import { submitEnquiry, type EnquiryState } from "@/lib/enquiry/action";
+import { attributionField } from "@/lib/landing/attribution";
 
 /** Form order, and the id suffix of each field, for the linked error summary. */
 const FIELD_IDS: [string, string][] = [
@@ -54,6 +55,7 @@ export function EnquiryForm({
   const formRef = useRef<HTMLFormElement>(null);
   const timingRef = useRef<HTMLInputElement>(null);
   const jsRef = useRef<HTMLInputElement>(null);
+  const attributionRef = useRef<HTMLInputElement>(null);
   const successRef = useRef<HTMLHeadingElement>(null);
   const uid = useId();
 
@@ -73,6 +75,8 @@ export function EnquiryForm({
   useEffect(() => {
     if (timingRef.current) timingRef.current.value = String(Date.now());
     if (jsRef.current) jsRef.current.value = "1";
+    // How the visitor first reached the site, whichever page that was (components/layout/EntryPoints.tsx).
+    if (attributionRef.current) attributionRef.current.value = attributionField();
   }, []);
 
   // A preset from the address bar is known only after hydration, when React has already settled the
@@ -345,6 +349,7 @@ export function EnquiryForm({
       {/* No value props: React would reset them on the next render and wipe the stamp. */}
       <input ref={timingRef} type="hidden" name="started_at" />
       <input ref={jsRef} type="hidden" name="js" />
+      <input ref={attributionRef} type="hidden" name="attribution" />
       <input type="hidden" name="sourcePath" value={sourcePath} />
       <input type="hidden" name="utm" value={utm} />
 
@@ -364,13 +369,13 @@ export function EnquiryForm({
           </span>
         </button>
         <p id={`${uid}-privacy`} className={`t-caption max-w-[24rem] ${muted}`}>
-          We use these details only to reply to your enquiry. See our{" "}
+          We use these details to reply to your enquiry and to keep a record of it. See our{" "}
           <Link href="/privacy#english" className="underline underline-offset-2">
             privacy notice
           </Link>
           .{" "}
           <span lang="ms">
-            Maklumat ini hanya digunakan untuk membalas pertanyaan anda. Rujuk{" "}
+            Kami menggunakan maklumat ini untuk membalas dan merekodkan pertanyaan anda. Rujuk{" "}
             <Link href="/privacy#bahasa-malaysia" className="underline underline-offset-2">
               notis privasi
             </Link>{" "}

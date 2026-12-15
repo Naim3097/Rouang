@@ -105,6 +105,7 @@ export function StickyCta({ label, whatsapp, location }: { label: string; whatsa
       {whatsapp ? (
         <a
           href={whatsapp}
+          data-contact-location="floating_logo"
           target="_blank"
           rel="noopener noreferrer"
           inert={!float}

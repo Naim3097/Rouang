@@ -1,10 +1,12 @@
 /**
- * Campaign attribution for the paid landing pages: which ad brought a visitor, kept with the
- * enquiry they send (enquiries.attribution, supabase/migrations/20261201000000_*.sql).
+ * Campaign attribution: which ad, post or site brought a visitor, kept with the enquiry they send
+ * (ROUANG's Google Sheet, lib/enquiry/sheet.ts; a landing lead's enquiries.attribution,
+ * supabase/migrations/20261201000000_*.sql). First for the paid landing page; since 15 Dec 2026 for
+ * every page, so social links to the main site are told apart too.
  *
- * On arrival at a landing page (LandingRuntime) the address bar's campaign tags and click IDs are
- * read and kept in this browser's localStorage, never in a cookie and never sent anywhere until
- * the visitor sends the form:
+ * On arrival (components/layout/EntryPoints.tsx, and LandingRuntime) the address bar's campaign tags
+ * and click IDs are read and kept in this browser's localStorage, never in a cookie and never sent
+ * anywhere until the visitor sends a form or presses a contact link:
  * - first touch: written once, on the first arrival, and kept for 90 days;
  * - last touch: replaced on each later arrival that carries campaign tags or a click ID.
  * The form sends both as one hidden JSON field, which the server checks against its own limits

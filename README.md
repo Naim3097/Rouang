@@ -122,7 +122,7 @@ See [.env.example](.env.example) for the full list with notes. In Vercel, set th
 | `STUDIO_LEGAL_NAME`, `STUDIO_REGISTRATION_NO`, `STUDIO_CIDB_NO`, `NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_CONTACT_PHONE` | Optional overrides. The company profile's values are the defaults in `src/config/studio.ts` |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | WhatsApp links. Defaults to the profile's phone number, 60123477170, confirmed for WhatsApp in round 14 |
 | `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `ENQUIRY_IP_SALT` | Storing enquiries (server only) |
-| `LEAD_SHEET_URL`, `LEAD_SHEET_SECRET` | The landing form's leads, saved to a Google Sheet (server only; [docs/LEAD-SHEET.md](docs/LEAD-SHEET.md)) |
+| `LEAD_SHEET_URL`, `LEAD_SHEET_SECRET` | Every form's enquiries and the presses on contact links, saved to one Google Sheet (server only; [docs/LEAD-SHEET.md](docs/LEAD-SHEET.md)) |
 | `RESEND_API_KEY`, `ENQUIRY_NOTIFY_TO`, `ENQUIRY_NOTIFY_FROM` | Email notification of new enquiries |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | Cloudflare Turnstile spam check. Set both or neither. Required when enquiries go by email only (no Supabase rate limit) |
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID` | GA4 (production only, after consent) |
@@ -138,6 +138,8 @@ Secrets are only read in server code (`server-only` modules). Nothing secret is 
 2. Set `SUPABASE_URL`, `SUPABASE_SECRET_KEY` and a long random `ENQUIRY_IP_SALT` in Vercel.
 3. Optional: set the Resend variables to get an email for each enquiry. If Supabase is not configured,
    email alone is used, and the form only reports success once the email provider accepts it.
+   With the Google Sheet connected (`LEAD_SHEET_*`) every enquiry also goes there, and without Supabase
+   the forms deliver through it ([docs/LEAD-SHEET.md](docs/LEAD-SHEET.md)).
 4. The studio updates each enquiry's `status` (new, contacted, qualified, proposal, won, lost, spam)
    in the Supabase dashboard, so marketing can be judged on real outcomes, not clicks.
 

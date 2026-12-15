@@ -18,8 +18,10 @@
  * 15 Dec 2026: "Who else handles it" names Google Sheets (the renovation page's lead sheet,
  * lib/enquiry/sheet.ts) and WhatsApp (that page's form opens it), and "Keeping it safe" says
  * enquiries may be kept in a spreadsheet as well as a database. The agency that runs the website
- * holds that sheet for ROUANG and shares it with them, so both sections name it too. For approval
- * with the rest.
+ * holds that sheet for ROUANG and shares it with them, so both sections name it too. Later that day
+ * the sheet took in every form and the presses on WhatsApp, phone and email links, and the campaign
+ * tags were kept across the whole site (components/layout/EntryPoints.tsx): "What we collect" says so.
+ * For approval with the rest.
  */
 
 export type NoticeSection = { id: string; title: string; paragraphs: string[]; list?: string[] };
@@ -53,7 +55,9 @@ export function privacyNotice({ controller, registrationNo, address, contact }: 
         title: "What we collect, and where it comes from",
         paragraphs: [
           "We collect personal data directly from you, only when you choose to send us a project enquiry:",
-          "We also record the page you sent the form from and any campaign tags in the link you followed. To protect the form from spam we keep a one-way scrambled version (a hash) of your internet address for a short period. We do not store the address itself.",
+          "We also record the page you sent the form from, the site that linked you to us and any campaign tags in the link you followed. Your browser keeps these for up to 90 days, so that we know which link or advert brought you here; they reach us only if you send a form or press a WhatsApp, phone or email link.",
+          "If you press a WhatsApp, phone or email link on this site, we record that it was pressed, on which page and how you reached the site, without your name or number. For WhatsApp, a short reference code is also written into your message, so that we can match your message to that record. You can delete the code before you send it.",
+          "To protect the form from spam we keep a one-way scrambled version (a hash) of your internet address for a short period. We do not store the address itself.",
         ],
         list: [
           "your name, and an email address and/or phone number;",
@@ -80,7 +84,7 @@ export function privacyNotice({ controller, registrationNo, address, contact }: 
         id: "sharing",
         title: "Who else handles it",
         paragraphs: [
-          "Your details are processed on our behalf by service providers (data processors): our website host (Vercel), our database provider (Supabase), Google (Google Sheets), where we keep a record of enquiries from our renovation enquiry page, our email provider, which notifies us of new enquiries, and the agency that looks after this website and keeps that record for us. If you allow analytics cookies, Google Analytics also receives information about how the site is used. These providers may store data on servers outside Malaysia; we use them only on terms that protect your data.",
+          "Your details are processed on our behalf by service providers (data processors): our website host (Vercel), our database provider (Supabase), Google (Google Sheets), where we keep a record of enquiries from this website, our email provider, which notifies us of new enquiries, and the agency that looks after this website and keeps that record for us. If you allow analytics cookies, Google Analytics also receives information about how the site is used. These providers may store data on servers outside Malaysia; we use them only on terms that protect your data.",
           "Our renovation enquiry page opens WhatsApp with your answers written as a message to us. Messages you send there are carried by WhatsApp (Meta) under its own privacy policy.",
           "If your project goes ahead and you agree, we may share the details needed with contractors or suppliers working on it. We do not disclose your data to anyone else unless the law requires it.",
         ],
@@ -132,7 +136,9 @@ export function privacyNotice({ controller, registrationNo, address, contact }: 
         title: "Data yang kami kumpul dan sumbernya",
         paragraphs: [
           "Kami mengumpul data peribadi terus daripada anda, hanya apabila anda memilih untuk menghantar pertanyaan projek:",
-          "Kami juga merekodkan halaman tempat borang dihantar dan sebarang tag kempen pada pautan yang anda ikuti. Untuk melindungi borang daripada spam, kami menyimpan versi sehala (hash) alamat internet anda untuk tempoh yang singkat. Kami tidak menyimpan alamat itu sendiri.",
+          "Kami juga merekodkan halaman tempat borang dihantar, laman yang memautkan anda kepada kami dan sebarang tag kempen pada pautan yang anda ikuti. Pelayar anda menyimpan maklumat ini sehingga 90 hari supaya kami tahu pautan atau iklan mana yang membawa anda ke sini; ia hanya sampai kepada kami jika anda menghantar borang atau menekan pautan WhatsApp, telefon atau e-mel.",
+          "Jika anda menekan pautan WhatsApp, telefon atau e-mel di laman ini, kami merekodkan bahawa pautan itu ditekan, di halaman mana dan bagaimana anda sampai ke laman ini, tanpa nama atau nombor anda. Bagi WhatsApp, kod rujukan ringkas turut ditulis dalam mesej anda supaya kami dapat memadankan mesej anda dengan rekod tersebut. Anda boleh memadam kod itu sebelum menghantarnya.",
+          "Untuk melindungi borang daripada spam, kami menyimpan versi sehala (hash) alamat internet anda untuk tempoh yang singkat. Kami tidak menyimpan alamat itu sendiri.",
         ],
         list: [
           "nama anda, dan alamat e-mel dan/atau nombor telefon;",
@@ -159,7 +165,7 @@ export function privacyNotice({ controller, registrationNo, address, contact }: 
         id: "pihak-lain",
         title: "Pihak lain yang mengendalikan data",
         paragraphs: [
-          "Maklumat anda diproses bagi pihak kami oleh pembekal perkhidmatan (pemproses data): hos laman web kami (Vercel), pembekal pangkalan data kami (Supabase), Google (Google Sheets), tempat kami menyimpan rekod pertanyaan daripada halaman pertanyaan pengubahsuaian kami, pembekal e-mel kami yang memaklumkan kami tentang pertanyaan baharu, dan agensi yang menguruskan laman web ini serta menyimpan rekod tersebut bagi pihak kami. Jika anda membenarkan kuki analitik, Google Analytics turut menerima maklumat tentang cara laman ini digunakan. Pembekal ini mungkin menyimpan data di pelayan di luar Malaysia; kami hanya menggunakan mereka atas terma yang melindungi data anda.",
+          "Maklumat anda diproses bagi pihak kami oleh pembekal perkhidmatan (pemproses data): hos laman web kami (Vercel), pembekal pangkalan data kami (Supabase), Google (Google Sheets), tempat kami menyimpan rekod pertanyaan daripada laman web ini, pembekal e-mel kami yang memaklumkan kami tentang pertanyaan baharu, dan agensi yang menguruskan laman web ini serta menyimpan rekod tersebut bagi pihak kami. Jika anda membenarkan kuki analitik, Google Analytics turut menerima maklumat tentang cara laman ini digunakan. Pembekal ini mungkin menyimpan data di pelayan di luar Malaysia; kami hanya menggunakan mereka atas terma yang melindungi data anda.",
           "Halaman pertanyaan pengubahsuaian kami membuka WhatsApp dengan jawapan anda sebagai mesej kepada kami. Mesej yang anda hantar di sana dikendalikan oleh WhatsApp (Meta) di bawah dasar privasinya sendiri.",
           "Jika projek anda diteruskan dan anda bersetuju, kami mungkin berkongsi maklumat yang diperlukan dengan kontraktor atau pembekal yang terlibat. Kami tidak mendedahkan data anda kepada pihak lain melainkan jika dikehendaki oleh undang-undang.",
         ],

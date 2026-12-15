@@ -116,6 +116,7 @@ export function ContactButton({ whatsapp }: { whatsapp: string | null }) {
             {whatsapp ? (
               <a
                 href={whatsapp}
+                data-contact-location="contact_button"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => {

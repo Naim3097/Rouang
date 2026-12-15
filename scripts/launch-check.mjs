@@ -150,7 +150,8 @@ fact("STUDIO_LEGAL_NAME", "footer and privacy notice need the registered busines
 fact("NEXT_PUBLIC_CONTACT_EMAIL", "privacy notice requires a contact for data requests");
 const hasDb = process.env.SUPABASE_URL && (process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY);
 const hasMail = process.env.RESEND_API_KEY && process.env.ENQUIRY_NOTIFY_TO && process.env.ENQUIRY_NOTIFY_FROM;
-if (!hasDb && !hasMail) block("Enquiries", "neither Supabase nor email delivery is configured, so the form cannot accept enquiries");
+const hasSheet = process.env.LEAD_SHEET_URL && process.env.LEAD_SHEET_SECRET;
+if (!hasDb && !hasSheet && !hasMail) block("Enquiries", "neither Supabase, the Google Sheet nor email delivery is configured, so the form cannot accept enquiries");
 if (hasDb) need("ENQUIRY_IP_SALT", "Enquiries", "rate limiting needs a private salt");
 if (hasDb && !hasMail) warn("Enquiries", "no email notification: enquiries will only appear in Supabase");
 // The profile's phone number is the default since round 14 (confirmed for WhatsApp by the agency).
@@ -162,7 +163,7 @@ const turnstile = { secret: !!process.env.TURNSTILE_SECRET_KEY, site: !!process.
 if (turnstile.secret !== turnstile.site) {
   const [set, missing] = turnstile.secret ? ["TURNSTILE_SECRET_KEY", "NEXT_PUBLIC_TURNSTILE_SITE_KEY"] : ["NEXT_PUBLIC_TURNSTILE_SITE_KEY", "TURNSTILE_SECRET_KEY"];
   block("Enquiries", `${set} is set without ${missing}: Turnstile needs both keys or neither`);
-} else if (!hasDb && hasMail && !turnstile.secret) {
+} else if (!hasDb && !hasSheet && hasMail && !turnstile.secret) {
   block("Enquiries", "email-only delivery has no rate limit: add Supabase, or both Turnstile keys, before going live");
 } else if (!turnstile.secret) {
   warn("Enquiries", "TURNSTILE_SECRET_KEY and NEXT_PUBLIC_TURNSTILE_SITE_KEY are not set (spam protection is honeypot plus rate limit only)");

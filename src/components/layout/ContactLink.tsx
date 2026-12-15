@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import { track } from "@/lib/analytics";
 
-/** WhatsApp, phone and email links that report a conversion event when used. */
+/** WhatsApp, phone and email links that report a conversion event when used (and, through EntryPoints.tsx, a row in the Sheet). */
 export function ContactLink({
   href,
   kind,
@@ -21,6 +21,7 @@ export function ContactLink({
   return (
     <a
       href={href}
+      data-contact-location={location}
       className={className}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       onClick={() =>
