@@ -260,6 +260,11 @@ current description of the business. It settled the following, which the site no
 - **Everything shown is still a draft.** Ampang, Seri Wirani, Kota Warisan and Rembayung are all
   `status: draft`, so in production the hero falls back to the green and the work section does
   not appear. Publish them before the campaign runs on the production domain.
+- **The landing page speaks to businesses too (15 Dec 2026).** Its hero calls ROUANG "a design-led
+  construction company for homes and businesses", as the main site does. The form also gained the
+  answer "Restaurant or commercial space" and the property "Shop lot or commercial unit". The only
+  commercial work shown is Rembayung (interior design) and Warung Soho (a proposal); please confirm
+  ROUANG takes on commercial construction as well as design, as the main site's services page says.
 - **Enquiries go by WhatsApp for now.** The landing form opens WhatsApp with the answers written
   in; nothing is stored or emailed by the site. Three consequences:
   - The Google Ads conversion and generate_lead count the moment WhatsApp is opened with valid

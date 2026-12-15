@@ -666,6 +666,33 @@ The order, each step earning the next:
    `enquiryB.sendBy` in config/landing-b.ts switches back to the server. The closing panel is
    gone: the page ends on the form.
 
+**15 Dec 2026, round 3 (the client's feedback).**
+
+- **The hero, at every size.** Rembayung is a restaurant and ROUANG works for homes and businesses,
+  so the page must not read as a home renovation specialist's. The title stays ("Ever wondered who
+  designed Rembayung's interior? We did."). Under it is the main site's own description: "A
+  design-led construction company for homes and businesses in Kuala Lumpur and Selangor". The
+  promise follows on a wide screen. Then three sectors with icons: the ad's own service
+  (Home renovation, Full home renovation or Renovation and interior works), Restaurants and cafés,
+  and Commercial spaces. The caption reads "Rembayung restaurant, Kampung Baru · Interior design by
+  ROUANG". Nothing says ROUANG built Rembayung.
+- **A fifth answer**, "Restaurant or commercial space" ("A restaurant, café or another business."):
+  it opens the work at Rembayung, and the form's property question gained "Shop lot or commercial
+  unit". The form's heading now reads "Tell us about your project."
+- **Phones only:**
+  - The picture fills the top 60% of the screen and fades into Chinese Black; the title rises into
+    the fade, and the caption is the hero's last line.
+  - Every section's heading is centred, and so is the hero.
+  - The answers are tiles, two by two, of an icon and a name.
+  - Each project shows a one-line standfirst and its three points as icon tiles; the sentences are
+    for wider screens.
+  - How it works shows its three stages as an icon, a title and a short line; the lead paragraph
+    and the six steps are for wider screens.
+  - The founders appear side by side, with name and role.
+  - The questions and the form stay ranged left.
+- **The icons** are the page's own line drawings (components/landing/b/Icons.tsx), in the weight
+  of the site's marks, always beside words that say the same.
+
 Navigation: on a wide screen the header carries the page's own sections (Our work, How it works,
 Questions), the one being read set in Medium, beside its button. On a phone the sticky bar keeps a
 way to the form on screen, stepping aside over the four answers and the form.

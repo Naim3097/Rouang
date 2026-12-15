@@ -109,7 +109,10 @@ export default async function HomeRenovationLandingPage() {
   const remb = projects.find((p) => p.slug === heroB.picture.project && !p.placeholder) ?? null;
   const rembPicture = projectImage(remb, heroB.picture.photo);
   const hero: HeroData | null =
-    remb && rembPicture ? { picture: rembPicture, caption: `${place(remb)} · ${remb.scope.join(", ")} by ROUANG` } : null;
+    // "Rembayung restaurant, Kampung Baru": what kind of place it is, so no one takes it for a home.
+    remb && rembPicture
+      ? { picture: rembPicture, caption: `${place(remb).replace(remb.title, `${remb.title} ${heroB.picture.kind}`)} · ${remb.scope.join(", ")} by ROUANG` }
+      : null;
 
   // The work: one panel per visible project, in the config's order.
   const panels: WorkPanel[] = [];
@@ -121,7 +124,7 @@ export default async function HomeRenovationLandingPage() {
     const count = p.collection?.items.length ?? 0;
     const points = pick.points
       .filter((pt) => !pt.body.includes("{n}") || count > 0)
-      .map((pt) => ({ title: pt.title, body: pt.body.replace("{n}", String(count)) }));
+      .map((pt) => ({ title: pt.title, icon: pt.icon, body: pt.body.replace("{n}", String(count)) }));
     panels.push({
       slug: p.slug,
       title: p.title,
@@ -130,6 +133,7 @@ export default async function HomeRenovationLandingPage() {
       // The place, unless it is the project's name ("Ampang"), then the role (or the scope).
       meta: [p.location && p.location !== p.title ? p.location : null, pick.scopeOnly ? p.scope.join(", ") : projectRole(p)].filter(Boolean).join(" · "),
       lead: p.standfirst ?? p.summary,
+      tagline: pick.tagline,
       points,
       slides,
       reel: pick.reel && p.reel && !p.visualisation ? p.reel : null,

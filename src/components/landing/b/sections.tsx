@@ -16,6 +16,7 @@ import { TURNSTILE_SITE_KEY } from "@/lib/env";
 import { ENQUIRY_ANCHOR } from "@/lib/landing/routes";
 import { AdMatch, AdMatchFallback } from "./AdMatch";
 import { Gallery, type Slide } from "./Gallery";
+import { Icon, type IconName } from "./Icons";
 import { PlanChoices } from "./PlanChoices";
 import { heroPlanAnchor } from "./plan";
 import { StepForm } from "./StepForm";
@@ -40,7 +41,7 @@ const HERO_PLAN_ANCHORS = leadProjectTypes.map((_, i) => heroPlanAnchor(i));
 /** The hero's picture, as the page hands it over. */
 export type HeroData = {
   picture: ImageData;
-  /** "Rembayung, Kampung Baru · Interior design by ROUANG". */
+  /** "Rembayung restaurant, Kampung Baru · Interior design by ROUANG". */
   caption: string;
 };
 
@@ -52,6 +53,26 @@ function Facts({ trust }: { trust: string[] }) {
       ))}
     </ul>
   ) : null;
+}
+
+/** Who ROUANG works for, at a glance: an icon and a word each, the first the ad's own service (?ag=). */
+function Sectors() {
+  return (
+    <ul className="lpb-sectors" aria-label="Who we work for">
+      {heroB.sectors.map((s) => (
+        <li key={s.icon}>
+          <Icon name={s.icon} className="lpb-sector-icon" />
+          {typeof s.label === "string" ? (
+            s.label
+          ) : (
+            <Suspense fallback={<AdMatchFallback copy={s.label} />}>
+              <AdMatch copy={s.label} />
+            </Suspense>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
 }
 
 /** The hero's two buttons. The sticky bar on phones waits until they have scrolled away ([data-sticky-after], StickyCta). */
@@ -78,11 +99,8 @@ export function HeroB({ hero, trust }: { hero: HeroData | null; trust: string[] 
         <div className="lpb-hero-body page-x">
           <div className="lpb-hero-copy">
             <TitlePair as="h1" size="hero" id="lpb-title" className="lpb-hero-title" lead={heroB.fallback.lead} follow={heroB.fallback.follow} followClassName="text-kapur" />
-            <p className="lpb-hero-line">
-              <Suspense fallback={<AdMatchFallback copy={heroB.fallback.line} />}>
-                <AdMatch copy={heroB.fallback.line} />
-              </Suspense>
-            </p>
+            <p className="lpb-hero-line">{heroB.line}</p>
+            <Sectors />
             <HeroActions />
             <Facts trust={trust} />
           </div>
@@ -113,17 +131,17 @@ export function HeroB({ hero, trust }: { hero: HeroData | null; trust: string[] 
             follow={<span className="lpb-did">{heroB.follow}</span>}
             followClassName="text-kapur"
           />
+          {/* What ROUANG is; then, from a tablet up, the promise (on a phone the next sections say it). */}
           <p className="lpb-hero-line">
-            <Suspense fallback={<AdMatchFallback copy={heroB.promise} />}>
-              <AdMatch copy={heroB.promise} />
-            </Suspense>
+            {heroB.line} <span className="max-md:hidden">{heroB.more}</span>
           </p>
+          <Sectors />
           <HeroActions />
           <Facts trust={trust} />
         </div>
       </div>
-      {/* After the words, so it is read after them: at the foot of the picture on a wide screen and
-          over the band's foot on a phone. */}
+      {/* After the words, so it is read after them: at the foot of the picture on a wide screen, and
+          as the hero's last line on a phone, where the picture fades into the words. */}
       <p className="lpb-hero-caption t-caption">{hero.caption}</p>
     </section>
   );
@@ -135,10 +153,11 @@ export function PlanB({ variant }: { variant: LandingBVariant }) {
   return (
     <section id="plan" data-tone="light" className="bg-kapur text-ink" aria-labelledby="lpb-plan-title">
       <div className="page-x lpb-plan-y">
-        <TitlePair id="lpb-plan-title" lead={planB.lead} follow={planB.follow} />
+        <TitlePair id="lpb-plan-title" className="lpb-head" lead={planB.lead} follow={planB.follow} />
         <PlanChoices
           options={leadProjectTypes}
           notes={planB.notes}
+          icons={planB.icons}
           kept={planB.kept}
           next={planB.next}
           explore={planB.explore}
@@ -164,7 +183,9 @@ export type WorkPanel = {
   /** "Bangi, Selangor · Design & Construction". */
   meta: string;
   lead: string;
-  points: { title: string; body: string }[];
+  /** On a phone, in place of the lead. */
+  tagline: string;
+  points: { title: string; body: string; icon: IconName }[];
   slides: Slide[];
   reel: NonNullable<Project["reel"]> | null;
 };
@@ -173,19 +194,24 @@ function Panel({ p }: { p: WorkPanel }) {
   return (
     <>
       <div className="page-x">
-        <h3 className="t-headline">{p.title}</h3>
-        <p className="t-meta mt-3 text-mouse">
+        <h3 className="t-headline lpb-panel-title">{p.title}</h3>
+        <p className="t-meta lpb-panel-meta mt-3 text-mouse">
           {p.meta} · {p.status}
         </p>
       </div>
       <Gallery slides={p.slides} label={`${p.title}: pictures`} />
       <div className="page-x lpb-panel-text">
         <div className="page-grid gap-y-8">
-          <p className="col-span-12 max-w-[32rem] text-kapur/75 lg:col-span-5">{p.lead}</p>
+          <p className="col-span-12 max-w-[32rem] text-kapur/75 max-md:hidden lg:col-span-5">{p.lead}</p>
+          <p className="lpb-panel-tagline col-span-12 text-kapur/75 md:hidden">{p.tagline}</p>
+          {/* On a phone, three tiles: an icon and the point; the sentence from a tablet up. */}
           <ul className="lpb-work-points col-span-12 lg:col-span-6 lg:col-start-7">
             {p.points.map((pt) => (
               <li key={pt.title}>
-                <strong className="font-normal text-kapur">{pt.title}</strong> <span className="text-kapur/70">{pt.body}</span>
+                <Icon name={pt.icon} className="lpb-point-icon" />
+                <span>
+                  <strong className="font-normal text-kapur">{pt.title}</strong> <span className="text-kapur/70 max-md:hidden">{pt.body}</span>
+                </span>
               </li>
             ))}
           </ul>
@@ -207,7 +233,7 @@ export function WorkB({ panels }: { panels: WorkPanel[] }) {
     <section id="work" data-tone="dark" className="bg-ink text-kapur" aria-labelledby="lpb-work-title">
       <div className="lpb-work-y">
         <div className="page-x">
-          <TitlePair id="lpb-work-title" lead={workB.lead} follow={workB.follow} />
+          <TitlePair id="lpb-work-title" className="lpb-head" lead={workB.lead} follow={workB.follow} />
         </div>
         {/* One project at a time, explored here: no link out to the case studies, as the page asks one thing. */}
         <WorkTabs
@@ -237,23 +263,25 @@ export function HowB({ founders }: { founders: FounderCard[] }) {
       <div className="page-x section-y">
         <div className="page-grid gap-y-5 lg:gap-y-8">
           <div className="col-span-12 lg:col-span-6">
-            <TitlePair id="lpb-how-title" lead={howB.lead} follow={howB.follow} />
+            <TitlePair id="lpb-how-title" className="lpb-head" lead={howB.lead} follow={howB.follow} />
           </div>
           {/* The other way, said once, as a condition and quietly: the title's lead on a phone, beside
               it on a wide screen. */}
-          <p className="col-span-12 max-w-[30rem] text-ink-soft lg:col-span-5 lg:col-start-8 lg:self-end">{howB.usual}</p>
+          <p className="col-span-12 max-w-[30rem] text-ink-soft max-md:hidden lg:col-span-5 lg:col-start-8 lg:self-end">{howB.usual}</p>
         </div>
         <ul className="lpb-points" aria-label={howB.pointsLabel}>
           {howB.points.map((p) => (
             <li key={p.title}>
+              <Icon name={p.icon} className="lpb-point-icon" />
               <h3 className="t-title">{p.title}</h3>
-              <p className="mt-2 max-w-[24rem] text-ink-soft">{p.body}</p>
+              <p className="mt-2 max-w-[24rem] text-ink-soft max-md:hidden">{p.body}</p>
+              <p className="mt-1.5 text-ink-soft md:hidden">{p.short}</p>
             </li>
           ))}
         </ul>
         {/* The company's six steps (config/process.ts, confirmed ones only in production), in small print. */}
         {processSteps.length ? (
-          <p className="t-caption mt-8 max-w-[56rem] text-ink-muted lpb-balance sm:mt-10">
+          <p className="t-caption mt-8 max-w-[56rem] text-ink-muted lpb-balance max-md:hidden sm:mt-10">
             {howB.sixSteps}{" "}
             {/* Each step kept whole on its line; the lines break between them, after the dot. */}
             {processSteps.map((s, i) => (
@@ -289,14 +317,14 @@ export function HowB({ founders }: { founders: FounderCard[] }) {
                   <div>
                     <p className="font-medium">{f.name}</p>
                     <p className="t-caption mt-1 text-ink-muted">{f.role}</p>
-                    <p className="mt-3 max-w-[24rem] text-ink-soft">{f.line}</p>
+                    <p className="mt-3 max-w-[24rem] text-ink-soft max-md:hidden">{f.line}</p>
                   </div>
                 </li>
               ))}
             </ul>
           </div>
         ) : null}
-        <div className="mt-12 sm:mt-16" data-cta-location="how">
+        <div className="lpb-how-action mt-12 sm:mt-16" data-cta-location="how">
           <ButtonLink href={toEnquiry} variant="dark">
             {howB.action}
           </ButtonLink>
@@ -316,7 +344,7 @@ export function QuestionsB() {
       <div className="page-x lpb-questions-y">
         <div className="page-grid gap-y-8">
           <div className="col-span-12 lg:col-span-4">
-            <h2 id="lpb-questions-title" className="t-headline">
+            <h2 id="lpb-questions-title" className="t-headline lpb-head">
               {faqB.title}
             </h2>
           </div>
@@ -355,7 +383,7 @@ function WhatsApp({ href, variant, className }: { href: string; variant: Landing
 }
 
 export function EnquiryB({ variant }: { variant: LandingBVariant }) {
-  const wa = whatsappHref("Hello ROUANG, I'd like to talk about renovating my home.");
+  const wa = whatsappHref("Hello ROUANG, I'd like to discuss a project.");
   // The form's own send, by WhatsApp for now (enquiryB.sendBy), to the same number.
   const waBase = enquiryB.sendBy === "whatsapp" ? whatsappHref() : null;
   const waSend = waBase ? { href: waBase, copy: { ...enquiryB.whatsappSend, labels: { ...enquiryB.whatsappSend.labels } } } : null;
@@ -370,8 +398,8 @@ export function EnquiryB({ variant }: { variant: LandingBVariant }) {
       <div className="page-x lpb-enquiry-y">
         <div className="page-grid gap-y-8">
           <div className="col-span-12 lg:col-span-5">
-            <TitlePair id="lpb-enquiry-title" lead={enquiryB.lead} follow={enquiryB.follow} followClassName="lpb-follow-deep" />
-            <p className="mt-5 max-w-[30rem] text-ink-soft">{enquiryB.intro}</p>
+            <TitlePair id="lpb-enquiry-title" className="lpb-head" lead={enquiryB.lead} follow={enquiryB.follow} followClassName="lpb-follow-deep" />
+            <p className="lpb-head-line mt-5 max-w-[30rem] text-ink-soft">{enquiryB.intro}</p>
             {/* Direct contact, counted as whatsapp_click and never as a lead, once the number is
                 confirmed: beside the form on a wide screen, under it on a phone (WhatsApp below). */}
             {wa ? <WhatsApp href={wa} variant={variant} className="mt-8 max-lg:hidden" /> : null}
@@ -386,7 +414,7 @@ export function EnquiryB({ variant }: { variant: LandingBVariant }) {
               turnstileSiteKey={TURNSTILE_SITE_KEY}
               whatsapp={waSend}
             />
-            {wa ? <WhatsApp href={wa} variant={variant} className="mt-8 lg:hidden" /> : null}
+            {wa ? <WhatsApp href={wa} variant={variant} className="lpb-wa-alt mt-8 lg:hidden" /> : null}
           </div>
         </div>
       </div>

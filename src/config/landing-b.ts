@@ -18,6 +18,7 @@
  * Plain data and server-side helpers: client components get what they need as props.
  */
 
+import type { IconName } from "@/components/landing/b/Icons";
 import type { LandingVariant } from "./enquiry";
 import { LANDING_AREAS, landingAreasConfirmed, type Line } from "./landing";
 import { founders } from "./people";
@@ -36,7 +37,7 @@ const AREAS_SHOWN = AREAS.replace("Kuala Lumpur", "Kuala\u00a0Lumpur");
 export const landingBMeta = {
   path: "/home-renovation-klang-valley",
   title: `Home renovation in ${AREAS} · ROUANG`,
-  description: `See your home designed and quoted before construction begins. ROUANG designs your renovation in a paid design stage, quotes for the works from that design and builds it, in ${AREAS}.`,
+  description: `ROUANG is a design-led construction company for homes and businesses in ${AREAS}. See your project designed and quoted before construction begins.`,
 } as const;
 
 /**
@@ -62,7 +63,13 @@ export function matched(sentence: (service: string) => string): MatchedLine {
 /**
  * 1. The hero (December 2026, the client's second brief): Rembayung first, as the page's title. A
  * question many visitors from Kuala Lumpur can answer with a picture in their head, then the answer,
- * then what that means for them, matched to the ad. One button to the form and one to the work.
+ * then what ROUANG is for them. One button to the form and one to the work.
+ *
+ * Round 3 (15 Dec 2026): Rembayung is a restaurant, and ROUANG works for homes and businesses, so
+ * the words under the title say so in the main site's own terms (the footer's and the services
+ * page's "for homes and businesses", Pathways' "Restaurants and commercial spaces"), the caption calls
+ * Rembayung a restaurant, and three sectors follow, the first matched to the ad. Nothing says ROUANG
+ * built Rembayung: the line is about the company, the title about the interior.
  *
  * Only what the case study states: ROUANG designed the interior (content/projects/rembayung.md,
  * scope "Interior design"). Nothing says ROUANG built or fitted it out (the role "Design & Fit-Out"
@@ -75,22 +82,33 @@ export const heroB = {
   lead: "Ever wondered who designed Rembayung’s interior?",
   /** Faded up a moment after the question (landing-b.css), at once with reduced motion. */
   follow: "We did.",
-  /** The promise, in the company's own order (process steps 2 to 5), not "before any work" (the design stage is paid work) and not "priced". */
-  promise: matched((service) => `${service} in ${AREAS_SHOWN}: see your home designed and quoted before construction begins, then built by one company.`),
+  /** What ROUANG is, as the main site puts it (app/manifest.ts, SiteFooter), with the areas. */
+  line: `A design-led construction company for homes and businesses in ${AREAS_SHOWN}.`,
+  /**
+   * The promise, in the company's own order (process steps 2 to 5), not "before any work" (the
+   * design stage is paid work) and not "priced". On a wide screen only: on a phone the page's next
+   * sections say it.
+   */
+  more: "See your project designed and quoted before construction begins.",
+  /** Who ROUANG works for, at a glance: the first is the ad's own service (?ag=), then the businesses. */
+  sectors: [
+    { icon: "home", label: matched((service) => service) },
+    { icon: "dining", label: "Restaurants and cafés" },
+    { icon: "store", label: "Commercial spaces" },
+  ] satisfies { icon: IconName; label: MatchedLine | string }[] as { icon: IconName; label: MatchedLine | string }[],
   /**
    * The picture with the restaurant's name on its pavilion, so it is known at a glance: the case
    * study's hero, cropped clear of a stepladder and a carton at its right edge. Edge to edge on a
    * wide screen, with the words over its darker left side; on a phone a band at the top, the
    * pavilion in it, and the words under it.
    */
-  picture: { project: "rembayung", photo: "rembayung-pavilion-hall-hero", focus: "62% 50%", focusNarrow: "57% 62%" },
+  picture: { project: "rembayung", photo: "rembayung-pavilion-hall-hero", focus: "62% 50%", focusNarrow: "54% 60%", kind: "restaurant" },
   action: "Discuss your project",
   secondary: "See our work",
   /** Without Rembayung: the promise as the title, on the green. "One company", as the profile has it; not "one team", which no source confirms. */
   fallback: {
-    lead: "See your home designed and quoted before construction begins.",
+    lead: "See your project designed and quoted before construction begins.",
     follow: "Designed and built by one company.",
-    line: matched((service) => `${service} in ${AREAS_SHOWN}.`),
   },
 };
 
@@ -124,8 +142,18 @@ export const planB = {
     "Full home renovation": "The whole house, reworked inside and out.",
     "Renovation and interior works": "Selected rooms, or the interiors throughout.",
     "New build": "A new house, from the first design.",
+    // The main site's "Restaurants and commercial spaces" (Pathways), naming no other kind of business.
+    "Restaurant or commercial space": "A restaurant, café or another business.",
     "Not sure yet": "Tell us what you have in mind.",
   } as Record<string, string>,
+  /** Beside each answer; on a phone, the answer's tile is its icon and its name. */
+  icons: {
+    "Full home renovation": "home",
+    "Renovation and interior works": "interior",
+    "New build": "plan",
+    "Restaurant or commercial space": "store",
+    "Not sure yet": "talk",
+  } as Record<string, IconName>,
   /** After a tap, in a polite live region: the answer, then this. */
   kept: "Kept as the first answer of your enquiry.",
   next: "Continue my enquiry",
@@ -140,6 +168,7 @@ export const planB = {
     "Full home renovation": "seri-wirani-bangi",
     "Renovation and interior works": "ampang",
     "New build": "kota-warisan-sepang",
+    "Restaurant or commercial space": "rembayung",
     "Not sure yet": "ampang",
   } as Record<string, string>,
 };
@@ -166,7 +195,10 @@ export type WorkPick = {
   note?: string;
   /** The project's scope (what the case study confirms) in place of its role, where the role is unconfirmed. */
   scopeOnly?: boolean;
-  points: { title: string; body: string }[];
+  /** On a phone, in place of the standfirst: its first sentence, or the case study's own facts in one line. */
+  tagline: string;
+  /** On a phone each point is its icon and its title; the sentence shows from a tablet up. */
+  points: { title: string; body: string; icon: IconName }[];
   slides: SlidePick[];
   /** The project's full film (its `reel`), played in the panel on request. */
   reel?: boolean;
@@ -184,10 +216,11 @@ export const workB = {
     {
       project: "ampang",
       status: "Completed",
+      tagline: "A white house drawn in black.",
       points: [
-        { title: "Arches throughout.", body: "Arched, black-framed doors and openings, from the front door to the dressing room." },
-        { title: "Black, brass and marble.", body: "Black joinery with turned brass handles, a black and white marble inlay in the foyer, veined marble in the kitchen." },
-        { title: "A walk-in wardrobe.", body: "A fluted, lit island under a crystal chandelier, and a red velvet seat in an arched recess." },
+        { title: "Arches throughout.", icon: "arch", body: "Arched, black-framed doors and openings, from the front door to the dressing room." },
+        { title: "Black, brass and marble.", icon: "marble", body: "Black joinery with turned brass handles, a black and white marble inlay in the foyer, veined marble in the kitchen." },
+        { title: "A walk-in wardrobe.", icon: "hanger", body: "A fluted, lit island under a crystal chandelier, and a red velvet seat in an arched recess." },
       ],
       slides: [
         { photo: "ampang-8070", room: "Kitchen" },
@@ -207,10 +240,11 @@ export const workB = {
     {
       project: "seri-wirani-bangi",
       status: "Under construction",
+      tagline: "A restrained transformation, not a total reinvention.",
       points: [
-        { title: "Privacy, with daylight.", body: "A recessed glass-block feature in warm timber lets filtered light into the street front." },
-        { title: "An extension that fits.", body: "New canopies, openings and screens only at selected points, so the pitched roof stays legible." },
-        { title: "Shade from the sun.", body: "Deep overhangs, slatted screens and planted edges shade the walls." },
+        { title: "Privacy, with daylight.", icon: "glassBlock", body: "A recessed glass-block feature in warm timber lets filtered light into the street front." },
+        { title: "An extension that fits.", icon: "extension", body: "New canopies, openings and screens only at selected points, so the pitched roof stays legible." },
+        { title: "Shade from the sun.", icon: "sun", body: "Deep overhangs, slatted screens and planted edges shade the walls." },
       ],
       slides: [
         { photo: "seri-wirani-ext-02", room: "From the street corner" },
@@ -227,11 +261,12 @@ export const workB = {
     {
       project: "kota-warisan-sepang",
       status: "Design proposal",
+      tagline: "Timeless details that make room for everyday family life.",
       points: [
         // "{n}" is the number of visualisations the case study holds.
-        { title: "Every room, visualised.", body: "The house inside and out in {n} visualisations, room by room." },
-        { title: "White walls and arches.", body: "Mouldings and arches give the pale rooms their structure, with fine black frames at doors and windows." },
-        { title: "Timber and pale stone.", body: "Timber floors through the shared rooms and the master suite; pale stone on the kitchen backsplash and island." },
+        { title: "Every room, visualised.", icon: "picture", body: "The house inside and out in {n} visualisations, room by room." },
+        { title: "White walls and arches.", icon: "arch", body: "Mouldings and arches give the pale rooms their structure, with fine black frames at doors and windows." },
+        { title: "Timber and pale stone.", icon: "timber", body: "Timber floors through the shared rooms and the master suite; pale stone on the kitchen backsplash and island." },
       ],
       slides: [
         { photo: "kota-warisan-front", room: "The front of the house" },
@@ -251,10 +286,11 @@ export const workB = {
       status: "Opened January 2026",
       note: "Restaurant",
       scopeOnly: true,
+      tagline: "A restaurant in Kampung Baru. ROUANG designed the interior.",
       points: [
-        { title: "One hall, many rooms.", body: "Slatted timber screens, open frames and booths divide one tall hall into smaller dining rooms and bays." },
-        { title: "Batik throughout.", body: "Laid over timber frames overhead, set into the screens and folded on open shelves." },
-        { title: "Timber, rattan and terracotta.", body: "Timber, cane and bentwood furniture and woven rattan pendants, over terracotta tiles and polished concrete." },
+        { title: "One hall, many rooms.", icon: "screens", body: "Slatted timber screens, open frames and booths divide one tall hall into smaller dining rooms and bays." },
+        { title: "Batik throughout.", icon: "batik", body: "Laid over timber frames overhead, set into the screens and folded on open shelves." },
+        { title: "Timber, rattan and terracotta.", icon: "pendant", body: "Timber, cane and bentwood furniture and woven rattan pendants, over terracotta tiles and polished concrete." },
       ],
       slides: [
         { photo: "rembayung-long-hall", room: "The long hall" },
@@ -289,14 +325,15 @@ export const howB = {
   usual: "A quotation made from a rough sketch leaves the design to be settled as the works go on.",
   /** For a screen reader: names the three points. */
   pointsLabel: "How a project runs with ROUANG",
-  // Process steps 2 to 6 (config/process-steps.json).
+  // Process steps 2 to 6 (config/process-steps.json). On a phone each is its icon, its title and the
+  // short line; the sentence shows from a tablet up.
   points: [
     // The profile's words (process step 3: the concept developed into a full design), not a list
     // of what the design covers, which no source gives.
-    { title: "Design first.", body: "Your home is designed in a paid design stage and developed with you into a full design before anything is built." },
-    { title: "A quotation from that design.", body: "You see what will be built, and its quotation, before construction starts." },
-    { title: "One company sees it through.", body: "ROUANG manages the construction of your design, through to handover." },
-  ],
+    { title: "Design first.", icon: "design", body: "Your project is designed in a paid design stage and developed with you into a full design before anything is built.", short: "Developed with you in a paid design stage." },
+    { title: "A quotation from that design.", icon: "quotation", body: "You see what will be built, and its quotation, before construction starts.", short: "See the design and its quotation first." },
+    { title: "One company sees it through.", icon: "keys", body: "ROUANG manages the construction of your design, through to handover.", short: "Construction managed through to handover." },
+  ] satisfies { title: string; icon: IconName; body: string; short: string }[] as { title: string; icon: IconName; body: string; short: string }[],
   sixSteps: "In six steps:",
   /**
    * The founders, as people.ts gives them: the role, and one line condensed from the biography
@@ -314,7 +351,7 @@ export const howB = {
 
 /** 6. The enquiry: one question per screen, the page's last section. */
 export const enquiryB = {
-  lead: "Tell us about your home.",
+  lead: "Tell us about your project.",
   follow: "Six quick questions.",
   intro: "We’ll reply to arrange a first conversation.",
   /**
@@ -381,7 +418,7 @@ export const faqB = {
     },
     {
       q: "Which areas do you cover?",
-      a: `Mainly homes in ${AREAS_SHOWN}. If your home is further afield, tell us where: we consider projects elsewhere case by case.`,
+      a: `Mainly ${AREAS_SHOWN}. If your project is further afield, tell us where: we consider projects elsewhere case by case.`,
       confirmed: landingAreasConfirmed(),
     },
     {

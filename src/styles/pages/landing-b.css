@@ -9,22 +9,29 @@
 
 /* ——— Hero: Rembayung ———
    The pavilion with the restaurant's name, and the words. On a phone or a tablet held upright the
-   picture is a band at the top, only the header and the caption on it, and the words follow on
-   Chinese Black. On a wide screen the picture fills the right of the hero, top to bottom and to the
-   edge, fading into Chinese Black under the words on the left, so the pavilion and its name stay
-   clear of them. The picture is the page's first paint and its LCP. */
+   picture fills the top of the screen and fades into Chinese Black, the title rising into the fade,
+   so picture and words read as one (15 Dec 2026: the hard edge under the old band felt rigid). On a
+   wide screen the picture fills the right of the hero, top to bottom and to the edge, fading into
+   Chinese Black under the words on the left, so the pavilion and its name stay clear of them. The
+   picture is the page's first paint and its LCP. */
 .lpb-hero {
-  --band: clamp(16rem, 46svh, 34rem);
+  --band: clamp(21rem, 60svh, 38rem);
+  /* How far the words rise into the picture's fade. */
+  --rise: clamp(4.5rem, 15svh, 8.5rem);
   position: relative;
   isolation: isolate;
   background: var(--color-ink);
   color: var(--color-kapur);
 }
 
+/* The picture fades out at its foot rather than ending on a line: the hero's own Chinese Black shows
+   through. */
 .lpb-hero-picture {
   position: relative;
   height: var(--band);
   overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 50%, rgb(0 0 0 / 0.6) 72%, rgb(0 0 0 / 0.18) 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0, #000 50%, rgb(0 0 0 / 0.6) 72%, rgb(0 0 0 / 0.18) 88%, transparent 100%);
 }
 
 .lpb-hero-media {
@@ -32,22 +39,39 @@
   object-position: var(--focus-narrow, 50% 50%);
 }
 
-/* Over the band: a ground for the header's words and button (4.5:1 or more over the bright roof)
-   and for the caption at its foot; the pavilion between them clear. */
+/* The picture settles as the page opens (a phone and an upright tablet; still with reduced motion). */
+@media (prefers-reduced-motion: no-preference) {
+  .lpb-hero-media {
+    animation: lpb-hero-settle 1.8s var(--ease-brand) both;
+  }
+}
+
+@keyframes lpb-hero-settle {
+  from {
+    transform: scale(1.06);
+  }
+}
+
+/* Over the picture: a ground for the header's words and button (4.5:1 or more over the bright roof);
+   the fade at the foot is the picture's own (the mask above). */
 .lpb-scrim {
   position: absolute;
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background:
-    linear-gradient(to bottom, rgb(20 20 20 / 0.74) 0, rgb(20 20 20 / 0.5) var(--header-h), rgb(20 20 20 / 0) calc(var(--header-h) + 4rem)),
-    linear-gradient(to top, rgb(20 20 20 / 0.78) 0, rgb(20 20 20 / 0) 4.5rem);
+  background: linear-gradient(to bottom, rgb(20 20 20 / 0.74) 0, rgb(20 20 20 / 0.5) var(--header-h), rgb(20 20 20 / 0) calc(var(--header-h) + 4rem));
 }
 
 .lpb-hero-body {
   position: relative;
   z-index: 2;
-  padding-block: 1.75rem clamp(2.75rem, 8vw, 4rem);
+  padding-block: 1.75rem;
+}
+
+/* The words rise into the fade. */
+.lpb-hero-picture + .lpb-hero-body {
+  margin-top: calc(-1 * var(--rise));
+  padding-top: 0;
 }
 
 .lpb-hero-copy {
@@ -124,15 +148,92 @@
   text-wrap: balance;
 }
 
-/* What the picture shows and ROUANG's part in it: on the band's foot on a phone. */
+/* Who ROUANG works for: an icon and a word each, on one line where they fit. */
+.lpb-sectors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem 1.5rem;
+  margin-top: 1.375rem;
+  font-size: var(--fs-meta);
+  color: rgb(243 243 243 / 0.9);
+}
+
+.lpb-sectors > li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.lpb-sector-icon {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* A chip, unlike the line it replaced, takes only the width of the wording shown, so the icon stays
+   beside its words: the other ad groups' wordings take no room. */
+.lpb-sectors .lpb-match > span:not([data-shown]) {
+  display: none;
+}
+
+/* A phone: three tiles in a row, the icon over the words. */
+@media (max-width: 47.99rem) {
+  .lpb-sectors {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    max-width: 24rem;
+    margin-inline: auto;
+    margin-top: 1.5rem;
+    font-size: 0.875rem;
+    line-height: 1.3;
+  }
+
+  .lpb-sectors > li {
+    flex-direction: column;
+    gap: 0.5rem;
+    text-wrap: balance;
+  }
+
+  .lpb-sector-icon {
+    width: 1.625rem;
+    height: 1.625rem;
+  }
+}
+
+/* What the picture shows and ROUANG's part in it: the hero's last line on a phone or an upright
+   tablet, under the words the picture fades into. */
 .lpb-hero-caption {
-  position: absolute;
+  position: relative;
   z-index: 2;
-  top: calc(var(--band) - 2.25rem);
-  left: var(--page-gutter);
-  right: var(--page-gutter);
-  color: rgb(243 243 243 / 0.86);
-  pointer-events: none;
+  padding: 0 var(--page-gutter) clamp(2.5rem, 7vw, 3.5rem);
+  color: rgb(243 243 243 / 0.6);
+}
+
+/* A phone (15 Dec 2026): the hero centred, each part on its own line. */
+@media (max-width: 47.99rem) {
+  .lpb-hero-copy {
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .lpb-hero-line {
+    margin-inline: auto;
+  }
+
+  .lpb-sectors,
+  .lpb-hero-actions {
+    justify-content: center;
+  }
+
+  .lpb-trust {
+    align-items: center;
+    margin-inline: auto;
+  }
+
+  .lpb-hero-caption {
+    text-align: center;
+  }
 }
 
 /* A wide screen: the picture on the right, full height, the words over Chinese Black on the left. */
@@ -150,10 +251,13 @@
     bottom: 0;
     width: 72%;
     height: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 
   .lpb-hero-media {
     object-position: var(--focus, 50% 50%);
+    animation: none;
   }
 
   .lpb-scrim {
@@ -163,8 +267,10 @@
       linear-gradient(to top, rgb(20 20 20 / 0.62) 0, rgb(20 20 20 / 0) 7rem);
   }
 
-  .lpb-hero-body {
+  .lpb-hero-body,
+  .lpb-hero-picture + .lpb-hero-body {
     width: 100%;
+    margin-top: 0;
     padding-block: calc(var(--header-h) + 2.5rem) clamp(2.75rem, 8svh, 5rem);
   }
 
@@ -173,10 +279,13 @@
   }
 
   .lpb-hero-caption {
-    top: auto;
-    left: auto;
+    position: absolute;
+    right: var(--page-gutter);
     bottom: clamp(2.75rem, 8svh, 5rem);
+    padding: 0;
+    color: rgb(243 243 243 / 0.86);
     text-align: right;
+    pointer-events: none;
   }
 }
 
@@ -186,6 +295,7 @@
   align-items: flex-end;
   min-height: calc(100svh - 1.75rem);
   padding-top: calc(var(--header-h) + 2.5rem);
+  padding-bottom: clamp(2.75rem, 8vw, 4rem);
 }
 
 .lpb-hero-green .pattern-halftone {
@@ -198,9 +308,11 @@
 }
 
 /* ——— What are you planning? ———
-   Four answers, each a card with the form's own ring, its name and a line on what it covers: one
-   column on a phone, two by two on a tablet, four across on a wide screen. A tap fills the ring and
-   turns the card Chinese Black, as a chosen answer in the form. */
+   Five answers, four kinds of project and "Not sure yet", each a card with its icon, the form's own
+   ring, its name and a line on what it covers. On a phone, tiles two by two of the icon and the name
+   (the line is still read out with it), "Not sure yet" across the foot; on a tablet three over two;
+   five across on a wide screen. A tap fills the ring and turns the card Chinese Black, as a chosen
+   answer in the form. */
 .lpb-plan-y {
   padding-block: clamp(3.5rem, 9vw, 6.5rem);
 }
@@ -211,30 +323,54 @@
 
 .lpb-plan-grid {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.625rem;
+}
+
+@media (max-width: 39.99rem) {
+  .lpb-plan-grid > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
 }
 
 @media (min-width: 40rem) {
   .lpb-plan-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .lpb-plan-grid > * {
+    grid-column: span 2;
+  }
+
+  .lpb-plan-grid > :nth-child(n + 4) {
+    grid-column: span 3;
   }
 }
 
-@media (min-width: 64rem) {
+@media (min-width: 80rem) {
   .lpb-plan-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: var(--grid-gap);
+  }
+
+  .lpb-plan-grid > *,
+  .lpb-plan-grid > :nth-child(n + 4) {
+    grid-column: auto;
   }
 }
 
 .lpb-plan-choice {
+  position: relative;
   display: grid;
-  grid-template-columns: 1.125rem minmax(0, 1fr);
-  column-gap: 0.875rem;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "icon ring"
+    "name name"
+    "note note";
   row-gap: 0.375rem;
   align-content: start;
   min-height: 4.75rem;
-  padding: 1.125rem 1.25rem 1.25rem;
+  padding: 1.25rem 1.25rem 1.375rem;
   border: 1px solid rgb(20 20 20 / 0.45);
   border-radius: 2px;
   color: var(--color-ink);
@@ -248,8 +384,58 @@
 
 @media (min-width: 64rem) {
   .lpb-plan-choice {
-    min-height: 9.5rem;
+    min-height: 11rem;
     padding: 1.5rem 1.5rem 1.75rem;
+  }
+}
+
+.lpb-plan-icon {
+  grid-area: icon;
+  width: 1.875rem;
+  height: 1.875rem;
+  margin-bottom: 0.875rem;
+}
+
+/* A phone: a tile, the icon over the name, centred; the ring in its corner. */
+@media (max-width: 39.99rem) {
+  .lpb-plan-choice {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "icon"
+      "name";
+    justify-items: center;
+    align-content: center;
+    min-height: 7.5rem;
+    padding: 1.25rem 0.75rem;
+    text-align: center;
+  }
+
+  .lpb-plan-icon {
+    margin-bottom: 0.625rem;
+  }
+
+  .lpb-plan-choice .lpb-plan-ring {
+    position: absolute;
+    top: 0.625rem;
+    right: 0.625rem;
+    width: 0.875rem;
+    height: 0.875rem;
+    margin: 0;
+  }
+
+  .lpb-plan-grid .lpb-plan-choice[aria-pressed="true"] .lpb-plan-ring::after {
+    width: 0.375rem;
+    height: 0.375rem;
+  }
+
+  .lpb-plan-grid .lpb-plan-name {
+    font-size: 1.0625rem;
+    line-height: 1.3;
+  }
+
+  /* Read out with the answer (aria-describedby), not shown: the tile says it with its icon. */
+  .lpb-plan-grid .lpb-plan-note {
+    display: none;
   }
 }
 
@@ -271,6 +457,7 @@
 }
 
 .lpb-plan-ring {
+  grid-area: ring;
   display: grid;
   place-items: center;
   width: 1.125rem;
@@ -289,13 +476,14 @@
 }
 
 .lpb-plan-name {
+  grid-area: name;
   font-size: var(--fs-h3);
   line-height: 1.25;
   text-wrap: balance;
 }
 
 .lpb-plan-note {
-  grid-column: 2;
+  grid-area: note;
   text-wrap: pretty;
   font-size: var(--fs-caption);
   line-height: 1.45;
@@ -314,13 +502,39 @@
   margin-top: 1rem;
 }
 
+@media (max-width: 47.99rem) {
+  .lpb-plan-next {
+    text-align: center;
+  }
+
+  .lpb-plan-actions {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 29.99rem) {
+  .lpb-plan-actions > .btn {
+    width: 100%;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .lpb-plan-next > * {
     animation: lpb-panel-in 0.45s var(--ease-brand);
   }
 }
 
-/* ——— The difference ——— */
+/* ——— How a project runs ———
+   Three points, each its icon, its title and a sentence; on a phone the icon, the title and a short
+   line, centred. */
+.lpb-point-icon {
+  display: block;
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-bottom: 0.875rem;
+}
+
 .lpb-points {
   display: grid;
   margin-top: clamp(2.5rem, 5vw, 3.5rem);
@@ -334,11 +548,20 @@
 
 @media (max-width: 47.99rem) {
   .lpb-points {
-    margin-top: 2.5rem;
+    margin-top: 2rem;
   }
 
   .lpb-points > li {
-    padding-block: 1.25rem;
+    display: grid;
+    justify-items: center;
+    padding-block: 1.5rem;
+    text-align: center;
+  }
+
+  .lpb-points .lpb-point-icon {
+    width: 2rem;
+    height: 2rem;
+    margin-bottom: 0.75rem;
   }
 }
 
@@ -942,6 +1165,70 @@ html:has([data-site-header][data-hidden]) .lpb-tabs-bar {
   border-top: 1px solid rgb(243 243 243 / 0.14);
 }
 
+.lpb-work-points .lpb-point-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-bottom: 0.75rem;
+  color: rgb(243 243 243 / 0.85);
+}
+
+/* A phone (15 Dec 2026): the project's name and place centred, a one-line standfirst, and the three
+   points as tiles: an icon over each title, the sentences left for a wider screen. */
+@media (max-width: 47.99rem) {
+  .lpb-panel-title,
+  .lpb-panel-meta {
+    text-align: center;
+  }
+
+  .lpb-panel-tagline {
+    max-width: 22rem;
+    margin-inline: auto;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .lpb-work-points {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid rgb(243 243 243 / 0.14);
+  }
+
+  .lpb-work-points > li {
+    display: grid;
+    align-content: start;
+    justify-items: center;
+    padding-top: 0;
+    border-top: 0;
+    font-size: 0.9375rem;
+    line-height: 1.35;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .lpb-work-points .lpb-point-icon {
+    width: 1.875rem;
+    height: 1.875rem;
+    margin-bottom: 0.625rem;
+  }
+
+  /* The project's end: the form's button the full width, the next project centred under it. */
+  .lpb-panel-end {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+
+  .lpb-panel-end > .btn {
+    width: 100%;
+  }
+
+  .lpb-next {
+    justify-items: center;
+    text-align: center;
+  }
+}
+
 /* Each project's end: the form, and the next project, which reads as a door onwards: its name large,
    where it stands under it. Side by side on a wide screen, the next project at the right. */
 .lpb-panel-end {
@@ -1031,7 +1318,56 @@ html:has([data-site-header][data-hidden]) .lpb-tabs-bar {
   background: var(--color-kapur-deep);
 }
 
+@media (max-width: 47.99rem) {
+  /* The points' last rule closes the section above; the six steps are a wider screen's. */
+  .lpb-founders {
+    margin-top: 2.75rem;
+    padding-top: 0;
+    border-top: 0;
+    text-align: center;
+  }
+
+  .lpb-founder-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .lpb-founder-list > li {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 0.875rem;
+  }
+}
+
 /* ——— Questions: just before the form ——— */
 .lpb-questions-y {
   padding-block: clamp(3.5rem, 9vw, 6.5rem);
+}
+
+/* ——— A phone: headings centred ———
+   (15 Dec 2026, the client's brief: a phone's layout of its own, not the wide one shrunk.) Each
+   section's heading and the line under it centred, with the buttons that close a section; the
+   answers in Before you enquire and the form's fields stay ranged left, where they are read and
+   filled in. */
+@media (max-width: 47.99rem) {
+  .lpb-head,
+  .lpb-head-line {
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .lpb-how-action,
+  .lpb-wa-alt {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}
+
+@media (max-width: 29.99rem) {
+  .lpb-how-action > .btn,
+  .lpb-wa-alt > .btn {
+    width: 100%;
+  }
 }

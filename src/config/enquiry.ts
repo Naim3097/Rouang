@@ -38,9 +38,11 @@ export type Category = (typeof categories)[number]["value"];
  */
 
 /** "What are you planning?" A landing page's own scope options, stored as the project type. */
-export const leadProjectTypes = ["Full home renovation", "Renovation and interior works", "New build", "Not sure yet"] as const;
+// "Restaurant or commercial space" (15 Dec 2026): the landing page speaks to businesses too, as the
+// main site does ("Restaurants and commercial spaces").
+export const leadProjectTypes = ["Full home renovation", "Renovation and interior works", "New build", "Restaurant or commercial space", "Not sure yet"] as const;
 
-export const propertyTypes = ["Terrace or link house", "Semi-detached", "Bungalow", "Condominium or apartment", "Other"] as const;
+export const propertyTypes = ["Terrace or link house", "Semi-detached", "Bungalow", "Condominium or apartment", "Shop lot or commercial unit", "Other"] as const;
 
 /**
  * The agency's budget bands (strategy, December 2026). RM200,000 and above is the ideal project

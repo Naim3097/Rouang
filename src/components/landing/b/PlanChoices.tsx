@@ -4,6 +4,7 @@ import { useId, useState, useSyncExternalStore } from "react";
 import { ButtonLink } from "@/components/ui/Button";
 import { trackLanding } from "@/lib/landing/events";
 import { ENQUIRY_ANCHOR } from "@/lib/landing/routes";
+import { Icon, type IconName } from "./Icons";
 import { choosePlan, getPlan, getSent, getServerPlan, heroPlanAnchor, startOnce, subscribePlan } from "./plan";
 
 const subscribeNever = () => () => {};
@@ -26,17 +27,18 @@ export function answerPlan(value: string, variant: string, glide: boolean) {
 }
 
 /**
- * The form's first question, straight after the hero (December 2026): four large answers, each with
- * a line on what it covers, two by two from a tablet up. A tap marks the answer (aria-pressed) and
+ * The form's first question, straight after the hero (December 2026): five answers, each with an
+ * icon and a line on what it covers (on a phone, tiles of the icon and the name, two by two). A tap marks the answer (aria-pressed) and
  * keeps it as the form's first; under the four, in a polite live region, two ways on: the next
  * question now, or the work first, which opens at the project nearest the answer (WorkTabs).
  *
  * Before the page's script has run (or without it) the four are plain links into the form, each to
- * its own fragment (#plan-0 to #plan-3), so a tap still lands there and the form takes it up.
+ * its own fragment (#plan-0 to #plan-4), so a tap still lands there and the form takes it up.
  */
 export function PlanChoices({
   options,
   notes,
+  icons,
   kept,
   next,
   explore,
@@ -46,6 +48,7 @@ export function PlanChoices({
 }: {
   options: readonly string[];
   notes: Record<string, string>;
+  icons: Record<string, IconName>;
   kept: string;
   next: string;
   explore: string;
@@ -74,6 +77,7 @@ export function PlanChoices({
         {options.map((o, i) =>
           enhanced ? (
             <button key={o} type="button" aria-pressed={chosen === o} aria-describedby={`${id}-${i}`} className="lpb-plan-choice" onClick={() => pick(o)}>
+              {icons[o] ? <Icon name={icons[o]} className="lpb-plan-icon" /> : null}
               <span className="lpb-plan-ring" aria-hidden="true" />
               <span className="lpb-plan-name">{o}</span>
               <span id={`${id}-${i}`} className="lpb-plan-note">
@@ -82,6 +86,7 @@ export function PlanChoices({
             </button>
           ) : (
             <a key={o} href={`#${heroPlanAnchor(i)}`} className="lpb-plan-choice">
+              {icons[o] ? <Icon name={icons[o]} className="lpb-plan-icon" /> : null}
               <span className="lpb-plan-ring" aria-hidden="true" />
               <span className="lpb-plan-name">{o}</span>
               <span className="lpb-plan-note">{notes[o]}</span>

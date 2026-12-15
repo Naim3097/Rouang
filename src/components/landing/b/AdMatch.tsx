@@ -4,13 +4,12 @@ import { useSearchParams } from "next/navigation";
 import type { MatchedLine } from "@/config/landing-b";
 
 /**
- * The hero's line under its title, matched to the ad group in the final URL (?ag=…): the service the
- * ad named (config/landing-b.ts, matched()). The page itself stays static: only this line reads the
- * address, in the browser, inside its own Suspense boundary (AdMatchFallback below is what the server
- * renders).
+ * The hero's first sector, matched to the ad group in the final URL (?ag=…): the service the ad
+ * named (config/landing-b.ts, matched()). The page itself stays static: only this reads the address,
+ * in the browser, inside its own Suspense boundary (AdMatchFallback below is what the server renders).
  *
- * Nothing moves when the line changes: every variant is set in the same grid cell, the others
- * hidden, so the line always takes the height of the longest one.
+ * Every variant is set in the same grid cell, the others hidden; in the hero's sectors the hidden
+ * ones also take no room (landing-b.css), so the icon stays beside the words shown.
  */
 export function AdMatch({ copy }: { copy: MatchedLine }) {
   const ag = useSearchParams().get("ag");
