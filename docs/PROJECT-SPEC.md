@@ -75,7 +75,7 @@ renders are always labelled.
 
 Next.js 16 with Cache Components and `ensureStatic = "navigation"` on every content route, so every
 page is fully prerendered. Content in Markdown, validated with zod. Supabase for enquiries only
-(RLS on, no public policies). Vercel hosting. GA4 behind consent. No CMS: the content model is
+(RLS on, no public policies). Vercel hosting. GA4 with a notice and an opt-out (asked first in Europe). No CMS: the content model is
 structured, and the README documents editing. A headless CMS (for example Keystatic, which keeps
 the same files) can be added later without changing page templates.
 

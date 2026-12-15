@@ -1,14 +1,28 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import Script from "next/script";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { CONSENT_KEY } from "@/lib/analytics";
+import { asksFirst, CONSENT_KEY } from "@/lib/analytics";
 import { ADS_CONSENT_KEY, GOOGLE_ADS } from "@/lib/landing/ads";
 
 type Choice = "granted" | "denied" | null;
 
 const CHANGED = "rouang:consent-changed";
+const NOTICE_KEY = "rouang-analytics-notice";
+const subscribeNever = () => () => {};
+
+/** Whether this browser has had the notice before; from now on it has. */
+function noticeSeen() {
+  try {
+    if (window.localStorage.getItem(NOTICE_KEY)) return true;
+    window.localStorage.setItem(NOTICE_KEY, "seen");
+  } catch {
+    /* storage unavailable: those visitors are asked, not told (asksFirst) */
+  }
+  return false;
+}
 // Used when storage is unavailable: the choice then lasts for this page view only.
 let memoryChoice: Choice = null;
 
@@ -43,7 +57,7 @@ function subscribe(onChange: () => void) {
 }
 
 /**
- * The Google tag, written only after the visitor has chosen to allow it. Consent Mode is declared
+ * The Google tag, written only where analytics is on for the visitor. Consent Mode is declared
  * first, every storage denied by default, then updated to what the visitor allowed, so nothing
  * advertising-related is ever granted by default.
  * - GA4 alone (measurementId): analytics storage only, no Google signals, no ad personalisation.
@@ -64,8 +78,9 @@ function bootScript(measurementId: string | null, adsId: string | null) {
 }
 
 /**
- * Google Analytics 4 and, once the agency supplies it, the Google Ads lead conversion: loaded only
- * after the visitor agrees: GA4 on the live deployment (lib/env.ts, ANALYTICS_ID), Ads in production
+ * Google Analytics 4 and, once the agency supplies it, the Google Ads lead conversion. GA4 runs from
+ * the first page, with a notice the visitor can answer "OK" or "Turn off", except where they have to
+ * be asked first (lib/analytics.ts, asksFirst()); Ads only ever runs once they allow it. GA4 on the live deployment (lib/env.ts, ANALYTICS_ID), Ads in production
  * only (app/layout.tsx). One property covers the main site and the landing pages. Renders nothing at all when neither
  * is configured. The footer's settings button reopens the choice via the `rouang:consent` event.
  *
@@ -73,7 +88,8 @@ function bootScript(measurementId: string | null, adsId: string | null) {
  * only", or "No thanks". Someone who had allowed analytics before Ads was switched on is asked once
  * more, and declining ads measurement then leaves their analytics choice as it was.
  *
- * The question waits until the visitor has scrolled a little: at the foot of the first screen it would
+ * The notice is shown once, until it is answered or the visitor moves on; a question is shown on each
+ * page until it is answered. Either waits until the visitor has scrolled a little: at the foot of the first screen it would
  * cover the landing page's main button, on phones and most laptops. Below the desktop width the floating
  * contact buttons stand above it while it is open (--consent-lift, read by ContactButton and StickyCta).
  */
@@ -82,22 +98,27 @@ export function Analytics({ measurementId, adsId = null }: { measurementId: stri
   const choice = useSyncExternalStore<Choice | "unknown">(subscribe, readChoice, () => "unknown");
   const adsChoice = useSyncExternalStore<Choice>(subscribe, readAdsChoice, () => null);
   const [reopened, setReopened] = useState(false);
-  const [due, setDue] = useState(false);
+  // Whether the visitor is asked before anything loads; until that is known, nothing does.
+  const asks = useSyncExternalStore(subscribeNever, asksFirst, () => true);
+  const pathname = usePathname();
+  const [shownOn, setShownOn] = useState<string | null>(null);
   const banner = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const check = () => {
       if (window.scrollY < window.innerHeight * 0.3) return;
-      setDue(true);
       window.removeEventListener("scroll", check);
+      if (!adsId && !asksFirst() && noticeSeen()) return;
+      setShownOn(pathname);
     };
     const frame = requestAnimationFrame(check);
     window.addEventListener("scroll", check, { passive: true });
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", check);
+      setShownOn(null);
     };
-  }, []);
+  }, [adsId, pathname]);
 
   useEffect(() => {
     const reopen = () => setReopened(true);
@@ -107,7 +128,10 @@ export function Analytics({ measurementId, adsId = null }: { measurementId: stri
 
   // Asked again, once, when ads measurement is new to someone who had allowed analytics only.
   const unanswered = choice === null || (!!adsId && choice === "granted" && adsChoice === null);
-  const open = (!!measurementId || !!adsId) && choice !== "unknown" && (reopened || (due && unanswered));
+  const open = (!!measurementId || !!adsId) && choice !== "unknown" && (reopened || (shownOn === pathname && unanswered));
+  // Told, not asked: analytics is already on.
+  const notice = !reopened && !asks && !adsId;
+  const allowed = choice === "granted" || (choice === null && !asks);
 
   useEffect(() => {
     const el = banner.current;
@@ -129,7 +153,7 @@ export function Analytics({ measurementId, adsId = null }: { measurementId: stri
 
   const decide = (analytics: Exclude<Choice, null>, allowAds: boolean) => {
     const adsNow = !!adsId && analytics === "granted" && allowAds;
-    const running = choice === "granted";
+    const running = allowed;
     const adsRunning = running && !!adsId && adsChoice === "granted";
     memoryChoice = analytics;
     memoryAds = adsId ? (adsNow ? "granted" : "denied") : null;
@@ -141,21 +165,28 @@ export function Analytics({ measurementId, adsId = null }: { measurementId: stri
       /* storage unavailable: the choice lasts for this page view only */
     }
     const withdrawAll = running && analytics === "denied";
+    const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
+    // Google's own switch for a property: while true, its tag sends nothing.
+    if (measurementId) (window as unknown as Record<string, boolean>)[`ga-disable-${measurementId}`] = analytics === "denied";
+    // Turned back on where the tag is still on the page from before.
+    if (!running && analytics === "granted") gtag?.("consent", "update", { analytics_storage: "granted" });
     if (withdrawAll || (adsRunning && !adsNow)) {
-      // Withdrawing consent: stop collection and clear the cookies it covered (the Ads conversion
-      // linker's _gcl*, and GA's _ga* when analytics goes too), then reload without them.
-      const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
+      // Withdrawing: stop collection and clear the cookies it covered (the Ads conversion linker's
+      // _gcl*, and GA's _ga* when analytics goes too).
       const adsDenied = { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" };
       gtag?.("consent", "update", withdrawAll ? { analytics_storage: "denied", ...adsDenied } : adsDenied);
-      if (withdrawAll && measurementId) (window as unknown as Record<string, boolean>)[`ga-disable-${measurementId}`] = true;
       document.cookie.split(";").forEach((c) => {
         const name = c.split("=")[0].trim();
         if (name.startsWith("_gcl") || (withdrawAll && name.startsWith("_ga"))) {
           document.cookie = `${name}=; Max-Age=0; path=/; domain=.${location.hostname.replace(/^www\./, "")}`;
         }
       });
-      window.location.reload();
-      return;
+      // With Ads the page reloads without its tag. Analytics alone has stopped already, and a reload
+      // would lose what the visitor has typed into a form.
+      if (adsRunning) {
+        window.location.reload();
+        return;
+      }
     }
     if (running && adsNow && !adsRunning) {
       // Ads measurement allowed on top of analytics already running: the tag was set up without the
@@ -169,7 +200,7 @@ export function Analytics({ measurementId, adsId = null }: { measurementId: stri
 
   return (
     <>
-      {choice === "granted" && tagId ? (
+      {allowed && tagId ? (
         <>
           <Script src={`https://www.googletagmanager.com/gtag/js?id=${tagId}`} strategy="afterInteractive" />
           <Script id="ga4" strategy="afterInteractive">
@@ -178,7 +209,28 @@ export function Analytics({ measurementId, adsId = null }: { measurementId: stri
         </>
       ) : null}
 
-      {open ? (
+      {open && notice ? (
+        <div
+          ref={banner}
+          role="region"
+          aria-label="Analytics notice"
+          className="fixed bottom-4 left-4 right-4 z-[60] flex flex-wrap items-center gap-x-5 gap-y-2.5 rounded-[1.25rem] bg-ink py-3 pl-5 pr-3 text-kapur shadow-[0_20px_60px_-20px_rgb(0_0_0/0.5)] ring-1 ring-kapur/25 sm:right-auto sm:max-w-[38rem] sm:flex-nowrap"
+          data-tone="dark"
+        >
+          <p className="t-meta text-kapur/85">
+            We use Google Analytics cookies to see which pages people find useful. No advertising.{" "}
+            <Link href="/privacy#analytics" className="whitespace-nowrap underline underline-offset-2">Privacy notice</Link>
+          </p>
+          <div className="flex shrink-0 gap-2">
+            <button type="button" onClick={() => decide("granted", false)} className="t-meta min-h-11 rounded-full bg-kapur px-5 text-ink">
+              OK
+            </button>
+            <button type="button" onClick={() => decide("denied", false)} className="t-meta min-h-11 rounded-full border border-kapur/40 px-5">
+              Turn off
+            </button>
+          </div>
+        </div>
+      ) : open ? (
         <div
           ref={banner}
           role="region"

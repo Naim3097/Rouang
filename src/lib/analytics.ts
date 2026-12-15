@@ -1,6 +1,6 @@
 /**
- * Conversion events. GA4 only receives them after the visitor has allowed analytics; before
- * that (or with no GA4 property configured) calls are dropped, never queued.
+ * Conversion events. GA4 only receives them while analytics is on for the visitor; otherwise (or
+ * with no GA4 property configured) calls are dropped, never queued.
  *
  * Mark these as key events in GA4: generate_lead, whatsapp_click, contact_click.
  */
@@ -14,11 +14,41 @@ export type AnalyticsEvent =
 
 type Gtag = (command: "event", name: string, params?: Record<string, unknown>) => void;
 
+/** The visitor's own choice, "granted" or "denied"; nothing until they make one. */
 export const CONSENT_KEY = "rouang-analytics-consent";
 
-export function hasAnalyticsConsent() {
+/** Time zones of the EEA, the UK and Switzerland (and the rest of Europe, where asking does no harm). */
+const EUROPE =
+  /^(Europe|Arctic)\/|^Atlantic\/(Azores|Canary|Faeroe|Faroe|Madeira|Reykjavik)$|^Asia\/(Nicosia|Famagusta)$|^Africa\/Ceuta$|^America\/(Cayenne|Guadeloupe|Marigot|Martinique)$|^Indian\/(Mayotte|Reunion)$/;
+
+let asks: boolean | null = null;
+
+/**
+ * Whether analytics waits for this visitor's permission. Since 15 Dec 2026 (the client's request) it
+ * runs from the first page, with a notice and a way to turn it off: Malaysia sets no rule on consent
+ * for cookies, and no advertising is involved. It still waits for:
+ * - visitors in Europe, as Google's EU user consent policy requires;
+ * - browsers that ask not to be tracked across sites (Global Privacy Control);
+ * - browsers with storage switched off, where "Turn off" could not be remembered.
+ */
+export function asksFirst(): boolean {
+  if (asks !== null) return asks;
   try {
-    return window.localStorage.getItem(CONSENT_KEY) === "granted";
+    window.localStorage.setItem("rouang-storage", "1");
+    window.localStorage.removeItem("rouang-storage");
+    const zone = Intl.DateTimeFormat().resolvedOptions().timeZone ?? "";
+    asks = EUROPE.test(zone) || (navigator as { globalPrivacyControl?: boolean }).globalPrivacyControl === true;
+  } catch {
+    asks = true;
+  }
+  return asks;
+}
+
+/** Whether analytics is on: the visitor's own choice, or without one, unless they must be asked first. */
+export function analyticsAllowed() {
+  try {
+    const choice = window.localStorage.getItem(CONSENT_KEY);
+    return choice === "granted" || (choice !== "denied" && !asksFirst());
   } catch {
     return false;
   }
@@ -27,6 +57,6 @@ export function hasAnalyticsConsent() {
 export function track(name: AnalyticsEvent, params: Record<string, string | number | boolean | undefined> = {}) {
   if (typeof window === "undefined") return;
   const gtag = (window as unknown as { gtag?: Gtag }).gtag;
-  if (!gtag || !hasAnalyticsConsent()) return;
+  if (!gtag || !analyticsAllowed()) return;
   gtag("event", name, params);
 }

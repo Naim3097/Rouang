@@ -319,9 +319,14 @@ current description of the business. It settled the following, which the site no
   screen. Moving it above the button would push the button off the first screen there. Confirm the
   placement is acceptable.
 - Supabase project, Resend account and verified sending domain, GA4 property (done 15 Dec 2026: one
-  property for the main site and the landing page, on the live domain only and after consent; in GA4,
+  property for the main site and the landing page, on the live domain only; in GA4,
   mark generate_lead, whatsapp_click and contact_click as key events, and leave Google signals and
-  user-provided data off, as the privacy notice says advertising features are), Search Console,
+  user-provided data off, as the privacy notice says advertising features are. **For the adviser:** since later that day it
+  runs from the first page with a notice and "Turn off", at the client's request, instead of waiting
+  for "Allow". The notice appears after a short scroll, so someone who leaves before that is counted
+  without having seen it. Malaysian practice guides say there is no specific rule on cookie consent or
+  opt-outs, but that the PDPA applies where tracking data is personal data. Visitors in Europe are still
+  asked first, as Google's policy requires. Please confirm), Search Console,
   Cloudflare Turnstile (both keys, or neither; required if enquiries go by email without Supabase),
   Vercel project and GitHub repository. Credentials are entered in
   Vercel, never in the code.

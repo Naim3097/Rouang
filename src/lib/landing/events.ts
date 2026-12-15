@@ -1,9 +1,9 @@
-import { hasAnalyticsConsent, track, type AnalyticsEvent } from "@/lib/analytics";
+import { analyticsAllowed, track, type AnalyticsEvent } from "@/lib/analytics";
 import { GOOGLE_ADS, hasAdsConsent } from "./ads";
 
 /**
  * The landing pages' events, through the site's own track() helper (lib/analytics.ts), so they
- * share its consent gate: nothing is sent before the visitor allows it, and nothing is queued.
+ * share its gate: nothing is sent while analytics is off for the visitor, and nothing is queued.
  *
  * - cta_click {location, variant}: a call to action leading to the enquiry form;
  * - enquiry_start {location, variant}: the first answer in the form;
@@ -37,7 +37,7 @@ type Gtag = (command: "event", name: string, params?: Record<string, unknown>) =
 export function reportAdsLead(transactionId?: string | null) {
   if (typeof window === "undefined" || !GOOGLE_ADS) return;
   const gtag = (window as unknown as { gtag?: Gtag }).gtag;
-  if (!gtag || !hasAnalyticsConsent() || !hasAdsConsent()) return;
+  if (!gtag || !analyticsAllowed() || !hasAdsConsent()) return;
   gtag("event", "conversion", {
     send_to: `${GOOGLE_ADS.id}/${GOOGLE_ADS.leadLabel}`,
     ...(transactionId ? { transaction_id: transactionId } : {}),
