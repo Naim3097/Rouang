@@ -22,7 +22,7 @@ export function LandingFooter() {
   const consent = IS_PRODUCTION && (GA_MEASUREMENT_ID || GOOGLE_ADS);
 
   return (
-    <footer data-tone="dark" data-sticky-hide className="lp-footer bg-ink text-kapur">
+    <footer data-tone="dark" data-sticky-hide data-float-hide className="lp-footer bg-ink text-kapur">
       <div className="page-x flex flex-col gap-8 py-12 sm:flex-row sm:items-end sm:justify-between sm:py-14">
         <div>
           <Link href="/" className="inline-block" aria-label="ROUANG, home">

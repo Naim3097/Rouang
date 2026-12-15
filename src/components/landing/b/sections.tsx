@@ -110,13 +110,28 @@ export function HeroB({ hero, trust }: { hero: HeroData | null; trust: string[] 
   }
 
   // The picture is the page's first paint and its LCP: loaded at once and first. Framed by
-  // landing-b.css: edge to edge behind the words on a wide screen, a band over the words on a phone,
-  // each with its own focus (the pavilion and its name always in frame).
-  const focus = { "--focus": heroB.picture.focus, "--focus-narrow": heroB.picture.focusNarrow } as CSSProperties;
+  // landing-b.css: edge to edge behind the words on a wide screen, its focus keeping the pavilion and
+  // its name in frame; a band over the words on a phone, the roof's ridge in the middle (heroB.picture).
+  const focus = {
+    "--focus": heroB.picture.focus,
+    "--ridge": heroB.picture.ridge,
+    "--ratio": hero.picture.width / hero.picture.height,
+  } as CSSProperties;
   return (
     <section data-tone="dark" aria-labelledby="lpb-title" className="lpb-hero">
       <div className="lpb-hero-picture" style={focus}>
-        <Image src={hero.picture.src} alt={hero.picture.alt} fill sizes="100vw" quality={85} loading="eager" fetchPriority="high" className="lpb-hero-media" />
+        {/* Sized and placed by landing-b.css rather than filled: on a phone it is set by the roof's ridge. */}
+        <Image
+          src={hero.picture.src}
+          alt={hero.picture.alt}
+          width={hero.picture.width}
+          height={hero.picture.height}
+          sizes="100vw"
+          quality={85}
+          loading="eager"
+          fetchPriority="high"
+          className="lpb-hero-media"
+        />
         <div className="lpb-scrim" aria-hidden="true" />
       </div>
       <div className="lpb-hero-body page-x">
@@ -404,9 +419,10 @@ export function EnquiryB({ variant }: { variant: LandingBVariant }) {
                 confirmed: beside the form on a wide screen, under it on a phone (WhatsApp below). */}
             {wa ? <WhatsApp href={wa} variant={variant} className="mt-8 max-lg:hidden" /> : null}
           </div>
-          {/* While any of the form is on screen the sticky bar steps aside, so it never covers a field;
-              over the section's heading it still shows, so a way to the form is always on screen. */}
-          <div data-sticky-hide className="col-span-12 lg:col-span-7 xl:col-span-6 xl:col-start-7">
+          {/* While any of the form is on screen the sticky bar and the WhatsApp logo step aside, so
+              they never cover a field; over the section's heading the bar still shows, so a way to the
+              form is always on screen. */}
+          <div data-sticky-hide data-float-hide className="col-span-12 lg:col-span-7 xl:col-span-6 xl:col-start-7">
             <StepForm
               variant={variant}
               copy={questionsCopy}

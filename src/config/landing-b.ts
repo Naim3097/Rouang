@@ -101,8 +101,12 @@ export const heroB = {
    * study's hero, cropped clear of a stepladder and a carton at its right edge. Edge to edge on a
    * wide screen, with the words over its darker left side; on a phone a band at the top, the
    * pavilion in it, and the words under it.
+   *
+   * ridge: where the roof's ridge, its peak, stands across the photo (0 to 1). On a phone and an
+   * upright tablet it is set exactly in the middle of the screen, whatever the screen's size (the
+   * client, 15 Dec 2026: "Make the roof as the pinpoint"; landing-b.css, .lpb-hero-media).
    */
-  picture: { project: "rembayung", photo: "rembayung-pavilion-hall-hero", focus: "62% 50%", focusNarrow: "54% 60%", kind: "restaurant" },
+  picture: { project: "rembayung", photo: "rembayung-pavilion-hall-hero", focus: "62% 50%", ridge: 0.625, kind: "restaurant" },
   action: "Discuss your project",
   secondary: "See our work",
   /** Without Rembayung: the promise as the title, on the green. "One company", as the profile has it; not "one team", which no source confirms. */

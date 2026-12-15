@@ -690,6 +690,16 @@ The order, each step earning the next:
     and the six steps are for wider screens.
   - The founders appear side by side, with name and role.
   - The questions and the form stay ranged left.
+- **Round 4, the same day:**
+  - The phone hero is set by Rembayung's roof: its ridge stands exactly in the middle of the screen
+    on every upright phone and tablet. Where the screen is too wide for the photo to allow that, the
+    photo is enlarged by a fifth at most.
+  - "What are you planning?" has no icons on phones: the answer's name alone, centred in its tile.
+  - A floating WhatsApp button: WhatsApp's logo in a black circle with a thin Milky White ring, in
+    the bottom-right corner, at every size. On phones it sits beside the "Discuss your project" bar.
+    It appears once the hero's buttons have scrolled away, and steps aside over the form and the
+    footer. It opens the chat with a greeting, and its click is counted as whatsapp_click
+    (location landing_google-b_float), never as a lead.
 - **The icons** are the page's own line drawings (components/landing/b/Icons.tsx), in the weight
   of the site's marks, always beside words that say the same.
 

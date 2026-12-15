@@ -7,6 +7,7 @@ import { EnquiryB, HeroB, HowB, PlanB, QuestionsB, WorkB, type FounderCard, type
 import { LANDING_AREAS, landingFactsConfirmed } from "@/config/landing";
 import { heroB, howB, LANDING_B_VARIANT, landingBMeta, trustLine, workB, type SlidePick } from "@/config/landing-b";
 import { studioImagery } from "@/config/media";
+import { whatsappHref } from "@/config/studio";
 import { founders } from "@/config/people";
 import { getProjects, projectImage, projectRole, publicImage, type Project } from "@/lib/content";
 import { IS_PRODUCTION } from "@/lib/env";
@@ -170,7 +171,11 @@ export default async function HomeRenovationLandingPage() {
       <HowB founders={founderCards} />
       <QuestionsB />
       <EnquiryB variant={LANDING_B_VARIANT} />
-      <StickyCta label={heroB.action} />
+      <StickyCta
+        label={heroB.action}
+        whatsapp={whatsappHref("Hello ROUANG, I'd like to discuss a project.")}
+        location={`landing_${LANDING_B_VARIANT}_float`}
+      />
     </>
   );
 }

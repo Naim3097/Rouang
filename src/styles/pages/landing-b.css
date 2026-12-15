@@ -28,15 +28,33 @@
    through. */
 .lpb-hero-picture {
   position: relative;
+  /* Its own size is what the picture inside is framed against (cqw, cqh below). */
+  container-type: size;
   height: var(--band);
   overflow: hidden;
   -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 50%, rgb(0 0 0 / 0.6) 72%, rgb(0 0 0 / 0.18) 88%, transparent 100%);
   mask-image: linear-gradient(to bottom, #000 0, #000 50%, rgb(0 0 0 / 0.6) 72%, rgb(0 0 0 / 0.18) 88%, transparent 100%);
 }
 
+/* The roof's ridge exactly in the middle, on every phone (15 Dec 2026, the client: "Make the roof as
+   the pinpoint"). The photo fills the band at the width its height gives it, from its proportions
+   (--ratio), and is moved left until its ridge (--ridge, across the photo) meets the band's middle.
+   Where the band is too wide for that (a short phone, an upright tablet) the photo is enlarged just
+   enough for the ridge to reach the middle without its edge coming into view, by a fifth at most;
+   past that (a phone held sideways) the ridge comes as near the middle as the photo allows. */
 .lpb-hero-media {
-  object-fit: cover;
-  object-position: var(--focus-narrow, 50% 50%);
+  --ridge-x: var(--ridge, 0.5);
+  --img-w: max(
+    100cqw,
+    100cqh * var(--ratio, 1.424),
+    min(max(50cqw / (1 - var(--ridge-x)), 50cqw / var(--ridge-x)), 120cqh * var(--ratio, 1.424))
+  );
+  position: absolute;
+  top: calc((100cqh - var(--img-w) / var(--ratio, 1.424)) * 0.4);
+  left: clamp(100cqw - var(--img-w), 50cqw - var(--ridge-x) * var(--img-w), 0px);
+  width: var(--img-w);
+  max-width: none;
+  height: calc(var(--img-w) / var(--ratio, 1.424));
 }
 
 /* The picture settles as the page opens (a phone and an upright tablet; still with reduced motion). */
@@ -256,6 +274,10 @@
   }
 
   .lpb-hero-media {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
     object-position: var(--focus, 50% 50%);
     animation: none;
   }
@@ -396,22 +418,24 @@
   margin-bottom: 0.875rem;
 }
 
-/* A phone: a tile, the icon over the name, centred; the ring in its corner. */
+/* A phone: no icons (15 Dec 2026, the client), the answer's name alone. */
+@media (max-width: 47.99rem) {
+  .lpb-plan-icon {
+    display: none;
+  }
+}
+
+/* A narrow phone: a tile, the name centred in it; the ring in its corner. */
 @media (max-width: 39.99rem) {
   .lpb-plan-choice {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas:
-      "icon"
-      "name";
+    grid-template-areas: "name";
     justify-items: center;
     align-content: center;
-    min-height: 7.5rem;
-    padding: 1.25rem 0.75rem;
+    min-height: 5.75rem;
+    padding: 1.375rem 0.875rem;
     text-align: center;
-  }
-
-  .lpb-plan-icon {
-    margin-bottom: 0.625rem;
+    text-wrap: balance;
   }
 
   .lpb-plan-choice .lpb-plan-ring {
@@ -429,11 +453,11 @@
   }
 
   .lpb-plan-grid .lpb-plan-name {
-    font-size: 1.0625rem;
+    font-size: 1rem;
     line-height: 1.3;
   }
 
-  /* Read out with the answer (aria-describedby), not shown: the tile says it with its icon. */
+  /* Read out with the answer (aria-describedby), not shown: on a phone the name says enough. */
   .lpb-plan-grid .lpb-plan-note {
     display: none;
   }
