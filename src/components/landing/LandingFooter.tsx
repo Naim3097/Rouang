@@ -4,7 +4,7 @@ import { Wordmark } from "@/components/brand/Brand";
 import { ConsentSettingsButton } from "@/components/layout/Analytics";
 import { legalNav } from "@/config/navigation";
 import { studio } from "@/config/studio";
-import { GA_MEASUREMENT_ID, IS_PRODUCTION } from "@/lib/env";
+import { ANALYTICS_ID, IS_PRODUCTION } from "@/lib/env";
 import { GOOGLE_ADS } from "@/lib/landing/ads";
 
 /**
@@ -19,7 +19,7 @@ export function LandingFooter() {
     studio.cidbRegistrationNo ? `CIDB registration no. ${studio.cidbRegistrationNo}` : null,
   ].filter((x): x is string => !!x);
   // The choice can be changed wherever a tag can actually load, so the button always does something.
-  const consent = IS_PRODUCTION && (GA_MEASUREMENT_ID || GOOGLE_ADS);
+  const consent = ANALYTICS_ID || (IS_PRODUCTION && GOOGLE_ADS);
 
   return (
     <footer data-tone="dark" data-sticky-hide data-float-hide className="lp-footer bg-ink text-kapur">

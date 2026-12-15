@@ -125,7 +125,7 @@ See [.env.example](.env.example) for the full list with notes. In Vercel, set th
 | `LEAD_SHEET_URL`, `LEAD_SHEET_SECRET` | Every form's enquiries and the presses on contact links, saved to one Google Sheet (server only; [docs/LEAD-SHEET.md](docs/LEAD-SHEET.md)) |
 | `RESEND_API_KEY`, `ENQUIRY_NOTIFY_TO`, `ENQUIRY_NOTIFY_FROM` | Email notification of new enquiries |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | Cloudflare Turnstile spam check. Set both or neither. Required when enquiries go by email only (no Supabase rate limit) |
-| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | GA4 (production only, after consent) |
+| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | GA4 (the live deployment only, after consent). Defaults to ROUANG's property in `src/lib/env.ts`; set it to nothing to switch analytics off |
 | `GOOGLE_SITE_VERIFICATION` | Search Console HTML-tag verification |
 
 Secrets are only read in server code (`server-only` modules). Nothing secret is prefixed `NEXT_PUBLIC_`.
@@ -148,9 +148,11 @@ each (hashed) IP to four enquiries per ten minutes. It works without JavaScript.
 
 ## Analytics and conversion tracking
 
-GA4 loads only in production, only when `NEXT_PUBLIC_GA_MEASUREMENT_ID` is set, and only after the
-visitor allows it (advertising features off). Events sent: `generate_lead` (enquiry stored),
-`whatsapp_click`, `contact_click` (phone or email), `cta_click`, `form_start`, `form_error`. Mark
+GA4 loads only on the deployment behind the live domain (also while `SITE_ENV=preview` keeps it out of
+search engines), never locally or on Vercel's preview deployments, and only after the visitor allows
+it (advertising features off). One property covers the main site and the landing page: compare them by
+page path. Page views come from GA4's own enhanced measurement. Events sent: `generate_lead` (enquiry stored),
+`whatsapp_click`, `contact_click` (phone or email), `cta_click`, `enquiry_start`, `form_error`. Mark
 `generate_lead`, `whatsapp_click` and `contact_click` as key events in GA4.
 
 ## Deploy to Vercel

@@ -10,7 +10,7 @@ import { choosePlan, getPlan, getSent, getServerPlan, heroPlanAnchor, startOnce,
 const subscribeNever = () => () => {};
 
 /**
- * An answer to "What are you planning?": the start of the form (form_start, once) and the form's
+ * An answer to "What are you planning?": the start of the form (enquiry_start, once) and the form's
  * first answer, handed over to it (plan.ts). With `glide` the form is brought on screen at its next
  * question; without, the answer is only kept. Also from a tap made before the page's script ran,
  * which the form picks up from the address (glide: the browser has already jumped there).
@@ -22,7 +22,7 @@ export function answerPlan(value: string, variant: string, glide: boolean) {
     document.querySelector(".lpb-card")?.scrollIntoView({ block: "start", behavior: reduced ? "auto" : "smooth" });
     return;
   }
-  if (startOnce()) trackLanding("form_start", { location: `landing_${variant}`, variant, entry: "plan" });
+  if (startOnce()) trackLanding("enquiry_start", { location: `landing_${variant}`, variant, entry: "plan" });
   choosePlan(value, glide);
 }
 

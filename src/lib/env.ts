@@ -47,6 +47,19 @@ if (IS_PRODUCTION && SITE_URL.startsWith("http://localhost")) {
   throw new Error("Production build without a site URL: set NEXT_PUBLIC_SITE_URL to the live domain.");
 }
 
-export const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || null;
+/**
+ * ROUANG's GA4 property, "Main website" (15 Dec 2026). Public by nature: it appears in the page. The
+ * variable replaces it, or switches analytics off when set to nothing. Checked here because it is
+ * written into the tag's inline script.
+ */
+const gaId = (process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ?? "G-4XRS4HKPP5").trim();
+
+/**
+ * The property to measure with, only on the deployment behind the live domain, even while
+ * SITE_ENV=preview keeps it out of search engines: ads and social links send people there before
+ * launch. Null on a laptop and on Vercel's preview deployments, so testing is never counted.
+ */
+export const ANALYTICS_ID =
+  (IS_PRODUCTION || process.env.VERCEL_ENV === "production") && /^G-[A-Z0-9]{6,14}$/.test(gaId) ? gaId : null;
 export const GOOGLE_SITE_VERIFICATION = process.env.GOOGLE_SITE_VERIFICATION || null;
 export const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || null;

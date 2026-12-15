@@ -9,7 +9,7 @@
  * a tap made before the script ran), no for the tap itself, which only keeps the answer.
  *
  * `n` counts the taps, so the form acts once per tap, even when the same answer is tapped twice.
- * `started` makes form_start fire once per page view, whichever of the two the visitor begins in.
+ * `started` makes enquiry_start fire once per page view, whichever of the two the visitor begins in.
  * `sent` is set once the server has stored the enquiry: the page then stops asking the visitor to
  * start (the sticky bar and the closing panel step away).
  */

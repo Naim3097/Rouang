@@ -129,7 +129,7 @@ export function EnquiryForm({
   const onFirstInput = () => {
     if (!started.current) {
       started.current = true;
-      track("form_start", { location });
+      track("enquiry_start", { location });
     }
   };
 

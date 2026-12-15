@@ -318,7 +318,10 @@ current description of the business. It settled the following, which the site no
   (and is tied to the form for screen readers); on the shortest phones it is just below the first
   screen. Moving it above the button would push the button off the first screen there. Confirm the
   placement is acceptable.
-- Supabase project, Resend account and verified sending domain, GA4 property, Search Console,
+- Supabase project, Resend account and verified sending domain, GA4 property (done 15 Dec 2026: one
+  property for the main site and the landing page, on the live domain only and after consent; in GA4,
+  mark generate_lead, whatsapp_click and contact_click as key events, and leave Google signals and
+  user-provided data off, as the privacy notice says advertising features are), Search Console,
   Cloudflare Turnstile (both keys, or neither; required if enquiries go by email without Supabase),
   Vercel project and GitHub repository. Credentials are entered in
   Vercel, never in the code.

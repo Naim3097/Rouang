@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Script from "next/script";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { CONSENT_KEY } from "@/lib/analytics";
 import { ADS_CONSENT_KEY, GOOGLE_ADS } from "@/lib/landing/ads";
 
@@ -65,18 +65,39 @@ function bootScript(measurementId: string | null, adsId: string | null) {
 
 /**
  * Google Analytics 4 and, once the agency supplies it, the Google Ads lead conversion: loaded only
- * after the visitor agrees, in production only (app/layout.tsx). Renders nothing at all when neither
+ * after the visitor agrees: GA4 on the live deployment (lib/env.ts, ANALYTICS_ID), Ads in production
+ * only (app/layout.tsx). One property covers the main site and the landing pages. Renders nothing at all when neither
  * is configured. The footer's settings button reopens the choice via the `rouang:consent` event.
  *
  * With Ads on, the two are separate choices: "Allow" (analytics and ads measurement), "Analytics
  * only", or "No thanks". Someone who had allowed analytics before Ads was switched on is asked once
  * more, and declining ads measurement then leaves their analytics choice as it was.
+ *
+ * The question waits until the visitor has scrolled a little: at the foot of the first screen it would
+ * cover the landing page's main button, on phones and most laptops. Below the desktop width the floating
+ * contact buttons stand above it while it is open (--consent-lift, read by ContactButton and StickyCta).
  */
 export function Analytics({ measurementId, adsId = null }: { measurementId: string | null; adsId?: string | null }) {
   // "unknown" on the server and during hydration, so the banner never flashes for people who chose.
   const choice = useSyncExternalStore<Choice | "unknown">(subscribe, readChoice, () => "unknown");
   const adsChoice = useSyncExternalStore<Choice>(subscribe, readAdsChoice, () => null);
   const [reopened, setReopened] = useState(false);
+  const [due, setDue] = useState(false);
+  const banner = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const check = () => {
+      if (window.scrollY < window.innerHeight * 0.3) return;
+      setDue(true);
+      window.removeEventListener("scroll", check);
+    };
+    const frame = requestAnimationFrame(check);
+    window.addEventListener("scroll", check, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", check);
+    };
+  }, []);
 
   useEffect(() => {
     const reopen = () => setReopened(true);
@@ -84,12 +105,27 @@ export function Analytics({ measurementId, adsId = null }: { measurementId: stri
     return () => window.removeEventListener("rouang:consent", reopen);
   }, []);
 
+  // Asked again, once, when ads measurement is new to someone who had allowed analytics only.
+  const unanswered = choice === null || (!!adsId && choice === "granted" && adsChoice === null);
+  const open = (!!measurementId || !!adsId) && choice !== "unknown" && (reopened || (due && unanswered));
+
+  useEffect(() => {
+    const el = banner.current;
+    if (!open || !el) return;
+    const root = document.documentElement.style;
+    const lift = () => root.setProperty("--consent-lift", `${Math.ceil(window.innerHeight - el.getBoundingClientRect().top)}px`);
+    const size = new ResizeObserver(lift);
+    size.observe(el);
+    return () => {
+      size.disconnect();
+      root.removeProperty("--consent-lift");
+    };
+  }, [open]);
+
   if (!measurementId && !adsId) return null;
   // The Ads tag only with consent given under the wording that names it.
   const ads = adsId && choice === "granted" && adsChoice === "granted" ? adsId : null;
   const tagId = measurementId ?? ads;
-  // Asked again, once, when ads measurement is new to someone who had allowed analytics only.
-  const open = choice === null || (reopened && choice !== "unknown") || (!!adsId && choice === "granted" && adsChoice === null);
 
   const decide = (analytics: Exclude<Choice, null>, allowAds: boolean) => {
     const adsNow = !!adsId && analytics === "granted" && allowAds;
@@ -144,9 +180,10 @@ export function Analytics({ measurementId, adsId = null }: { measurementId: stri
 
       {open ? (
         <div
+          ref={banner}
           role="region"
           aria-label={adsId ? "Cookie choice" : "Analytics choice"}
-          className="fixed bottom-4 left-4 right-4 z-[60] max-w-md rounded-[1.25rem] bg-ink p-5 text-kapur shadow-[0_20px_60px_-20px_rgb(0_0_0/0.5)] sm:right-auto"
+          className="fixed bottom-4 left-4 right-4 z-[60] max-w-md rounded-[1.25rem] bg-ink p-5 text-kapur shadow-[0_20px_60px_-20px_rgb(0_0_0/0.5)] ring-1 ring-kapur/25 sm:right-auto"
           data-tone="dark"
         >
           {adsId ? (

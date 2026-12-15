@@ -157,7 +157,8 @@ if (hasDb && !hasMail) warn("Enquiries", "no email notification: enquiries will 
 // The profile's phone number is the default since round 14 (confirmed for WhatsApp by the agency).
 if (!process.env.NEXT_PUBLIC_WHATSAPP_NUMBER && !hasDefault("NEXT_PUBLIC_WHATSAPP_NUMBER"))
   warn("Contact", "NEXT_PUBLIC_WHATSAPP_NUMBER is not set and studio.ts has no default (WhatsApp buttons are hidden without it)");
-want("NEXT_PUBLIC_GA_MEASUREMENT_ID", "Analytics", "no conversion tracking");
+// ROUANG's property is the default (src/lib/env.ts) since 15 Dec 2026; an empty value switches it off.
+if (process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim() === "") warn("Analytics", "NEXT_PUBLIC_GA_MEASUREMENT_ID is set to nothing: no conversion tracking");
 want("GOOGLE_SITE_VERIFICATION", "Search Console", "verify the domain in Search Console (or use DNS verification)");
 const turnstile = { secret: !!process.env.TURNSTILE_SECRET_KEY, site: !!process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY };
 if (turnstile.secret !== turnstile.site) {

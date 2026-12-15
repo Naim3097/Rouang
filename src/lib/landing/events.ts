@@ -6,7 +6,7 @@ import { GOOGLE_ADS, hasAdsConsent } from "./ads";
  * share its consent gate: nothing is sent before the visitor allows it, and nothing is queued.
  *
  * - cta_click {location, variant}: a call to action leading to the enquiry form;
- * - form_start {location, variant}: the first answer in the form;
+ * - enquiry_start {location, variant}: the first answer in the form;
  * - form_step {step, location, variant}: the form moved to a step;
  * - generate_lead {variant, budget_band, project_type}: only once the server confirms the enquiry
  *   was stored (or, without a database, that the notification was accepted); while the form sends

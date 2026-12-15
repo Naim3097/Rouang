@@ -9,7 +9,7 @@ export type AnalyticsEvent =
   | "whatsapp_click"
   | "contact_click" // tel: or mailto:
   | "cta_click" // primary calls to action that lead to the enquiry page
-  | "form_start"
+  | "enquiry_start" // not "form_start": GA4's enhanced measurement sends that itself, for every form
   | "form_error";
 
 type Gtag = (command: "event", name: string, params?: Record<string, unknown>) => void;

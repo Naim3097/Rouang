@@ -87,7 +87,7 @@ export function ContactButton({ whatsapp }: { whatsapp: string | null }) {
       data-action-bar
       aria-label="Contact ROUANG"
       // With reduced motion it fades in and out where it stands instead of sliding up.
-      className={`fixed bottom-3 right-3 z-40 transition-[translate,opacity] duration-500 ease-[var(--ease-brand)] motion-reduce:translate-y-0 motion-reduce:transition-opacity lg:bottom-6 lg:right-6 ${
+      className={`fixed bottom-[calc(0.75rem+var(--consent-lift,0px))] right-3 z-40 transition-[translate,opacity] duration-500 ease-[var(--ease-brand)] motion-reduce:translate-y-0 motion-reduce:transition-opacity lg:bottom-6 lg:right-6 ${
         visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-[130%] opacity-0"
       }`}
       aria-hidden={!visible}

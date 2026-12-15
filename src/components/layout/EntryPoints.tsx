@@ -54,7 +54,9 @@ function withCode(href: string, id: string) {
  *
  * One listener for every such link, so none can be missed. It runs after the links' own handlers: a
  * link that only looks like one of these and opens WhatsApp itself (the landing form's, whose lead
- * is already recorded) has cancelled its click by then, and is left alone.
+ * is already recorded) has cancelled its click by then, and is left alone. It sits on the window, so
+ * it also runs after Google Analytics' own listener, which reports the link's address: the code is in
+ * the address only for the press itself, so Google is never given what matches a visit to a row.
  */
 export function EntryPoints({ record }: { record: boolean }) {
   useEffect(() => {
@@ -71,7 +73,14 @@ export function EntryPoints({ record }: { record: boolean }) {
 
       const clicks = read();
       const click = clicks[kind] ?? { id: newCode(kind), sent: false };
-      if (kind === "WA") link.href = withCode(link.href, click.id);
+      if (kind === "WA") {
+        const plain = link.href;
+        link.href = withCode(plain, click.id);
+        // Once the press has been followed.
+        window.setTimeout(() => {
+          link.href = plain;
+        }, 0);
+      }
       if (click.sent) return;
       // Marked at once, so a double press posts once; unmarked if it did not arrive.
       write({ ...clicks, [kind]: { ...click, sent: true } });
@@ -89,8 +98,8 @@ export function EntryPoints({ record }: { record: boolean }) {
         }),
       }).then((res) => (res.ok ? undefined : failed()), failed);
     };
-    document.addEventListener("click", onClick);
-    return () => document.removeEventListener("click", onClick);
+    window.addEventListener("click", onClick);
+    return () => window.removeEventListener("click", onClick);
   }, [record]);
 
   return null;

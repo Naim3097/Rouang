@@ -87,7 +87,7 @@ export function StickyCta({ label, whatsapp, location }: { label: string; whatsa
   return (
     <div
       data-sticky-cta
-      className="lp-sticky pointer-events-none fixed inset-x-0 bottom-0 z-40 flex items-end gap-2.5 px-[var(--page-gutter)]"
+      className="lp-sticky pointer-events-none fixed inset-x-0 bottom-[var(--consent-lift,0px)] z-40 flex lg:bottom-0 items-end gap-2.5 px-[var(--page-gutter)]"
     >
       {/* On a tablet the bar is centred on the screen: as wide a space on its left as the logo takes on its right. */}
       {whatsapp ? <span aria-hidden="true" className="hidden size-[3.375rem] shrink-0 sm:block lg:hidden" /> : null}

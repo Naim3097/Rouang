@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Wordmark } from "@/components/brand/Brand";
 import { legalNav } from "@/config/navigation";
 import { addressLines, studio, telHref, whatsappHref } from "@/config/studio";
-import { GA_MEASUREMENT_ID, IS_PRODUCTION } from "@/lib/env";
+import { ANALYTICS_ID } from "@/lib/env";
 import type { NavItem } from "@/lib/nav";
 import { ConsentSettingsButton } from "./Analytics";
 import { ContactLink } from "./ContactLink";
@@ -136,7 +136,7 @@ export function SiteFooter({ nav }: { nav: NavItem[] }) {
               </li>
             ))}
             {/* Only where analytics can actually load, so the button always does something. */}
-            {IS_PRODUCTION && GA_MEASUREMENT_ID ? (
+            {ANALYTICS_ID ? (
               <li>
                 <ConsentSettingsButton className="transition-colors duration-300 hover:text-kapur" />
               </li>
