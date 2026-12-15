@@ -23,6 +23,8 @@ current description of the business. It settled the following, which the site no
 - **Process.** Six steps (p.5): Initial Discussion, Paid Design Engagement, Design Development,
   Project Proposal & Quotation, Construction, Handover. The one-line description of each step was
   written by the agency from the profile's overall description: please check the wording.
+  The first discussion is free (confirmed to the agency, 15 Dec 2026); the ads and the landing page
+  say so. Still to confirm: whether it can include a site visit. The page does not say either way.
 - **Business details** (p.9). Registered name ROUANG GLOBAL; SSM SA0626323-U; CIDB
   0120250108-SL148929; email hi.rouang@gmail.com; phone +6012-347 7170; office No. 52-1, Jalan
   Aman Sinaria 4, Bandar Tropicana, 42500 Telok Panglima Garang, Selangor; Instagram

@@ -420,7 +420,7 @@ export function StepForm({
           <span className="block">Thank you.</span> Your enquiry is with ROUANG.
         </h3>
         <p className="mt-4 max-w-[34rem] text-ink-soft">
-          We&rsquo;ll reply using the details you gave, to arrange a first conversation about your home.
+          We&rsquo;ll reply using the details you gave, to arrange your free first discussion.
         </p>
         {state.summary ? (
           <p className="t-caption mt-6 text-ink-muted lpb-balance">

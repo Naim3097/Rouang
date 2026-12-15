@@ -8,6 +8,10 @@
  * company through to handover.
  * Every event and lead is tagged with the page (LANDING_B_VARIANT).
  *
+ * The first discussion is free (confirmed 15 Dec 2026, docs/CONFIRMATIONS.md) and the ads offer it,
+ * so the page says so on arrival and again at the form. Always "free first discussion", never a free
+ * design or quotation: the design stage is paid, and the two are said together.
+ *
  * The rules: nothing here claims a CIDB grade, years in business, structural works, warranties,
  * durations, prices or awards, nor a fixed price or "no surprises"; nothing calls ROUANG or its
  * people interior designers or architects; renders are always "Design proposal". A line that
@@ -122,13 +126,13 @@ export const heroB = {
  * ("more than 13 years of experience in architectural design, project coordination and construction
  * delivery"), shortened without dropping its construction half, never "architect" (a protected
  * title) and not "architectural design", which on a sales page would read as a service ROUANG
- * offers; and the paid design stage (process step 2, after the first discussion).
+ * offers; and what the first two steps cost: the first discussion nothing, the design stage a fee.
  */
 export function trustLine(): string[] {
   return [
     studio.cidbRegistrationNo ? "CIDB-registered contractor" : null,
     founders.some((f) => f.name === "Zhafiri Zainol") ? "Co-founder with 13+ years in design, project coordination and construction" : null,
-    "A paid design stage before the quotation",
+    "A free first discussion, then a paid design stage",
   ].filter((x): x is string => !!x);
 }
 
@@ -357,7 +361,7 @@ export const howB = {
 export const enquiryB = {
   lead: "Tell us about your project.",
   follow: "Six quick questions.",
-  intro: "We’ll reply to arrange a first conversation.",
+  intro: "We’ll reply to arrange your free first discussion.",
   /**
    * How the form sends. "whatsapp" (December 2026, the client's instruction, for now): the last
    * button opens WhatsApp with every answer written into the message, to the studio's number
@@ -393,7 +397,7 @@ export const enquiryB = {
     },
     done: {
       title: "Your message is ready in WhatsApp.",
-      body: "Press send in WhatsApp and we’ll reply there to arrange a first conversation. If WhatsApp did not open, open it here.",
+      body: "Press send in WhatsApp and we’ll reply there to arrange your free first discussion. If WhatsApp did not open, open it here.",
       again: "Open WhatsApp",
       edit: "Change my answers",
     },
@@ -413,7 +417,7 @@ export const questionsCopy = {
   contact: {
     legend: "How can we reach you?",
     /** Said once more just before sending (process step 2), so no one enquires expecting a free design. */
-    note: "Good to know: our design stage is a paid engagement, agreed with you before any design work starts.",
+    note: "The first discussion is free. Our design stage is paid, and agreed with you before any design work starts.",
   },
 } as const;
 export type QuestionsCopy = typeof questionsCopy;
@@ -434,7 +438,7 @@ export const faqB = {
     },
     {
       q: "Is the design stage paid?",
-      a: "Yes. After a first discussion, you appoint ROUANG for a paid design engagement, agreed before any design work starts.",
+      a: "Yes, but the first discussion is free. If you’d like to go ahead, you appoint ROUANG for a paid design engagement, agreed before any design work starts.",
       confirmed: true,
     },
     {
