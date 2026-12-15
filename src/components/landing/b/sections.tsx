@@ -12,6 +12,7 @@ import { processSteps } from "@/config/process";
 import { studio, telHref, whatsappHref } from "@/config/studio";
 import type { Project } from "@/lib/content";
 import type { Image as ImageData } from "@/lib/content/schema";
+import { leadSheetConfigured } from "@/lib/enquiry/sheet";
 import { TURNSTILE_SITE_KEY } from "@/lib/env";
 import { ENQUIRY_ANCHOR } from "@/lib/landing/routes";
 import { AdMatch, AdMatchFallback } from "./AdMatch";
@@ -401,7 +402,12 @@ export function EnquiryB({ variant }: { variant: LandingBVariant }) {
   const wa = whatsappHref("Hello ROUANG, I'd like to discuss a project.");
   // The form's own send, by WhatsApp for now (enquiryB.sendBy), to the same number.
   const waBase = enquiryB.sendBy === "whatsapp" ? whatsappHref() : null;
-  const waSend = waBase ? { href: waBase, copy: { ...enquiryB.whatsappSend, labels: { ...enquiryB.whatsappSend.labels } } } : null;
+  // Where ROUANG's lead sheet is connected the answers go there too, and the line under the button says so.
+  const record = leadSheetConfigured();
+  const { privacy, privacyRecorded, ...sendCopy } = enquiryB.whatsappSend;
+  const waSend = waBase
+    ? { href: waBase, record, copy: { ...sendCopy, labels: { ...sendCopy.labels }, privacy: record ? privacyRecorded : privacy } }
+    : null;
   return (
     <section id={ENQUIRY_ANCHOR} data-tone="light" className="bg-kapur-deep text-ink" aria-labelledby="lpb-enquiry-title">
       {/* Where the four answers lead before the page's script has run (PlanChoices): the browser

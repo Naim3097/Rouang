@@ -361,8 +361,9 @@ export const enquiryB = {
   /**
    * How the form sends. "whatsapp" (December 2026, the client's instruction, for now): the last
    * button opens WhatsApp with every answer written into the message, to the studio's number
-   * (studio.ts); nothing is stored on the server. "server": the enquiry is stored and notified
-   * (lib/enquiry/action.ts). Without a WhatsApp number the form falls back to the server.
+   * (studio.ts), and, where ROUANG's lead sheet is connected (lib/enquiry/sheet.ts), adds the same
+   * answers to it. "server": the enquiry is stored and notified (lib/enquiry/action.ts). Without a
+   * WhatsApp number the form falls back to the server.
    */
   sendBy: "whatsapp" as "whatsapp" | "server",
   /** The form's WhatsApp hand-off (StepForm, WhatsAppSend). */
@@ -380,13 +381,19 @@ export const enquiryB = {
       email: "Email",
       details: "Notes",
     },
+    /** Under the button while no lead sheet is connected: the answers go nowhere but WhatsApp. */
     privacy: {
       en: "Your answers open in WhatsApp as a message to ROUANG. Nothing is sent until you press send there.",
       ms: "Jawapan anda dibuka dalam WhatsApp sebagai mesej kepada ROUANG. Tiada apa-apa dihantar sehingga anda menekan butang hantar di sana.",
     },
+    /** Under the button once it is (docs/LEAD-SHEET.md): pressing it also records the answers. */
+    privacyRecorded: {
+      en: "When you press the button, your answers are saved in ROUANG’s enquiry records and open in WhatsApp as a message to us.",
+      ms: "Apabila anda menekan butang ini, jawapan anda disimpan dalam rekod pertanyaan ROUANG dan dibuka dalam WhatsApp sebagai mesej kepada kami.",
+    },
     done: {
       title: "Your message is ready in WhatsApp.",
-      body: "Press send in WhatsApp and it reaches ROUANG. We’ll reply there to arrange a first conversation. If WhatsApp did not open, open it here.",
+      body: "Press send in WhatsApp and we’ll reply there to arrange a first conversation. If WhatsApp did not open, open it here.",
       again: "Open WhatsApp",
       edit: "Change my answers",
     },

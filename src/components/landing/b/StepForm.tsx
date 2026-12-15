@@ -50,6 +50,8 @@ const MESSAGE_FIELDS: Field[] = ["projectType", "budget", "timeline", "propertyT
 export type WhatsAppSend = {
   /** wa.me and the studio's number, without a message (config/studio.ts, whatsappHref()). */
   href: string;
+  /** The answers also go to ROUANG's lead sheet as WhatsApp opens (lib/enquiry/sheet.ts); `copy.privacy` then says so. */
+  record: boolean;
   copy: {
     action: string;
     greeting: string;
@@ -63,6 +65,30 @@ export type WhatsAppSend = {
 function whatsappMessage(answers: Answers, copy: WhatsAppSend["copy"]) {
   const lines = MESSAGE_FIELDS.filter((f) => answers[f].trim()).map((f) => `${copy.labels[f]}: ${answers[f].trim()}`);
   return [copy.greeting, "", ...lines].join("\n");
+}
+
+/** One page view's lead, in the sheet: the id Ads is given where there is one, else one of our own. */
+function newLeadId() {
+  return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12).padEnd(10, "0")}`;
+}
+
+/**
+ * A lead to app/api/lead-sheet, in the background; true once it is recorded. `keepalive` lets it
+ * finish where WhatsApp opens in this tab, or over the browser. `startedAt` is when the form was
+ * ready: the time taken is measured here, by one clock, as the visitor's and the server's may differ.
+ */
+async function postLead(lead: Record<string, string>, startedAt: number) {
+  try {
+    const res = await fetch("/api/lead-sheet", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      keepalive: true,
+      body: JSON.stringify({ ...lead, elapsed_ms: Date.now() - startedAt }),
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
 }
 
 /** The first question from `from` on that is not answered yet; the current one if all are. */
@@ -92,10 +118,15 @@ function firstOpen(answers: Answers, from: number, fallback: number) {
  * question's button (or Enter) opens WhatsApp with every answer written into the message, in a new
  * tab (the app, on a phone), once every answer passes the same checks. The button's link points at
  * the number alone and the message is added only as it opens, so the answers (a name, a phone
- * number) never sit in a link that analytics records as an outbound click. Nothing reaches ROUANG
- * until the visitor presses send in WhatsApp, which the page cannot see: the hand-off itself is
- * reported as generate_lead (method "whatsapp") and as the Ads conversion, once per page view. The
- * card then says the message is ready, with a way to open it again and a way back to the answers.
+ * number) never sit in a link that analytics records as an outbound click. Whether the visitor then
+ * presses send in WhatsApp the page cannot see: the hand-off itself is reported as generate_lead
+ * (method "whatsapp") and as the Ads conversion, once per page view. The card then says the message
+ * is ready, with a way to open it again and a way back to the answers.
+ *
+ * Where ROUANG's lead sheet is connected (`whatsapp.record`; lib/enquiry/sheet.ts), the same press
+ * also posts the answers to app/api/lead-sheet in the background, so a visitor who never presses send
+ * in WhatsApp is still on record. It holds nothing up and shows nothing: WhatsApp opens whatever
+ * happens to it. Where it is not connected, nothing reaches ROUANG until the visitor sends.
  *
  * Otherwise (`whatsapp` null) the server: the action's spam traps, Turnstile and attribution, the
  * offline-safe send (LeadFormParts.tsx, send()), and generate_lead and the Ads conversion reported
@@ -153,6 +184,9 @@ export function StepForm({
   const [handedOff, setHandedOff] = useState(false);
   const handedRef = useRef<HTMLHeadingElement>(null);
   const leadKey = useRef<string | null>(null);
+  // The lead sheet: this page view's row, and the answers it already has.
+  const sheetId = useRef<string | null>(null);
+  const recorded = useRef<string | null>(null);
 
   // "What are you planning?" answered the first question: keep the answer and open at the next open
   // question, brought on screen only when the visitor asked to go on (plan.glide); a tap alone keeps
@@ -472,11 +506,33 @@ export function StepForm({
     return true;
   };
 
+  /** The answers to ROUANG's lead sheet: the same answers once, and changed ones to the same row. */
+  const recordLead = (form: HTMLFormElement) => {
+    if (!whatsapp?.record) return;
+    const given = JSON.stringify(answers);
+    if (recorded.current === given) return;
+    recorded.current = given;
+    sheetId.current ??= leadKey.current && leadKey.current !== "reported" ? leadKey.current : newLeadId();
+    const trap = form.elements.namedItem("company_website");
+    const lead = {
+      ...answers,
+      id: sheetId.current,
+      variant,
+      sourcePath,
+      attribution: attributionField(),
+      company_website: trap instanceof HTMLInputElement ? trap.value : "",
+    };
+    void postLead(lead, Number(timingRef.current?.value || 0)).then((ok) => {
+      // Not recorded: the same answers may be tried again, if the visitor presses the button again.
+      if (!ok && recorded.current === given) recorded.current = null;
+    });
+  };
+
   /**
    * The hand-off to WhatsApp, from its button or Enter: only once every answer passes, reported once
    * per page view. WhatsApp opens in the same click or key press, so the browser allows the new tab.
    */
-  const handOff = () => {
+  const handOff = (form: HTMLFormElement) => {
     if (!allValid()) return;
     if (!leadKey.current) {
       // A random id per hand-off, so Ads counts a repeat once; none where the browser has no randomUUID.
@@ -485,6 +541,7 @@ export function StepForm({
       trackLanding("generate_lead", { variant, budget_band: answers.budget, project_type: answers.projectType, method: "whatsapp" });
       reportAdsLead(id);
     }
+    recordLead(form);
     openWhatsApp();
     markSent();
     setHandedOff(true);
@@ -499,7 +556,7 @@ export function StepForm({
     }
     if (byWhatsApp) {
       e.preventDefault();
-      return handOff();
+      return handOff(e.currentTarget);
     }
     if (!allValid()) return e.preventDefault();
     if (attributionRef.current) attributionRef.current.value = attributionField();
