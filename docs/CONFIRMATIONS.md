@@ -106,6 +106,9 @@ current description of the business. It settled the following, which the site no
   the brief) and Zulkarnain (Project Executive) were added beside the colleagues with the same
   roles, so the list now has nine names. If they replace Qaesya, Najihah and Nurul Syazana rather
   than join them, say so and those three come off. Their full names, if they want them shown.
+- **Qaesya and Najihah taken off (15 Dec 2026)**, as the client asked: the About page now lists
+  seven people. Nurul Syazana stays. If either of them is in the team photograph, say so: the
+  photograph would need to change too.
 
 ## 3. Projects
 

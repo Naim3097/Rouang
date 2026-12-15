@@ -43,16 +43,15 @@ export const founders: Founder[] = [
  * The team below the founders, in the order of the profile's chart (p.8), each next to the person
  * they work with. The profile's "Head of Designer" is published as Head of Design. Sofia, Sarah and
  * Zulkarnain were added in round 17 (14 Dec 2026) with the designations the client gave ("QS"
- * published in full), each beside the colleague with the same role.
+ * published in full), each beside the colleague with the same role. Qaesya (Designer) and Najihah
+ * (Quantity Surveyor) were taken off on 15 Dec 2026, as the client asked.
  */
 export const team: { name: string; role: string }[] = [
   { name: "Husna", role: "Head of Design" },
-  { name: "Qaesya", role: "Designer" },
   { name: "Sofia", role: "Designer" },
   { name: "Arif Safuan", role: "Head of Operation" },
   { name: "Nurul Syazana", role: "Project Executive" },
   { name: "Zulkarnain", role: "Project Executive" },
-  { name: "Najihah", role: "Quantity Surveyor" },
   { name: "Sarah", role: "Quantity Surveyor" },
   { name: "Ainul Shahira", role: "HR & Finance" },
 ];

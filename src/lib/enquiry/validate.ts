@@ -101,7 +101,7 @@ export const leadSchema = z.object({
 
 export type Lead = z.infer<typeof leadSchema>;
 
-/** The project answers on one line: "Full home renovation · Semi-detached · RM300,000 to RM499,000 · Shah Alam · Within 3 months". */
+/** The project answers on one line: "Full home renovation · Semi-detached · RM300,000 to RM349,000 · Shah Alam · Within 3 months". */
 export function leadSummary(l: Pick<Lead, "projectType" | "propertyType" | "budget" | "location" | "timeline">) {
   return [l.projectType, l.propertyType, l.budget, l.location, l.timeline].join(" · ");
 }

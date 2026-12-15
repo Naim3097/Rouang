@@ -59,7 +59,7 @@ export type WhatsAppSend = {
   };
 };
 
-/** The message: a greeting, then one line per answer given ("Budget: RM200,000 to RM299,000"). */
+/** The message: a greeting, then one line per answer given ("Budget: RM200,000 to RM249,000"). */
 function whatsappMessage(answers: Answers, copy: WhatsAppSend["copy"]) {
   const lines = MESSAGE_FIELDS.filter((f) => answers[f].trim()).map((f) => `${copy.labels[f]}: ${answers[f].trim()}`);
   return [copy.greeting, "", ...lines].join("\n");

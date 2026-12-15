@@ -45,14 +45,19 @@ export const leadProjectTypes = ["Full home renovation", "Renovation and interio
 export const propertyTypes = ["Terrace or link house", "Semi-detached", "Bungalow", "Condominium or apartment", "Shop lot or commercial unit", "Other"] as const;
 
 /**
- * The agency's budget bands (strategy, December 2026). RM200,000 and above is the ideal project
- * value, but no band is turned away: the form qualifies, it does not reject.
+ * The landing form's budget bands: from RM150,000, in steps of RM50,000, to RM500,000 and above (the
+ * client, 15 Dec 2026; the agency's bands, from below RM100,000, before). "Not sure yet" stays, so
+ * no one is turned away: the form qualifies, it does not reject. Enquiries sent with the old bands
+ * keep them, as stored.
  */
 export const leadBudgets = [
-  "Below RM100,000",
-  "RM100,000 to RM199,000",
-  "RM200,000 to RM299,000",
-  "RM300,000 to RM499,000",
+  "RM150,000 to RM199,000",
+  "RM200,000 to RM249,000",
+  "RM250,000 to RM299,000",
+  "RM300,000 to RM349,000",
+  "RM350,000 to RM399,000",
+  "RM400,000 to RM449,000",
+  "RM450,000 to RM499,000",
   "RM500,000 and above",
   "Not sure yet",
 ] as const;
