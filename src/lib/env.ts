@@ -63,11 +63,12 @@ export const ANALYTICS_ID =
   (IS_PRODUCTION || process.env.VERCEL_ENV === "production") && /^G-[A-Z0-9]{6,14}$/.test(gaId) ? gaId : null;
 
 /**
- * ROUANG's Meta Pixel, "Rouang's Pixel" (16 Dec 2026), for its Facebook and Instagram ads. Public by
- * nature, like the GA4 one, and live under the same condition. The variable replaces it, or switches
- * the Pixel off when set to nothing.
+ * The Meta Pixel for ROUANG's Facebook and Instagram ads, "ROUANG Website" (16 Dec 2026), in the agency's
+ * business beside the ad account that runs them: Meta does not yet let ROUANG's new business share its
+ * own "Rouang's Pixel". Public by nature, like the GA4 one, and live under the same condition. The
+ * variable replaces it, or switches the Pixel off when set to nothing.
  */
-const pixelId = (process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "599489822915416").trim();
+const pixelId = (process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "1528028485856522").trim();
 export const META_PIXEL_ID =
   (IS_PRODUCTION || process.env.VERCEL_ENV === "production") && /^\d{10,20}$/.test(pixelId) ? pixelId : null;
 export const GOOGLE_SITE_VERIFICATION = process.env.GOOGLE_SITE_VERIFICATION || null;

@@ -126,7 +126,7 @@ See [.env.example](.env.example) for the full list with notes. In Vercel, set th
 | `RESEND_API_KEY`, `ENQUIRY_NOTIFY_TO`, `ENQUIRY_NOTIFY_FROM` | Email notification of new enquiries |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | Cloudflare Turnstile spam check. Set both or neither. Required when enquiries go by email only (no Supabase rate limit) |
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID` | GA4 (the live deployment only). Defaults to ROUANG's property in `src/lib/env.ts`; set it to nothing to switch analytics off |
-| `NEXT_PUBLIC_META_PIXEL_ID` | Meta Pixel for Facebook and Instagram ads (the live deployment only). Defaults to ROUANG's Pixel in `src/lib/env.ts`; set it to nothing to switch it off |
+| `NEXT_PUBLIC_META_PIXEL_ID` | Meta Pixel for Facebook and Instagram ads (the live deployment only). Defaults to "ROUANG Website" in `src/lib/env.ts`; set it to nothing to switch it off |
 | `GOOGLE_SITE_VERIFICATION` | Search Console HTML-tag verification |
 
 Secrets are only read in server code (`server-only` modules). Nothing secret is prefixed `NEXT_PUBLIC_`.

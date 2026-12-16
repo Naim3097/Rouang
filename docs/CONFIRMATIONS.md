@@ -334,7 +334,9 @@ current description of the business. It settled the following, which the site no
   both languages, and "No advertising" is gone from the notice on the site. Keep "Automatic advanced
   matching" off in Events Manager and upload no customer lists, or the notice is untrue. **For the
   adviser:** confirm that a notice with an opt-out is enough for advertising cookies under the PDPA,
-  and approve the wording), Search Console,
+  and approve the wording. The Pixel belongs to the agency's business, beside the ad account that runs
+  the ads, because Meta does not yet let ROUANG's new business share its own. ROUANG to agree in
+  writing to the agency owning it and any audiences built from it), Search Console,
   Cloudflare Turnstile (both keys, or neither; required if enquiries go by email without Supabase),
   Vercel project and GitHub repository. Credentials are entered in
   Vercel, never in the code.
