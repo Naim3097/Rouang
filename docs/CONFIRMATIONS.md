@@ -328,7 +328,13 @@ current description of the business. It settled the following, which the site no
   for "Allow". The notice appears after a short scroll, so someone who leaves before that is counted
   without having seen it. Malaysian practice guides say there is no specific rule on cookie consent or
   opt-outs, but that the PDPA applies where tracking data is personal data. Visitors in Europe are still
-  asked first, as Google's policy requires. Please confirm), Search Console,
+  asked first, as Google's policy requires. Please confirm), Meta Pixel (added 16 Dec 2026 for the
+  Facebook and Instagram ads, with the same notice and "Turn off"; never loaded for the visitors who are
+  asked first. The privacy notice's cookies section, "Why we use it" and "Who else handles it" changed in
+  both languages, and "No advertising" is gone from the notice on the site. Keep "Automatic advanced
+  matching" off in Events Manager and upload no customer lists, or the notice is untrue. **For the
+  adviser:** confirm that a notice with an opt-out is enough for advertising cookies under the PDPA,
+  and approve the wording), Search Console,
   Cloudflare Turnstile (both keys, or neither; required if enquiries go by email without Supabase),
   Vercel project and GitHub repository. Credentials are entered in
   Vercel, never in the code.

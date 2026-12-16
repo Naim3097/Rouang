@@ -26,6 +26,12 @@
  * 15 Dec 2026, later: Google Analytics runs from the first page with a notice and "Turn off", instead
  * of waiting for permission (lib/analytics.ts, asksFirst(), for who is still asked). "Analytics
  * cookies" and "Who else handles it" say so in both languages.
+ *
+ * 16 Dec 2026: the Meta Pixel (lib/pixel.ts), for ROUANG's Facebook and Instagram ads. The cookies
+ * section describes it and is renamed, "Why we use it" now says the details people send are not used
+ * for advertising, and the footer's button is "Cookie settings". The notice says the Pixel is not given
+ * names, numbers or email addresses: that holds only while "Automatic advanced matching" stays off in
+ * Meta's Events Manager, and while no customer list is uploaded to Meta.
  */
 
 export type NoticeSection = { id: string; title: string; paragraphs: string[]; list?: string[] };
@@ -74,7 +80,7 @@ export function privacyNotice({ controller, registrationNo, address, contact }: 
         id: "why",
         title: "Why we use it",
         paragraphs: [
-          "We use your details to reply to your enquiry, to discuss and prepare a proposal for your project at your request, to keep a record of enquiries and how they progressed, and to protect the form against abuse. We do not sell your data and we do not use it for advertising.",
+          "We use your details to reply to your enquiry, to discuss and prepare a proposal for your project at your request, to keep a record of enquiries and how they progressed, and to protect the form against abuse. We do not sell your data, and we do not use the details you send us for advertising.",
         ],
       },
       {
@@ -88,17 +94,18 @@ export function privacyNotice({ controller, registrationNo, address, contact }: 
         id: "sharing",
         title: "Who else handles it",
         paragraphs: [
-          "Your details are processed on our behalf by service providers (data processors): our website host (Vercel), our database provider (Supabase), Google (Google Sheets), where we keep a record of enquiries from this website, our email provider, which notifies us of new enquiries, and the agency that looks after this website and keeps that record for us. Unless you turn analytics off, Google Analytics also receives information about how the site is used. These providers may store data on servers outside Malaysia; we use them only on terms that protect your data.",
+          "Your details are processed on our behalf by service providers (data processors): our website host (Vercel), our database provider (Supabase), Google (Google Sheets), where we keep a record of enquiries from this website, our email provider, which notifies us of new enquiries, and the agency that looks after this website and keeps that record for us. Unless you turn them off, Google Analytics and the Meta Pixel also receive information about how the site is used (see the next section). These providers may store data on servers outside Malaysia; we use them only on terms that protect your data.",
           "Our renovation enquiry page opens WhatsApp with your answers written as a message to us. Messages you send there are carried by WhatsApp (Meta) under its own privacy policy.",
           "If your project goes ahead and you agree, we may share the details needed with contractors or suppliers working on it. We do not disclose your data to anyone else unless the law requires it.",
         ],
       },
       {
         id: "analytics",
-        title: "Analytics cookies",
+        title: "Analytics and advertising cookies",
         paragraphs: [
-          "We use Google Analytics to understand how people use the site, for example which pages are read and whether the enquiry form is used. It sets cookies and receives information such as the pages you visit and your type of device. When you send an enquiry it is told the kind of project and any budget range you chose, but not your name, phone number, email address or message. Advertising features are switched off.",
-          "It runs from your first page unless you turn it off. To do that, press \"Turn off\" in the message shown on your first visit, or use the \"Analytics settings\" link at the bottom of any page. We then delete its cookies and do not run it again in that browser unless you allow it. If your device is set to a European time zone, or your browser blocks storage or asks sites not to share your data, it runs only after you allow it. Google explains how it uses this information at policies.google.com/technologies/partner-sites.",
+          "We use Google Analytics to understand how people use the site, for example which pages are read and whether the enquiry form is used. It sets cookies and receives information such as the pages you visit and your type of device. When you send an enquiry it is told the kind of project and any budget range you chose, but not your name, phone number, email address or message. Its advertising features are switched off.",
+          "We also use the Meta Pixel, from the company that runs Facebook and Instagram. It sets cookies and tells Meta which pages you visit, when you send an enquiry or press a WhatsApp, phone or email link, and technical details such as your internet address and browser. It does not give Meta your name, phone number, email address or anything you wrote in a form. We use it to see whether our ads lead to enquiries, and to show our ads to people who have visited this site or may be interested in our work. Meta can link this information to your Facebook or Instagram account and uses it under its own privacy policy, at facebook.com/privacy/policy. You can also limit ads based on it in your Facebook or Instagram ad settings.",
+          "Both run from your first page unless you turn them off. To do that, press \"Turn off\" in the message shown on your first visit, or use the \"Cookie settings\" link at the bottom of any page. We then delete their cookies and do not run them again in that browser unless you allow it. If your device is set to a European time zone, or your browser blocks storage or asks sites not to share your data, Google Analytics runs only after you allow it and the Meta Pixel does not run at all. Google explains how it uses this information at policies.google.com/technologies/partner-sites.",
         ],
       },
       {
@@ -156,7 +163,7 @@ export function privacyNotice({ controller, registrationNo, address, contact }: 
         id: "tujuan",
         title: "Tujuan kami menggunakannya",
         paragraphs: [
-          "Kami menggunakan maklumat anda untuk membalas pertanyaan anda, membincangkan dan menyediakan cadangan bagi projek anda atas permintaan anda, menyimpan rekod pertanyaan dan perkembangannya, dan melindungi borang daripada penyalahgunaan. Kami tidak menjual data anda dan tidak menggunakannya untuk pengiklanan.",
+          "Kami menggunakan maklumat anda untuk membalas pertanyaan anda, membincangkan dan menyediakan cadangan bagi projek anda atas permintaan anda, menyimpan rekod pertanyaan dan perkembangannya, dan melindungi borang daripada penyalahgunaan. Kami tidak menjual data anda, dan tidak menggunakan maklumat yang anda hantar kepada kami untuk pengiklanan.",
         ],
       },
       {
@@ -170,17 +177,18 @@ export function privacyNotice({ controller, registrationNo, address, contact }: 
         id: "pihak-lain",
         title: "Pihak lain yang mengendalikan data",
         paragraphs: [
-          "Maklumat anda diproses bagi pihak kami oleh pembekal perkhidmatan (pemproses data): hos laman web kami (Vercel), pembekal pangkalan data kami (Supabase), Google (Google Sheets), tempat kami menyimpan rekod pertanyaan daripada laman web ini, pembekal e-mel kami yang memaklumkan kami tentang pertanyaan baharu, dan agensi yang menguruskan laman web ini serta menyimpan rekod tersebut bagi pihak kami. Melainkan anda mematikan analitik, Google Analytics turut menerima maklumat tentang cara laman ini digunakan. Pembekal ini mungkin menyimpan data di pelayan di luar Malaysia; kami hanya menggunakan mereka atas terma yang melindungi data anda.",
+          "Maklumat anda diproses bagi pihak kami oleh pembekal perkhidmatan (pemproses data): hos laman web kami (Vercel), pembekal pangkalan data kami (Supabase), Google (Google Sheets), tempat kami menyimpan rekod pertanyaan daripada laman web ini, pembekal e-mel kami yang memaklumkan kami tentang pertanyaan baharu, dan agensi yang menguruskan laman web ini serta menyimpan rekod tersebut bagi pihak kami. Melainkan anda mematikannya, Google Analytics dan Meta Pixel turut menerima maklumat tentang cara laman ini digunakan (lihat bahagian seterusnya). Pembekal ini mungkin menyimpan data di pelayan di luar Malaysia; kami hanya menggunakan mereka atas terma yang melindungi data anda.",
           "Halaman pertanyaan pengubahsuaian kami membuka WhatsApp dengan jawapan anda sebagai mesej kepada kami. Mesej yang anda hantar di sana dikendalikan oleh WhatsApp (Meta) di bawah dasar privasinya sendiri.",
           "Jika projek anda diteruskan dan anda bersetuju, kami mungkin berkongsi maklumat yang diperlukan dengan kontraktor atau pembekal yang terlibat. Kami tidak mendedahkan data anda kepada pihak lain melainkan jika dikehendaki oleh undang-undang.",
         ],
       },
       {
         id: "analitik",
-        title: "Kuki analitik",
+        title: "Kuki analitik dan pengiklanan",
         paragraphs: [
-          "Kami menggunakan Google Analytics untuk memahami cara laman ini digunakan, contohnya halaman yang dibaca dan sama ada borang pertanyaan digunakan. Ia menetapkan kuki dan menerima maklumat seperti halaman yang anda lawati dan jenis peranti anda. Apabila anda menghantar pertanyaan, ia menerima jenis projek dan julat bajet yang anda pilih (jika ada), tetapi bukan nama, nombor telefon, alamat e-mel atau mesej anda. Ciri pengiklanan dimatikan.",
-          "Ia berjalan dari halaman pertama anda melainkan anda mematikannya. Untuk mematikannya, tekan \"Turn off\" dalam mesej yang dipaparkan semasa lawatan pertama anda, atau gunakan pautan \"Analytics settings\" di bahagian bawah mana-mana halaman. Kami kemudian memadam kukinya dan tidak menjalankannya lagi dalam pelayar itu melainkan anda membenarkannya. Jika peranti anda ditetapkan kepada zon waktu Eropah, atau pelayar anda menyekat storan atau meminta laman web supaya tidak berkongsi data anda, ia hanya berjalan selepas anda membenarkannya.",
+          "Kami menggunakan Google Analytics untuk memahami cara laman ini digunakan, contohnya halaman yang dibaca dan sama ada borang pertanyaan digunakan. Ia menetapkan kuki dan menerima maklumat seperti halaman yang anda lawati dan jenis peranti anda. Apabila anda menghantar pertanyaan, ia menerima jenis projek dan julat bajet yang anda pilih (jika ada), tetapi bukan nama, nombor telefon, alamat e-mel atau mesej anda. Ciri pengiklanannya dimatikan.",
+          "Kami juga menggunakan Meta Pixel, daripada syarikat yang mengendalikan Facebook dan Instagram. Ia menetapkan kuki dan memberitahu Meta halaman yang anda lawati, apabila anda menghantar pertanyaan atau menekan pautan WhatsApp, telefon atau e-mel, serta butiran teknikal seperti alamat internet dan pelayar anda. Ia tidak memberikan Meta nama, nombor telefon, alamat e-mel atau apa-apa yang anda tulis dalam borang. Kami menggunakannya untuk mengetahui sama ada iklan kami menghasilkan pertanyaan, dan untuk menunjukkan iklan kami kepada orang yang pernah melawat laman ini atau mungkin berminat dengan kerja kami. Meta boleh mengaitkan maklumat ini dengan akaun Facebook atau Instagram anda dan menggunakannya di bawah dasar privasinya sendiri, di facebook.com/privacy/policy. Anda juga boleh mengehadkan iklan berdasarkan maklumat ini dalam tetapan iklan Facebook atau Instagram anda.",
+          "Kedua-duanya berjalan dari halaman pertama anda melainkan anda mematikannya. Untuk mematikannya, tekan \"Turn off\" dalam mesej yang dipaparkan semasa lawatan pertama anda, atau gunakan pautan \"Cookie settings\" di bahagian bawah mana-mana halaman. Kami kemudian memadam kuki kedua-duanya dan tidak menjalankannya lagi dalam pelayar itu melainkan anda membenarkannya. Jika peranti anda ditetapkan kepada zon waktu Eropah, atau pelayar anda menyekat storan atau meminta laman web supaya tidak berkongsi data anda, Google Analytics hanya berjalan selepas anda membenarkannya dan Meta Pixel tidak berjalan langsung.",
         ],
       },
       {

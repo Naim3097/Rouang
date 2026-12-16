@@ -12,7 +12,7 @@ import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { studio, whatsappHref } from "@/config/studio";
 import { leadSheetConfigured } from "@/lib/enquiry/sheet";
-import { ANALYTICS_ID, GOOGLE_SITE_VERIFICATION, IS_PRODUCTION, SHOW_NOTES, SITE_URL } from "@/lib/env";
+import { ANALYTICS_ID, GOOGLE_SITE_VERIFICATION, IS_PRODUCTION, META_PIXEL_ID, SHOW_NOTES, SITE_URL } from "@/lib/env";
 import { GOOGLE_ADS } from "@/lib/landing/ads";
 import { liveNav } from "@/lib/nav";
 import { organizationSchema, websiteSchema } from "@/lib/schema";
@@ -68,7 +68,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         </HideOnLanding>
         <SmoothScroll />
         <EntryPoints record={leadSheetConfigured()} />
-        <Analytics measurementId={ANALYTICS_ID} adsId={IS_PRODUCTION ? (GOOGLE_ADS?.id ?? null) : null} />
+        <Analytics measurementId={ANALYTICS_ID} pixelId={META_PIXEL_ID} adsId={IS_PRODUCTION ? (GOOGLE_ADS?.id ?? null) : null} />
         {SHOW_NOTES ? <PreviewBar /> : null}
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
       </body>

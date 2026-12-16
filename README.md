@@ -126,6 +126,7 @@ See [.env.example](.env.example) for the full list with notes. In Vercel, set th
 | `RESEND_API_KEY`, `ENQUIRY_NOTIFY_TO`, `ENQUIRY_NOTIFY_FROM` | Email notification of new enquiries |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | Cloudflare Turnstile spam check. Set both or neither. Required when enquiries go by email only (no Supabase rate limit) |
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID` | GA4 (the live deployment only). Defaults to ROUANG's property in `src/lib/env.ts`; set it to nothing to switch analytics off |
+| `NEXT_PUBLIC_META_PIXEL_ID` | Meta Pixel for Facebook and Instagram ads (the live deployment only). Defaults to ROUANG's Pixel in `src/lib/env.ts`; set it to nothing to switch it off |
 | `GOOGLE_SITE_VERIFICATION` | Search Console HTML-tag verification |
 
 Secrets are only read in server code (`server-only` modules). Nothing secret is prefixed `NEXT_PUBLIC_`.
@@ -155,6 +156,11 @@ storage or send Global Privacy Control, are asked first (`asksFirst()` in `src/l
 page path. Page views come from GA4's own enhanced measurement. Events sent: `generate_lead` (enquiry stored),
 `whatsapp_click`, `contact_click` (phone or email), `cta_click`, `enquiry_start`, `form_error`. Mark
 `generate_lead`, `whatsapp_click` and `contact_click` as key events in GA4.
+
+The Meta Pixel (`src/lib/pixel.ts`) loads under the same conditions and the same notice, but never for the
+visitors who are asked first. It sends `PageView`, `Lead` (with `generate_lead`) and `Contact` (with
+`whatsapp_click` and `contact_click`), without parameters. Keep "Automatic advanced matching" off in Meta's
+Events Manager: the privacy notice says Meta is not given names, numbers or email addresses.
 
 ## Deploy to Vercel
 

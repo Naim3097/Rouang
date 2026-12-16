@@ -13,9 +13,9 @@
 
 /**
  * The privacy notice must describe Google Ads conversion measurement before the Ads tag may load.
- * Today src/config/privacy.ts says, in English and Bahasa Malaysia, "we do not use it for
- * advertising" and "Advertising features are switched off" (and "Ciri pengiklanan dimatikan"), which
- * would be untrue with Ads on.
+ * Today src/config/privacy.ts says, in English and Bahasa Malaysia, that Google Analytics'
+ * "advertising features are switched off" (and "Ciri pengiklanannya dimatikan") and names only the
+ * Meta Pixel for advertising, which would be untrue with Google Ads on.
  *
  * Set this to true in the same change that updates both languages of the notice, never before.
  * Until then the environment variables alone cannot switch Ads on: no Ads tag, no ads wording in the
@@ -48,7 +48,7 @@ export const GOOGLE_ADS: { id: string; leadLabel: string } | null = adsConfig();
 /**
  * Consent for ads measurement is kept apart from the analytics choice (lib/analytics.ts,
  * CONSENT_KEY): "granted", "denied", or nothing yet. A visitor who allowed analytics under the
- * banner's "No advertising" wording has not agreed to ads measurement: once the Ads tag is switched
+ * wording that does not name Google Ads has not agreed to its measurement: once the Ads tag is switched
  * on they are asked again, and until they allow it the Ads tag does not load and no conversion is sent.
  */
 export const ADS_CONSENT_KEY = "rouang-ads-consent";

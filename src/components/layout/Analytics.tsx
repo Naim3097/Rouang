@@ -4,13 +4,15 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Script from "next/script";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { asksFirst, CONSENT_KEY } from "@/lib/analytics";
-import { ADS_CONSENT_KEY, GOOGLE_ADS } from "@/lib/landing/ads";
+import { asksFirst, CONSENT_KEY, storedChoice } from "@/lib/analytics";
+import { ADS_CONSENT_KEY } from "@/lib/landing/ads";
+import { pixelPageView, startPixel, stopPixel } from "@/lib/pixel";
 
 type Choice = "granted" | "denied" | null;
 
 const CHANGED = "rouang:consent-changed";
-const NOTICE_KEY = "rouang-analytics-notice";
+// Renamed when the notice came to cover the Meta Pixel, so those who saw the earlier one see this too.
+const NOTICE_KEY = "rouang-cookie-notice";
 const subscribeNever = () => () => {};
 
 /** Whether this browser has had the notice before; from now on it has. */
@@ -28,8 +30,7 @@ let memoryChoice: Choice = null;
 
 function readChoice(): Choice {
   try {
-    const v = window.localStorage.getItem(CONSENT_KEY);
-    return v === "granted" || v === "denied" ? v : memoryChoice;
+    return storedChoice() ?? memoryChoice;
   } catch {
     return memoryChoice;
   }
@@ -78,10 +79,11 @@ function bootScript(measurementId: string | null, adsId: string | null) {
 }
 
 /**
- * Google Analytics 4 and, once the agency supplies it, the Google Ads lead conversion. GA4 runs from
- * the first page, with a notice the visitor can answer "OK" or "Turn off", except where they have to
- * be asked first (lib/analytics.ts, asksFirst()); Ads only ever runs once they allow it. GA4 on the live deployment (lib/env.ts, ANALYTICS_ID), Ads in production
- * only (app/layout.tsx). One property covers the main site and the landing pages. Renders nothing at all when neither
+ * Google Analytics 4, the Meta Pixel (lib/pixel.ts) and, once the agency supplies it, the Google Ads
+ * lead conversion. GA4 runs from the first page, with a notice the visitor can answer "OK" or "Turn off", except where they have to
+ * be asked first (lib/analytics.ts, asksFirst()); Ads only ever runs once they allow it. The Pixel runs
+ * as GA4 does and one "Turn off" stops both, but where a visitor has to be asked first it never loads.
+ * GA4 and the Pixel on the live deployment (lib/env.ts), Ads in production only (app/layout.tsx). One property covers the main site and the landing pages. Renders nothing at all when none
  * is configured. The footer's settings button reopens the choice via the `rouang:consent` event.
  *
  * With Ads on, the two are separate choices: "Allow" (analytics and ads measurement), "Analytics
@@ -93,7 +95,15 @@ function bootScript(measurementId: string | null, adsId: string | null) {
  * cover the landing page's main button, on phones and most laptops. Below the desktop width the floating
  * contact buttons stand above it while it is open (--consent-lift, read by ContactButton and StickyCta).
  */
-export function Analytics({ measurementId, adsId = null }: { measurementId: string | null; adsId?: string | null }) {
+export function Analytics({
+  measurementId,
+  pixelId = null,
+  adsId = null,
+}: {
+  measurementId: string | null;
+  pixelId?: string | null;
+  adsId?: string | null;
+}) {
   // "unknown" on the server and during hydration, so the banner never flashes for people who chose.
   const choice = useSyncExternalStore<Choice | "unknown">(subscribe, readChoice, () => "unknown");
   const adsChoice = useSyncExternalStore<Choice>(subscribe, readAdsChoice, () => null);
@@ -128,10 +138,18 @@ export function Analytics({ measurementId, adsId = null }: { measurementId: stri
 
   // Asked again, once, when ads measurement is new to someone who had allowed analytics only.
   const unanswered = choice === null || (!!adsId && choice === "granted" && adsChoice === null);
-  const open = (!!measurementId || !!adsId) && choice !== "unknown" && (reopened || (shownOn === pathname && unanswered));
+  const open = (!!measurementId || !!pixelId || !!adsId) && choice !== "unknown" && (reopened || (shownOn === pathname && unanswered));
   // Told, not asked: analytics is already on.
   const notice = !reopened && !asks && !adsId;
   const allowed = choice === "granted" || (choice === null && !asks);
+  const pixel = allowed && !asks ? pixelId : null;
+
+  // Once per page, including pages reached without a full load.
+  useEffect(() => {
+    if (!pixel) return;
+    startPixel(pixel);
+    pixelPageView(pixel);
+  }, [pixel, pathname]);
 
   useEffect(() => {
     const el = banner.current;
@@ -146,7 +164,7 @@ export function Analytics({ measurementId, adsId = null }: { measurementId: stri
     };
   }, [open]);
 
-  if (!measurementId && !adsId) return null;
+  if (!measurementId && !pixelId && !adsId) return null;
   // The Ads tag only with consent given under the wording that names it.
   const ads = adsId && choice === "granted" && adsChoice === "granted" ? adsId : null;
   const tagId = measurementId ?? ads;
@@ -165,6 +183,7 @@ export function Analytics({ measurementId, adsId = null }: { measurementId: stri
       /* storage unavailable: the choice lasts for this page view only */
     }
     const withdrawAll = running && analytics === "denied";
+    if (withdrawAll && pixel) stopPixel();
     const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
     // Google's own switch for a property: while true, its tag sends nothing.
     if (measurementId) (window as unknown as Record<string, boolean>)[`ga-disable-${measurementId}`] = analytics === "denied";
@@ -213,12 +232,14 @@ export function Analytics({ measurementId, adsId = null }: { measurementId: stri
         <div
           ref={banner}
           role="region"
-          aria-label="Analytics notice"
+          aria-label="Cookie notice"
           className="fixed bottom-4 left-4 right-4 z-[60] flex flex-wrap items-center gap-x-5 gap-y-2.5 rounded-[1.25rem] bg-ink py-3 pl-5 pr-3 text-kapur shadow-[0_20px_60px_-20px_rgb(0_0_0/0.5)] ring-1 ring-kapur/25 sm:right-auto sm:max-w-[38rem] sm:flex-nowrap"
           data-tone="dark"
         >
           <p className="t-meta text-kapur/85">
-            We use Google Analytics cookies to see which pages people find useful. No advertising.{" "}
+            {pixelId
+              ? "We use Google and Meta cookies to see which pages people find useful, and to show and measure our ads."
+              : "We use Google Analytics cookies to see which pages people find useful. No advertising."}{" "}
             <Link href="/privacy#analytics" className="whitespace-nowrap underline underline-offset-2">Privacy notice</Link>
           </p>
           <div className="flex shrink-0 gap-2">
@@ -234,7 +255,7 @@ export function Analytics({ measurementId, adsId = null }: { measurementId: stri
         <div
           ref={banner}
           role="region"
-          aria-label={adsId ? "Cookie choice" : "Analytics choice"}
+          aria-label="Cookie choice"
           className="fixed bottom-4 left-4 right-4 z-[60] max-w-md rounded-[1.25rem] bg-ink p-5 text-kapur shadow-[0_20px_60px_-20px_rgb(0_0_0/0.5)] ring-1 ring-kapur/25 sm:right-auto"
           data-tone="dark"
         >
@@ -246,6 +267,13 @@ export function Analytics({ measurementId, adsId = null }: { measurementId: stri
               to enquiries? They are not used to personalise ads, and you can change your mind any time.{" "}
               <Link href="/privacy#analytics" className="underline underline-offset-2">Privacy notice</Link>
             </p>
+          ) : pixelId && !asks ? (
+            // Reopened from the footer: one choice for both.
+            <p className="t-meta text-kapur/85">
+              Google Analytics shows us which pages people find useful. The Meta Pixel helps us show and measure our ads
+              on Facebook and Instagram. You can change your mind any time.{" "}
+              <Link href="/privacy#analytics" className="underline underline-offset-2">Privacy notice</Link>
+            </p>
           ) : (
             <p className="t-meta text-kapur/85">
               May we use Google Analytics cookies to see which pages people find useful? No advertising, and you can change
@@ -254,7 +282,7 @@ export function Analytics({ measurementId, adsId = null }: { measurementId: stri
           )}
           <div className="mt-4 flex flex-wrap gap-3">
             <button type="button" onClick={() => decide("granted", true)} className="t-meta min-h-11 rounded-full bg-kapur px-5 text-ink">
-              {adsId ? "Allow" : "Allow analytics"}
+              {adsId || (pixelId && !asks) ? "Allow" : "Allow analytics"}
             </button>
             {/* With Ads on, analytics can be allowed without the ads measurement. */}
             {adsId && measurementId ? (
@@ -263,7 +291,7 @@ export function Analytics({ measurementId, adsId = null }: { measurementId: stri
               </button>
             ) : null}
             <button type="button" onClick={() => decide("denied", false)} className="t-meta min-h-11 rounded-full border border-kapur/40 px-5">
-              No thanks
+              {pixelId && !asks ? "Turn off" : "No thanks"}
             </button>
           </div>
         </div>
@@ -272,15 +300,11 @@ export function Analytics({ measurementId, adsId = null }: { measurementId: stri
   );
 }
 
-/**
- * Reopens the choice. Named for what it covers: "Cookie settings" once the Google Ads measurement can
- * load (which the privacy notice will describe by then), "Analytics settings" until then, as the
- * notice calls it today.
- */
+/** Reopens the choice. The privacy notice calls it by this name. */
 export function ConsentSettingsButton({ className = "" }: { className?: string }) {
   return (
     <button type="button" className={className} onClick={() => window.dispatchEvent(new Event("rouang:consent"))}>
-      {GOOGLE_ADS ? "Cookie settings" : "Analytics settings"}
+      Cookie settings
     </button>
   );
 }
