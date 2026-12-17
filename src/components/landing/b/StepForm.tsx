@@ -7,6 +7,7 @@ import { ContactLink } from "@/components/layout/ContactLink";
 import { leadBudgets, leadProjectTypes, propertyTypes, timelines } from "@/config/enquiry";
 import type { QuestionsCopy } from "@/config/landing-b";
 import { submitLead, type LeadState } from "@/lib/enquiry/action";
+import { forThisDevice } from "@/lib/enquiry/whatsapp";
 import { attributionField } from "@/lib/landing/attribution";
 import { reportAdsLead, trackLanding } from "@/lib/landing/events";
 import { ENQUIRY_ANCHOR } from "@/lib/landing/routes";
@@ -347,10 +348,9 @@ export function StepForm({
   /** WhatsApp, with the answers as they stand; in this tab where a new one is refused (some in-app browsers). */
   const openWhatsApp = () => {
     if (!whatsapp) return;
-    const url = `${whatsapp.href}?text=${encodeURIComponent(whatsappMessage(answers, whatsapp.copy))}`;
+    const url = forThisDevice(`${whatsapp.href}?text=${encodeURIComponent(whatsappMessage(answers, whatsapp.copy))}`);
     const opened = window.open(url, "_blank");
     if (opened) opened.opener = null;
-    // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- wa.me, not a page of this site
     else window.location.assign(url);
   };
 

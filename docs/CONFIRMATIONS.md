@@ -288,6 +288,12 @@ current description of the business. It settled the following, which the site no
   forms, and presses on WhatsApp, phone and email links, which have no name or number. WhatsApp
   messages from those links end in a short code, "(Ref: WA-…)", to match the chat to its row; please
   tell whoever answers WhatsApp what it is for.
+- **On a computer, WhatsApp links open WhatsApp Web directly** (16 Dec 2026, the client's request),
+  without WhatsApp's own page between. A visitor not signed in there sees its QR code, and the desktop
+  app is not offered. Phones and tablets open the app as before.
+- **The ads count every way of enquiring as a Lead** (16 Dec 2026, the client's request): a form sent,
+  or a WhatsApp, phone or email link pressed, once per visit. A press is not yet a conversation, so
+  compare Meta's Leads with the Google Sheet and the WhatsApp chats.
 - **Ampang's full film plays on the page**, as on the case study: people appear in it briefly, and
   it opens and closes on the front of the house.
 

@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { captureAttribution, attributionField } from "@/lib/landing/attribution";
 import { CLICK_ENTRY, CODE_LETTERS, type ClickKind } from "@/lib/enquiry/entry";
+import { forThisDevice } from "@/lib/enquiry/whatsapp";
 
 const KINDS = Object.keys(CLICK_ENTRY) as ClickKind[];
 const STORE_KEY = "rouang-contact-clicks";
@@ -51,6 +52,7 @@ function withCode(href: string, id: string) {
  * - Where ROUANG's Google Sheet is connected (`record`), a press on any WhatsApp, phone or email link
  *   adds a row saying which, on which page and from which campaign: one row per kind of link per
  *   visit, with no name or number, as the page knows neither. WhatsApp's message gains the row's code.
+ * - On a computer, a WhatsApp link opens WhatsApp Web directly (lib/enquiry/whatsapp.ts).
  *
  * One listener for every such link, so none can be missed. It runs after the links' own handlers: a
  * link that only looks like one of these and opens WhatsApp itself (the landing form's, whose lead
@@ -64,24 +66,25 @@ export function EntryPoints({ record }: { record: boolean }) {
   }, []);
 
   useEffect(() => {
-    if (!record) return;
     const onClick = (e: MouseEvent) => {
-      if (e.defaultPrevented || !e.isTrusted) return;
+      if (e.defaultPrevented) return;
       const link = (e.target as Element | null)?.closest?.<HTMLAnchorElement>("a[href]");
       const kind = link && KINDS.find((k) => link.href.startsWith(CLICK_ENTRY[k].href));
       if (!link || !kind) return;
 
+      // Only a visitor's own press is recorded.
+      const counted = record && e.isTrusted;
       const clicks = read();
       const click = clicks[kind] ?? { id: newCode(kind), sent: false };
       if (kind === "WA") {
         const plain = link.href;
-        link.href = withCode(plain, click.id);
+        link.href = forThisDevice(counted ? withCode(plain, click.id) : plain);
         // Once the press has been followed.
         window.setTimeout(() => {
           link.href = plain;
         }, 0);
       }
-      if (click.sent) return;
+      if (!counted || click.sent) return;
       // Marked at once, so a double press posts once; unmarked if it did not arrive.
       write({ ...clicks, [kind]: { ...click, sent: true } });
       const failed = () => write({ ...read(), [kind]: { ...click, sent: false } });

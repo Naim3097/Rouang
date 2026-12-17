@@ -158,9 +158,10 @@ page path. Page views come from GA4's own enhanced measurement. Events sent: `ge
 `generate_lead`, `whatsapp_click` and `contact_click` as key events in GA4.
 
 The Meta Pixel (`src/lib/pixel.ts`) loads under the same conditions and the same notice, but never for the
-visitors who are asked first. It sends `PageView`, `Lead` (with `generate_lead`) and `Contact` (with
-`whatsapp_click` and `contact_click`), without parameters. Keep "Automatic advanced matching" off in Meta's
-Events Manager: the privacy notice says Meta is not given names, numbers or email addresses.
+visitors who are asked first. It sends `PageView`, `Contact` (with `whatsapp_click` and `contact_click`) and
+`Lead`, without parameters. `Lead` is what the ads are optimised for: the first enquiry of any kind in a
+visit, whether a form or a press on a WhatsApp, phone or email link. Keep "Automatic advanced matching" off
+in Meta's Events Manager: the privacy notice says Meta is not given names, numbers or email addresses.
 
 ## Deploy to Vercel
 
