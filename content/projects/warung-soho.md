@@ -1,6 +1,7 @@
 ---
 title: Warung Soho
-status: draft
+# Published 17 Dec 2026: the agency confirmed that the owners agree to the project being shown on the site.
+status: published
 order: 5
 sector: commercial
 # Round 17 (14 Dec 2026): type, place, role, stage and proposed scope as the client set them for
@@ -20,7 +21,7 @@ summary: Design visualisations for Warung Soho, a dining room of rattan, timber 
 visualisation: true
 photography:
   credit: null
-  permissionConfirmed: false
+  permissionConfirmed: true
 hero:
   src: /images/projects/warung-soho/warung-soho-dining.jpg
   alt: "Design visualisation: the dining room, with green chairs, marble-topped tables and a red service counter"

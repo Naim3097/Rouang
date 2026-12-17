@@ -40,6 +40,14 @@ export const brandImagery = {
  * photograph, then delete its entry. The source is the Unsplash CDN, capped at 2400 px wide;
  * next/image optimises it like a local file (images.remotePatterns in next.config.ts).
  */
+/**
+ * The client chose to keep the stock photographs for now (17 Dec 2026), so they also show on the public
+ * site and the launch check lists them as a warning. None may be captioned as ROUANG's work. Set this to
+ * false to have production drop them again. The two stand-in portraits stay barred whatever it says: a
+ * stranger's face must never appear under a founder's name.
+ */
+export const STOCK_PHOTOS_ACCEPTED = true;
+
 const unsplash = (id: string) => `https://images.unsplash.com/photo-${id}?fm=jpg&q=80&w=2400&fit=max`;
 
 export const placeholderImagery = {
@@ -50,7 +58,7 @@ export const placeholderImagery = {
     width: 2400,
     height: 1600,
     credit: "Unsplash, unsplash.com/photos/SoNaNOFT974",
-    provisional: true,
+    provisional: !STOCK_PHOTOS_ACCEPTED,
   },
   capabilityDesignBuild: {
     src: unsplash("1501619438411-47314d5a0580"),
@@ -58,7 +66,7 @@ export const placeholderImagery = {
     width: 2400,
     height: 1600,
     credit: "Unsplash, unsplash.com/photos/iOMSkywIHtI",
-    provisional: true,
+    provisional: !STOCK_PHOTOS_ACCEPTED,
   },
   capabilityRenovation: {
     src: unsplash("1502005097973-6a7082348e28"),
@@ -66,7 +74,7 @@ export const placeholderImagery = {
     width: 2400,
     height: 3600,
     credit: "Unsplash, unsplash.com/photos/AQl-J19ocWE",
-    provisional: true,
+    provisional: !STOCK_PHOTOS_ACCEPTED,
   },
   capabilityNewBuild: {
     src: unsplash("1558455322-911adf441b5a"),
@@ -74,7 +82,7 @@ export const placeholderImagery = {
     width: 2400,
     height: 3200,
     credit: "Unsplash, unsplash.com/photos/KqAN5HRBgDk",
-    provisional: true,
+    provisional: !STOCK_PHOTOS_ACCEPTED,
   },
   // Services: who we work with
   forHomes: {
@@ -83,7 +91,7 @@ export const placeholderImagery = {
     width: 2400,
     height: 1800,
     credit: "Unsplash, unsplash.com/photos/77JACslA8G0",
-    provisional: true,
+    provisional: !STOCK_PHOTOS_ACCEPTED,
   },
   forBusinesses: {
     src: unsplash("1544031064-9de80864ade5"),
@@ -91,7 +99,7 @@ export const placeholderImagery = {
     width: 2400,
     height: 1600,
     credit: "Unsplash, unsplash.com/photos/k6w8miMpfUI",
-    provisional: true,
+    provisional: !STOCK_PHOTOS_ACCEPTED,
   },
   // About
   drawingByHand: {
@@ -100,7 +108,7 @@ export const placeholderImagery = {
     width: 2400,
     height: 1350,
     credit: "Unsplash, unsplash.com/photos/HtBlQdxfG9k",
-    provisional: true,
+    provisional: !STOCK_PHOTOS_ACCEPTED,
   },
   // Service pages, one each
   serviceDesignBuild: {
@@ -109,7 +117,7 @@ export const placeholderImagery = {
     width: 2400,
     height: 1600,
     credit: "Unsplash, unsplash.com/photos/fteR0e2BzKo",
-    provisional: true,
+    provisional: !STOCK_PHOTOS_ACCEPTED,
   },
   serviceRenovation: {
     src: unsplash("1666003449012-61951d621555"),
@@ -117,7 +125,7 @@ export const placeholderImagery = {
     width: 2400,
     height: 1600,
     credit: "Unsplash, unsplash.com/photos/8fd0resdtBk",
-    provisional: true,
+    provisional: !STOCK_PHOTOS_ACCEPTED,
   },
   serviceNewBuild: {
     src: unsplash("1625337904562-efe0a0d9793f"),
@@ -125,7 +133,7 @@ export const placeholderImagery = {
     width: 2400,
     height: 3600,
     credit: "Unsplash, unsplash.com/photos/0L1e0vqQHIM",
-    provisional: true,
+    provisional: !STOCK_PHOTOS_ACCEPTED,
   },
   // Insights, one per article (keyed by the article's slug in insightImagery below)
   sunlitLivingRoom: {
@@ -134,7 +142,7 @@ export const placeholderImagery = {
     width: 2400,
     height: 1600,
     credit: "Unsplash, unsplash.com/photos/AgK_XAqSbfk",
-    provisional: true,
+    provisional: !STOCK_PHOTOS_ACCEPTED,
   },
   restaurantCounter: {
     src: unsplash("1622140739492-f82f386260b5"),
@@ -142,7 +150,7 @@ export const placeholderImagery = {
     width: 2400,
     height: 1600,
     credit: "Unsplash, unsplash.com/photos/iFyLBKmCrmQ",
-    provisional: true,
+    provisional: !STOCK_PHOTOS_ACCEPTED,
   },
   swatchesOnPlan: {
     src: unsplash("1667400104764-a5fd01a919b0"),
@@ -150,7 +158,7 @@ export const placeholderImagery = {
     width: 2400,
     height: 3600,
     credit: "Unsplash, unsplash.com/photos/pdCTX1harH4",
-    provisional: true,
+    provisional: !STOCK_PHOTOS_ACCEPTED,
     focus: "50% 60%",
   },
   // Spares, for any other section that needs one
@@ -160,7 +168,7 @@ export const placeholderImagery = {
     width: 2400,
     height: 1350,
     credit: "Unsplash, unsplash.com/photos/DsH3VOZanYA",
-    provisional: true,
+    provisional: !STOCK_PHOTOS_ACCEPTED,
   },
   slattedCafe: {
     src: unsplash("1553487164-47dd19cf0a72"),
@@ -168,7 +176,7 @@ export const placeholderImagery = {
     width: 2400,
     height: 2370,
     credit: "Unsplash, unsplash.com/photos/CVVbynP7DQ4",
-    provisional: true,
+    provisional: !STOCK_PHOTOS_ACCEPTED,
   },
   roofTrusses: {
     src: unsplash("1621673610286-a6b5e788ab82"),
@@ -176,7 +184,7 @@ export const placeholderImagery = {
     width: 2400,
     height: 3600,
     credit: "Unsplash, unsplash.com/photos/o-ANXY28n_w",
-    provisional: true,
+    provisional: !STOCK_PHOTOS_ACCEPTED,
   },
 
   // About (round 7, 23 Nov 2026). The hero behind the opening words and a stand-in for each founder's
@@ -190,7 +198,7 @@ export const placeholderImagery = {
     height: 1600,
     focus: "50% 45%",
     credit: "Unsplash, unsplash.com/photos/8vLUJOdQR2Q",
-    provisional: true,
+    provisional: !STOCK_PHOTOS_ACCEPTED,
   },
   founderDesk: {
     src: unsplash("1781888688940-5730c3fd5baf"),
@@ -199,7 +207,7 @@ export const placeholderImagery = {
     height: 3598,
     focus: "50% 62%",
     credit: "Unsplash, unsplash.com/photos/rn00OVh0gEI",
-    provisional: true,
+    provisional: !STOCK_PHOTOS_ACCEPTED,
   },
   founderSite: {
     src: unsplash("1791560120599-bc1063fb6a81"),
@@ -208,7 +216,7 @@ export const placeholderImagery = {
     height: 3600,
     focus: "50% 55%",
     credit: "Unsplash, unsplash.com/photos/uBhOzqx8__0",
-    provisional: true,
+    provisional: !STOCK_PHOTOS_ACCEPTED,
   },
 
   // Round 7b (23 Nov 2026): the client asked for professional headshots in the founders' frames.
@@ -246,7 +254,7 @@ export const placeholderImagery = {
     height: 1600,
     focus: "60% 50%",
     credit: "Unsplash, unsplash.com/photos/BtSNothdKo4",
-    provisional: true,
+    provisional: !STOCK_PHOTOS_ACCEPTED,
   },
   footerWall: {
     src: unsplash("1690983323067-aabb5b097c2a"),
@@ -254,7 +262,7 @@ export const placeholderImagery = {
     width: 2400,
     height: 1600,
     credit: "Unsplash, unsplash.com/photos/lRIvBrnVEwA",
-    provisional: true,
+    provisional: !STOCK_PHOTOS_ACCEPTED,
   },
 } satisfies Record<string, Image>;
 

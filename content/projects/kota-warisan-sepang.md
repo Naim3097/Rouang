@@ -1,6 +1,7 @@
 ---
 title: Kota Warisan
-status: draft
+# Published 17 Dec 2026: the agency confirmed that the owners agree to the project being shown on the site.
+status: published
 order: 4
 sector: residential
 type: "House: refurbishment and extension"
@@ -14,7 +15,7 @@ visualisation: true
 area: null
 photography:
   credit: null
-  permissionConfirmed: false
+  permissionConfirmed: true
 # 14 Dec 2026: every case study now opens full-bleed. The family hall that opened the page was a
 # 1469 px preview, too small to fill a screen, so the case study opens on the front of the house from
 # the client's full-size set: a 3:4 cut for phones and the whole 2:1 view as the wide file.
@@ -356,7 +357,6 @@ seo:
   description: A modern European design proposal by ROUANG for a family house in Kota Warisan, Sepang. White walls, arches and fine black frames. Design visualisations.
 todo:
   - "Confirm ROUANG's role in the exterior, facade and extension design shown in the presentation, and who the architect of record is. Until then the role is listed as interior design"
-  - Confirm the owners are happy for the proposal to be published, without their names
   - Confirm the concept and planning notes, which are paraphrased from the design presentation
   - "Supply the full-size renders (all but four are over the connector's 10 MB limit). Only small previews are on the site now"
 ---

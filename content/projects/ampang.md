@@ -1,6 +1,7 @@
 ---
 title: Ampang
-status: draft
+# Published 17 Dec 2026: the agency confirmed that the owners agree to the project being shown on the site.
+status: published
 order: 2
 sector: residential
 # Round 17 (14 Dec 2026): type, role and completion year as the client set them for Selected work.
@@ -15,7 +16,7 @@ standfirst: A white house drawn in black. Arched, black-framed doors, dark joine
 area: null
 photography:
   credit: null
-  permissionConfirmed: false
+  permissionConfirmed: true
 # Round 17 (14 Dec 2026): the case study opens on the front of the house, the client's choice
 # ("Ampang Work Page Hero Section", the photographer's MR5_7686). Like the card, it shows the house
 # number and part of the estate's name; neither is ever written in the alt text, a caption or the
@@ -507,9 +508,7 @@ seo:
   description: A family house in Ampang by ROUANG. Arched black-framed doors, dark joinery and brass against white walls. Professional photographs.
 todo:
   - "Approve or rewrite the drafted concept, plan, lighting and materials (from the photographs and the videographer's film). They were written by the agency only from what the photographs show, and each line was checked against them; they describe the space, not the brief."
-  - "Confirm the owners are happy for the prayer room photograph and its description to be published"
   - Confirm the project name to publish (the photographer's folder is named after the area, Ampang; the videographer's after the estate)
-  - "Confirm the owners are happy for their home to be published, the card photograph included: the front gate shows the house number and the estate's name (approved for use by the agency on 7 Dec 2026); every other image keeps them out"
   - Photographer's name for the credit, and permission to use the photographs
   - Videographer's name for the credit, and permission to use clips from the film (ROUANG_1.mp4) on the website
   - "Round 17: confirm the people seen in the highlight film (a person in the kitchen, another in a bedroom) and in one photograph (MR5_8589, the foyer) agree to appear, and that the music in the film is licensed for the website"

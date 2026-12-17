@@ -1,6 +1,7 @@
 ---
 title: Seri Wirani
-status: draft
+# Published 17 Dec 2026: the agency confirmed that the owners agree to the project being shown on the site.
+status: published
 order: 3
 sector: residential
 # Round 17 (14 Dec 2026): type, role, stage and scope of work as the client set them for Selected
@@ -22,7 +23,7 @@ visualisation: true
 area: null
 photography:
   credit: null
-  permissionConfirmed: false
+  permissionConfirmed: true
 hero:
   src: /images/projects/seri-wirani-bangi/seri-wirani-dining.jpg
   alt: "Design visualisation: the dining room, with a glass-block wall to one side and the garden beyond"
@@ -285,11 +286,9 @@ seo:
   title: "Seri Wirani, Bangi: house renovation and extension"
   description: ROUANG's design and build of a house renovation and extension in Bangi, now under construction. Textured white, timber and glass block, in renders and site clips.
 todo:
-  - Confirm the owners accept the estate name being shown alongside the exterior visualisations
   - "Round 17: ROUANG's role is now given as Design & Construction (14 Dec 2026). Still to confirm: who the architect of record is for the extension"
   - "Confirm the site clips may be published: one shows a worker from behind, on a trestle"
   - Confirm the spelling to publish (Seri Wirani or Sri Wirani)
-  - Confirm the owners are happy for the proposal to be published, without their names
   - Confirm the summary, concept and constraint notes, which are paraphrased from the design presentation
   - "The master bedroom render at full size: the round-17 ZIPs (14 Dec 2026) gave every other render in full, but not this one"
 ---

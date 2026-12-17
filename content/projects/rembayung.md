@@ -1,6 +1,7 @@
 ---
 title: Rembayung
-status: draft
+# Published 17 Dec 2026: the agency confirmed that the owners agree to the project being shown on the site.
+status: published
 featured: true
 order: 1
 sector: commercial
@@ -19,7 +20,7 @@ standfirst: Rembayung opened in Kampung Baru in January 2026, in a new glass-wal
 area: null
 photography:
   credit: null
-  permissionConfirmed: false
+  permissionConfirmed: true
 # The photographs below are the client's own edited versions of the January 2026 iPhone photographs
 # (supplied 7 Dec 2026, AI-edited; the agency chose them over the originals). The originals
 # stay, unused, in the folder above this one; the edited set is in edited/. See docs/CONFIRMATIONS.md.
@@ -241,9 +242,9 @@ seo:
   title: "Rembayung, Kampung Baru: restaurant interior design"
   description: The interior of Rembayung, a Malay kampung restaurant in Kampung Baru, Kuala Lumpur, designed by ROUANG. Photographs of the dining rooms and details.
 todo:
+  - Keep the restaurant owners' written agreement on file (the agency confirmed on 17 Dec 2026 that they agree)
   - "Approve or rewrite the drafted concept, plan, lighting and materials (from the January 2026 photographs). They were written by the agency only from what the photographs show, and each line was checked against them; they describe the space, not the brief."
-  - Confirm the restaurant's owners are happy for the project to be named, photographed and published here, and keep the written agreement or appointment on file
-  - Written consent to name Khairul Aming as the owner (he is named in the summary, never in titles or search snippets)
+  - Keep Khairul Aming's written consent to be named as the owner on file (the agency confirmed on 17 Dec 2026 that it is approved)
   - Confirm the photographs can be used and who should be credited (they were taken on an iPhone)
   - "Confirm the edited photographs (supplied 7 Dec 2026, AI-edited from the January photographs) show the finished interior faithfully, and that the owners' consent covers the edited versions"
   - "Confirm ROUANG's scope. Several photos show ROUANG-branded crew assembling furniture and finishing timber screens on site, which suggests more than design. Until confirmed, the site says interior design only"

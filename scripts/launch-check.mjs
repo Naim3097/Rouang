@@ -121,7 +121,9 @@ for (const dir of ["projects", "services", "insights"]) {
     for (const m of text.matchAll(/placeholderImagery\.(\w+)/g)) used.add(m[1]);
     if (/\binsightImagery\b/.test(text)) used.add("insightImagery (one per article)");
   }
-  if (used.size) block("Images", `${used.size} temporary Unsplash photograph(s) still in use: ${[...used].join(", ")}. Replace them with the studio's own`);
+  // Kept for now at the client's choice (STOCK_PHOTOS_ACCEPTED): a warning, not a blocker.
+  const accepted = /STOCK_PHOTOS_ACCEPTED = true/.test(fs.readFileSync(path.join(root, "src/config/media.ts"), "utf8"));
+  if (used.size) (accepted ? warn : block)("Images", `${used.size} temporary Unsplash photograph(s) still in use: ${[...used].join(", ")}. Replace them with the studio's own`);
   // The image optimiser's leave to fetch them (images.remotePatterns) goes with the last of them.
   else if (fs.readFileSync(path.join(root, "next.config.ts"), "utf8").includes("images.unsplash.com"))
     warn("Images", "no temporary Unsplash photograph is in use, but next.config.ts still lets the image optimiser fetch from images.unsplash.com: delete that remotePatterns entry");
