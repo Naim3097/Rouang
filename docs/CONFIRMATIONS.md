@@ -11,7 +11,7 @@ The agency confirmed that these are approved, so the five projects are published
 - The owners of Ampang, Seri Wirani, Kota Warisan, Rembayung and Warung Soho agree to their projects
   being shown on the site.
 - The photographs of the projects may be used. The names to credit are still to come.
-- Khairul Aming may be named as the owner of Rembayung.
+- Khairul Aming is not named anywhere on the site (the agency's decision, 17 December 2026).
 - The Unsplash photographs stay for now (`STOCK_PHOTOS_ACCEPTED`, `src/config/media.ts`).
 
 Where an item below still asks for one of these, this section answers it. Keep the written consents

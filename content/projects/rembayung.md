@@ -15,7 +15,7 @@ year: "2025"
 scope:
   - Interior design
 role: Design & Fit-Out
-summary: The interior of Rembayung, food creator Khairul Aming’s first restaurant, serving Malay kampung cooking in Kampung Baru, Kuala Lumpur.
+summary: The interior of Rembayung, a restaurant serving Malay kampung cooking in Kampung Baru, Kuala Lumpur.
 standfirst: Rembayung opened in Kampung Baru in January 2026, in a new glass-walled building under a pitched timber roof. ROUANG designed the interior.
 area: null
 photography:
@@ -244,7 +244,6 @@ seo:
 todo:
   - Keep the restaurant owners' written agreement on file (the agency confirmed on 17 Dec 2026 that they agree)
   - "Approve or rewrite the drafted concept, plan, lighting and materials (from the January 2026 photographs). They were written by the agency only from what the photographs show, and each line was checked against them; they describe the space, not the brief."
-  - Keep Khairul Aming's written consent to be named as the owner on file (the agency confirmed on 17 Dec 2026 that it is approved)
   - Confirm the photographs can be used and who should be credited (they were taken on an iPhone)
   - "Confirm the edited photographs (supplied 7 Dec 2026, AI-edited from the January photographs) show the finished interior faithfully, and that the owners' consent covers the edited versions"
   - "Confirm ROUANG's scope. Several photos show ROUANG-branded crew assembling furniture and finishing timber screens on site, which suggests more than design. Until confirmed, the site says interior design only"
