@@ -5,14 +5,15 @@ import { usePathname } from "next/navigation";
 import Script from "next/script";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { asksFirst, CONSENT_KEY, storedChoice } from "@/lib/analytics";
-import { ADS_CONSENT_KEY } from "@/lib/landing/ads";
+import { ADS_CONSENT_KEY, adsMeasurementOn } from "@/lib/landing/ads";
 import { pixelPageView, startPixel, stopPixel } from "@/lib/pixel";
 
 type Choice = "granted" | "denied" | null;
 
 const CHANGED = "rouang:consent-changed";
-// Renamed when the notice came to cover the Meta Pixel, so those who saw the earlier one see this too.
-const NOTICE_KEY = "rouang-cookie-notice";
+// Renamed when the notice came to cover the Meta Pixel, and again for Google Ads (18 Dec 2026), so
+// those who saw an earlier one see this too.
+const NOTICE_KEY = "rouang-cookie-notice-ads";
 const subscribeNever = () => () => {};
 
 /** Whether this browser has had the notice before; from now on it has. */
@@ -36,7 +37,7 @@ function readChoice(): Choice {
   }
 }
 
-// Ads measurement is its own consent (lib/landing/ads.ts): an earlier "Allow analytics" does not cover it.
+// Ads measurement is its own choice (lib/landing/ads.ts), turned off with analytics or on its own.
 let memoryAds: Choice = null;
 
 function readAdsChoice(): Choice {
@@ -62,8 +63,11 @@ function subscribe(onChange: () => void) {
  * first, every storage denied by default, then updated to what the visitor allowed, so nothing
  * advertising-related is ever granted by default.
  * - GA4 alone (measurementId): analytics storage only, no Google signals, no ad personalisation.
- * - With the Google Ads lead conversion (adsId, lib/landing/ads.ts): ad storage and ad user data are
- *   granted too, for conversion measurement only. Ad personalisation (remarketing) stays denied. The
+ * - With the Google Ads lead conversion (adsId, lib/landing/ads.ts): ad storage is granted too, for
+ *   conversion measurement only. Ad user data stays denied, so the tag never sends what a visitor typed
+ *   (enhanced conversions, hashed emails and phone numbers): the Google Ads account is shared with other
+ *   clients and has automatic enhanced conversions on, and the privacy notice promises Google none of it.
+ *   Ad personalisation (remarketing) stays denied. The
  *   Ads destination sits in its own group, so the site's GA4 events never reach it; only the lead
  *   conversion is sent to it, by name (lib/landing/events.ts).
  */
@@ -71,7 +75,7 @@ function bootScript(measurementId: string | null, adsId: string | null) {
   return [
     "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;",
     "gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});",
-    `gtag('consent','update',{analytics_storage:'granted'${adsId ? ",ad_storage:'granted',ad_user_data:'granted'" : ""}});`,
+    `gtag('consent','update',{analytics_storage:'granted'${adsId ? ",ad_storage:'granted'" : ""}});`,
     "gtag('js',new Date());",
     measurementId ? `gtag('config','${measurementId}',{allow_google_signals:false,allow_ad_personalization_signals:false});` : "",
     adsId ? `gtag('config','${adsId}',{groups:'ads',allow_ad_personalization_signals:false});` : "",
@@ -81,14 +85,15 @@ function bootScript(measurementId: string | null, adsId: string | null) {
 /**
  * Google Analytics 4, the Meta Pixel (lib/pixel.ts) and, once the agency supplies it, the Google Ads
  * lead conversion. GA4 runs from the first page, with a notice the visitor can answer "OK" or "Turn off", except where they have to
- * be asked first (lib/analytics.ts, asksFirst()); Ads only ever runs once they allow it. The Pixel runs
- * as GA4 does and one "Turn off" stops both, but where a visitor has to be asked first it never loads.
+ * be asked first (lib/analytics.ts, asksFirst()). The Pixel and Ads run as GA4 does and one "Turn off"
+ * stops all three; where a visitor has to be asked first, Ads runs only once they allow it and the
+ * Pixel never loads.
  * GA4 and the Pixel on the live deployment (lib/env.ts), Ads in production only (app/layout.tsx). One property covers the main site and the landing pages. Renders nothing at all when none
  * is configured. The footer's settings button reopens the choice via the `rouang:consent` event.
  *
- * With Ads on, the two are separate choices: "Allow" (analytics and ads measurement), "Analytics
- * only", or "No thanks". Someone who had allowed analytics before Ads was switched on is asked once
- * more, and declining ads measurement then leaves their analytics choice as it was.
+ * Where the visitor is asked first, with Ads on, the two are separate choices: "Allow" (analytics and
+ * ads measurement), "Analytics only", or "No thanks". Someone there who had allowed analytics before Ads
+ * was switched on is asked once more, and declining ads measurement leaves their analytics choice as it was.
  *
  * The notice is shown once, until it is answered or the visitor moves on; a question is shown on each
  * page until it is answered. Either waits until the visitor has scrolled a little: at the foot of the first screen it would
@@ -118,7 +123,7 @@ export function Analytics({
     const check = () => {
       if (window.scrollY < window.innerHeight * 0.3) return;
       window.removeEventListener("scroll", check);
-      if (!adsId && !asksFirst() && noticeSeen()) return;
+      if (!asksFirst() && noticeSeen()) return;
       setShownOn(pathname);
     };
     const frame = requestAnimationFrame(check);
@@ -137,10 +142,10 @@ export function Analytics({
   }, []);
 
   // Asked again, once, when ads measurement is new to someone who had allowed analytics only.
-  const unanswered = choice === null || (!!adsId && choice === "granted" && adsChoice === null);
+  const unanswered = choice === null || (!!adsId && asks && choice === "granted" && adsChoice === null);
   const open = (!!measurementId || !!pixelId || !!adsId) && choice !== "unknown" && (reopened || (shownOn === pathname && unanswered));
   // Told, not asked: analytics is already on.
-  const notice = !reopened && !asks && !adsId;
+  const notice = !reopened && !asks;
   const allowed = choice === "granted" || (choice === null && !asks);
   const pixel = allowed && !asks ? pixelId : null;
 
@@ -165,14 +170,16 @@ export function Analytics({
   }, [open]);
 
   if (!measurementId && !pixelId && !adsId) return null;
-  // The Ads tag only with consent given under the wording that names it.
-  const ads = adsId && choice === "granted" && adsChoice === "granted" ? adsId : null;
+  // The Ads tag by the same rule as the conversion (lib/landing/ads.ts).
+  const ads = adsId && choice !== "unknown" && adsMeasurementOn(choice, adsChoice, asks) ? adsId : null;
+  // The question names ads measurement where it is asked for separately.
+  const adsQuestion = !!adsId && !(pixelId && !asks);
   const tagId = measurementId ?? ads;
 
   const decide = (analytics: Exclude<Choice, null>, allowAds: boolean) => {
     const adsNow = !!adsId && analytics === "granted" && allowAds;
     const running = allowed;
-    const adsRunning = running && !!adsId && adsChoice === "granted";
+    const adsRunning = !!ads;
     memoryChoice = analytics;
     memoryAds = adsId ? (adsNow ? "granted" : "denied") : null;
     try {
@@ -243,7 +250,7 @@ export function Analytics({
             <Link href="/privacy#analytics" className="whitespace-nowrap underline underline-offset-2">Privacy notice</Link>
           </p>
           <div className="flex shrink-0 gap-2">
-            <button type="button" onClick={() => decide("granted", false)} className="t-meta min-h-11 rounded-full bg-kapur px-5 text-ink">
+            <button type="button" onClick={() => decide("granted", true)} className="t-meta min-h-11 rounded-full bg-kapur px-5 text-ink">
               OK
             </button>
             <button type="button" onClick={() => decide("denied", false)} className="t-meta min-h-11 rounded-full border border-kapur/40 px-5">
@@ -259,9 +266,8 @@ export function Analytics({
           className="fixed bottom-4 left-4 right-4 z-[60] max-w-md rounded-[1.25rem] bg-ink p-5 text-kapur shadow-[0_20px_60px_-20px_rgb(0_0_0/0.5)] ring-1 ring-kapur/25 sm:right-auto"
           data-tone="dark"
         >
-          {adsId ? (
-            // Proposed wording for when the Google Ads conversion is switched on: it has to name the
-            // ads measurement the visitor is agreeing to. To be approved by ROUANG with the privacy notice.
+          {adsQuestion ? (
+            // Where the visitor is asked first: it names the ads measurement they are agreeing to.
             <p className="t-meta text-kapur/85">
               May we use Google cookies to see which pages people find useful, and to measure whether our Google ads lead
               to enquiries? They are not used to personalise ads, and you can change your mind any time.{" "}
@@ -270,8 +276,11 @@ export function Analytics({
           ) : pixelId && !asks ? (
             // Reopened from the footer: one choice for both.
             <p className="t-meta text-kapur/85">
-              Google Analytics shows us which pages people find useful. The Meta Pixel helps us show and measure our ads
-              on Facebook and Instagram. You can change your mind any time.{" "}
+              Google Analytics shows us which pages people find useful.{" "}
+              {adsId
+                ? "Google Ads and the Meta Pixel help us measure our ads, and the Pixel helps us show them on Facebook and Instagram."
+                : "The Meta Pixel helps us show and measure our ads on Facebook and Instagram."}{" "}
+              You can change your mind any time.{" "}
               <Link href="/privacy#analytics" className="underline underline-offset-2">Privacy notice</Link>
             </p>
           ) : (
@@ -285,7 +294,7 @@ export function Analytics({
               {adsId || (pixelId && !asks) ? "Allow" : "Allow analytics"}
             </button>
             {/* With Ads on, analytics can be allowed without the ads measurement. */}
-            {adsId && measurementId ? (
+            {adsQuestion && measurementId ? (
               <button type="button" onClick={() => decide("granted", false)} className="t-meta min-h-11 rounded-full border border-kapur/40 px-5">
                 Analytics only
               </button>

@@ -1,32 +1,30 @@
+import { asksFirst, storedChoice } from "@/lib/analytics";
+
 /**
- * Google Ads conversion measurement. Off until the agency supplies both values, in the
- * environment of the deployment that runs the ads:
+ * Google Ads conversion measurement: the conversion "ROUANG | Enquiry form | rouang.com" (Submit lead
+ * form), created 18 Dec 2026 in the agency's Google Ads account that runs ROUANG's Search ads. The
+ * variables replace these values, or switch Ads measurement off when either is set to nothing:
  *
- *   NEXT_PUBLIC_GOOGLE_ADS_ID=AW-123456789
- *   NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL=AbCdEfGhIjKlMnOp   (the "Submit lead form" conversion's label)
+ *   NEXT_PUBLIC_GOOGLE_ADS_ID          the account's conversion ID (AW-…)
+ *   NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL  the conversion's label
  *
  * Both are public by nature (they appear in the page), and both are checked here because they are
  * written into the tag's inline script. With either missing or malformed, no Ads tag loads at all.
- * Even when set, the tag loads only in production and only after the visitor's consent
- * (components/layout/Analytics.tsx, app/layout.tsx).
+ * Even when set, the tag loads only in production, and only where analytics runs and the visitor has
+ * not turned ads measurement off (components/layout/Analytics.tsx, app/layout.tsx).
  */
 
 /**
  * The privacy notice must describe Google Ads conversion measurement before the Ads tag may load.
- * Today src/config/privacy.ts says, in English and Bahasa Malaysia, that Google Analytics'
- * "advertising features are switched off" (and "Ciri pengiklanannya dimatikan") and names only the
- * Meta Pixel for advertising, which would be untrue with Google Ads on.
- *
- * Set this to true in the same change that updates both languages of the notice, never before.
- * Until then the environment variables alone cannot switch Ads on: no Ads tag, no ads wording in the
- * banner and no conversion. (It belongs beside the notice, in privacy.ts: move it there when the
- * notice is next revised for Ads.)
+ * Since 18 Dec 2026 it does, in English and Bahasa Malaysia (src/config/privacy.ts, approved by the
+ * client that day). Should the notice ever stop describing it, set this back to false: the
+ * environment variables alone then cannot switch Ads on.
  */
-export const PRIVACY_NOTICE_COVERS_ADS = false;
+export const PRIVACY_NOTICE_COVERS_ADS = true;
 
 function adsConfig() {
-  const id = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID?.trim() || "";
-  const leadLabel = process.env.NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL?.trim() || "";
+  const id = (process.env.NEXT_PUBLIC_GOOGLE_ADS_ID ?? "AW-16669923426").trim();
+  const leadLabel = (process.env.NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL ?? "sx-QCJbjkM8dEOKw64w-").trim();
   if (!id || !leadLabel) return null;
   // Said on the server only (the build log and the server's own log), never in a visitor's console.
   const say = typeof window === "undefined" ? console.warn : () => {};
@@ -46,16 +44,32 @@ function adsConfig() {
 export const GOOGLE_ADS: { id: string; leadLabel: string } | null = adsConfig();
 
 /**
- * Consent for ads measurement is kept apart from the analytics choice (lib/analytics.ts,
- * CONSENT_KEY): "granted", "denied", or nothing yet. A visitor who allowed analytics under the
- * wording that does not name Google Ads has not agreed to its measurement: once the Ads tag is switched
- * on they are asked again, and until they allow it the Ads tag does not load and no conversion is sent.
+ * The ads-measurement choice, kept apart from the analytics choice (lib/analytics.ts, CONSENT_KEY):
+ * "granted", "denied", or nothing yet.
+ *
+ * Since 18 Dec 2026 (the client's request) it runs as the Meta Pixel does: from the first page, with
+ * the notice and its "Turn off", wherever analytics runs without asking first. Where the visitor has to
+ * be asked first (lib/analytics.ts, asksFirst()), it runs only once they press "Allow" under the wording
+ * that names it. Remarketing and ad personalisation stay off either way.
  */
 export const ADS_CONSENT_KEY = "rouang-ads-consent";
 
+type Choice = "granted" | "denied" | null;
+
+/** Whether ads measurement runs, from the two choices: the one rule for the tag and the conversion. */
+export function adsMeasurementOn(choice: Choice, adsChoice: Choice, asks: boolean) {
+  if (asks) return choice === "granted" && adsChoice === "granted";
+  return choice !== "denied" && adsChoice !== "denied";
+}
+
+function storedAdsChoice(): Choice {
+  const v = window.localStorage.getItem(ADS_CONSENT_KEY);
+  return v === "granted" || v === "denied" ? v : null;
+}
+
 export function hasAdsConsent() {
   try {
-    return window.localStorage.getItem(ADS_CONSENT_KEY) === "granted";
+    return adsMeasurementOn(storedChoice(), storedAdsChoice(), asksFirst());
   } catch {
     return false;
   }

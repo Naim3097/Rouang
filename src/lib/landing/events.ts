@@ -28,9 +28,9 @@ export function trackLanding(name: LandingEvent, params: Params = {}) {
 type Gtag = (command: "event", name: string, params?: Record<string, unknown>) => void;
 
 /**
- * The Google Ads lead conversion, fired once per stored enquiry, behind the same consent banner as
- * GA4: the Ads tag only exists once the visitor has allowed it under the wording that names ads
- * measurement (components/layout/Analytics.tsx, lib/landing/ads.ts), and only in production with
+ * The Google Ads lead conversion, fired once per stored enquiry, by the same rule as the Ads tag
+ * (lib/landing/ads.ts, adsMeasurementOn): wherever analytics runs and ads measurement has not been
+ * turned off, and where the visitor is asked first, only once they allowed it. Only in production with
  * both NEXT_PUBLIC_GOOGLE_ADS_ID and NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL set.
  * `transactionId` (the stored enquiry's id) lets Google count a repeated send once.
  */
