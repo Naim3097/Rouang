@@ -58,6 +58,11 @@ function subscribe(onChange: () => void) {
   };
 }
 
+/** A form on the page has answers that a reload would lose (the landing form marks itself). */
+function formInProgress() {
+  return !!document.querySelector("[data-form-dirty]");
+}
+
 /**
  * The Google tag, written only where analytics is on for the visitor. Consent Mode is declared
  * first, every storage denied by default, then updated to what the visitor allowed, so nothing
@@ -68,8 +73,8 @@ function subscribe(onChange: () => void) {
  *   (enhanced conversions, hashed emails and phone numbers): the Google Ads account is shared with other
  *   clients and has automatic enhanced conversions on, and the privacy notice promises Google none of it.
  *   Ad personalisation (remarketing) stays denied. The
- *   Ads destination sits in its own group, so the site's GA4 events never reach it; only the lead
- *   conversion is sent to it, by name (lib/landing/events.ts).
+ *   Ads destination sits in its own group, so the site's GA4 events never reach it; only the lead and
+ *   WhatsApp conversions are sent to it, by name (lib/landing/events.ts).
  */
 function bootScript(measurementId: string | null, adsId: string | null) {
   return [
@@ -194,6 +199,8 @@ export function Analytics({
     const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
     // Google's own switch for a property: while true, its tag sends nothing.
     if (measurementId) (window as unknown as Record<string, boolean>)[`ga-disable-${measurementId}`] = analytics === "denied";
+    // Ads allowed again on a page that kept its tag through a withdrawal (a form in progress, below).
+    if (adsId && adsNow) (window as unknown as Record<string, boolean>)[`ga-disable-${adsId}`] = false;
     // Turned back on where the tag is still on the page from before.
     if (!running && analytics === "granted") gtag?.("consent", "update", { analytics_storage: "granted" });
     if (withdrawAll || (adsRunning && !adsNow)) {
@@ -208,15 +215,22 @@ export function Analytics({
         }
       });
       // With Ads the page reloads without its tag. Analytics alone has stopped already, and a reload
-      // would lose what the visitor has typed into a form.
+      // would lose what the visitor has typed into a form: while the landing form has answers
+      // (StepForm, data-form-dirty) the page stays, with the tag switched off by Google's own switch
+      // for it and its consent denied above, and every conversion held back by the stored choice
+      // (lib/landing/events.ts); the next page loads without the tag.
       if (adsRunning) {
-        window.location.reload();
-        return;
+        if (adsId) (window as unknown as Record<string, boolean>)[`ga-disable-${adsId}`] = true;
+        if (!formInProgress()) {
+          window.location.reload();
+          return;
+        }
       }
     }
-    if (running && adsNow && !adsRunning) {
+    if (running && adsNow && !adsRunning && !formInProgress()) {
       // Ads measurement allowed on top of analytics already running: the tag was set up without the
-      // Ads destination, so the page reloads to set it up once, with both.
+      // Ads destination, so the page reloads to set it up once, with both (on the next page instead,
+      // while a form has answers).
       window.location.reload();
       return;
     }

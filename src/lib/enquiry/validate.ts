@@ -67,8 +67,8 @@ export type Enquiry = z.infer<typeof enquirySchema>;
 
 /* ——— The landing page's form (components/landing/b/StepForm.tsx) ———
    Its own schema, so the main form's validation stays exactly as it is. The project questions are
-   all required choices from fixed lists plus the area; the contact step requires a name and a phone
-   or WhatsApp number. The database needs a message of at least 10 characters, so when "anything
+   required choices from fixed lists plus the area (the property type, asked until 22 Dec 2026, is now
+   optional); the contact step requires a name and a phone or WhatsApp number. The database needs a message of at least 10 characters, so when "anything
    else" is left empty the message is composed from the project answers (composeLeadMessage). */
 
 const choice = <T extends readonly [string, ...string[]]>(options: T, message: string) =>
@@ -81,7 +81,9 @@ export const leadSchema = z.object({
   // A missing or unknown tag is the live page's: it is the only page that posts here.
   variant: z.enum(leadVariants).catch(LANDING_B_VARIANT),
   projectType: choice(leadProjectTypes, "Please choose what you’re planning."),
-  propertyType: choice(propertyTypes, "Please choose the type of property."),
+  // Asked until 22 Dec 2026; the three-screen form no longer asks it. An answer still has to be one
+  // of the list; none is stored as null.
+  propertyType: z.preprocess((v) => (v === "" || v == null ? null : v), choice(propertyTypes, "Please choose the type of property.").nullable()),
   budget: choice(leadBudgets, "Please choose a budget range, or Not sure yet."),
   location: z.string().trim().min(2, "Please tell us the area, for example Shah\u00a0Alam.").max(120, "Please keep the area under 120 characters."),
   timeline: choice(timelines, "Please choose when you’d like to start."),
@@ -101,9 +103,9 @@ export const leadSchema = z.object({
 
 export type Lead = z.infer<typeof leadSchema>;
 
-/** The project answers on one line: "Full home renovation · Semi-detached · RM300,000 to RM349,000 · Shah Alam · Within 3 months". */
+/** The project answers on one line: "Full home renovation · RM300,000 to RM349,000 · Shah Alam · Within 3 months" (with the property, where given). */
 export function leadSummary(l: Pick<Lead, "projectType" | "propertyType" | "budget" | "location" | "timeline">) {
-  return [l.projectType, l.propertyType, l.budget, l.location, l.timeline].join(" · ");
+  return [l.projectType, l.propertyType, l.budget, l.location, l.timeline].filter(Boolean).join(" · ");
 }
 
 /**

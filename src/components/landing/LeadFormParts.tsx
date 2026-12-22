@@ -17,36 +17,41 @@ export const EMPTY: Answers = { projectType: "", propertyType: "", budget: "", l
 const PHONE = /^\+?[\d\s\-().]{8,20}$/;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-/** The same rules and words as the server (lib/enquiry/validate.ts, leadSchema), checked as the visitor goes. */
-export function check(field: Field, raw: string): string | undefined {
+/**
+ * The same rules and words as the server (lib/enquiry/validate.ts, leadSchema), checked as the visitor
+ * goes. `words`: the same messages in the page's language (config/landing-b-ms.ts, form.errors), by
+ * field, with phoneEmpty for a missing number; the server's own where none is given.
+ */
+export function check(field: Field, raw: string, words?: Record<string, string> | null): string | undefined {
   const v = raw.trim();
+  const say = (key: string, fallback: string) => words?.[key] ?? fallback;
   switch (field) {
     case "projectType":
-      return v ? undefined : "Please choose what you’re planning.";
+      return v ? undefined : say("projectType", "Please choose what you’re planning.");
     case "propertyType":
-      return v ? undefined : "Please choose the type of property.";
+      return v ? undefined : say("propertyType", "Please choose the type of property.");
     case "budget":
-      return v ? undefined : "Please choose a budget range, or Not sure yet.";
+      return v ? undefined : say("budget", "Please choose a budget range, or Not sure yet.");
     case "location":
-      return v.length >= 2 ? undefined : "Please tell us the area, for example Shah\u00a0Alam.";
+      return v.length >= 2 ? undefined : say("location", "Please tell us the area, for example Shah\u00a0Alam.");
     case "timeline":
-      return v ? undefined : "Please choose when you’d like to start.";
+      return v ? undefined : say("timeline", "Please choose when you’d like to start.");
     case "name":
-      return v.length >= 2 ? undefined : "Please tell us your name.";
+      return v.length >= 2 ? undefined : say("name", "Please tell us your name.");
     case "phone":
-      if (!v) return "Please give a phone or WhatsApp number, so we can reply.";
-      return PHONE.test(v) && v.replace(/\D/g, "").length >= 8 ? undefined : "Please include the full number, for example +60 12 345 6789.";
+      if (!v) return say("phoneEmpty", "Please give a phone or WhatsApp number, so we can reply.");
+      return PHONE.test(v) && v.replace(/\D/g, "").length >= 8 ? undefined : say("phone", "Please include the full number, for example +60 12 345 6789.");
     case "email":
-      return !v || EMAIL.test(v) ? undefined : "That email address doesn’t look right.";
+      return !v || EMAIL.test(v) ? undefined : say("email", "That email address doesn’t look right.");
     case "details":
       return undefined;
   }
 }
 
-export function validate(fields: Field[], answers: Answers): Errors {
+export function validate(fields: Field[], answers: Answers, words?: Record<string, string> | null): Errors {
   const errors: Errors = {};
   for (const f of fields) {
-    const message = check(f, answers[f]);
+    const message = check(f, answers[f], words);
     if (message) errors[f] = message;
   }
   return errors;

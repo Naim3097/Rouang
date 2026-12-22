@@ -1,6 +1,6 @@
 /**
- * The Google Ads landing page's shared facts and rule (the page itself: config/landing-b.ts,
- * app/home-renovation-klang-valley). Variant A (/renovation-contractor-klang-valley) was retired on
+ * The Google Ads landing page's shared facts and rule (the page itself: config/landing-b.ts and, in
+ * Malay, config/landing-b-ms.ts; app/home-renovation-klang-valley and app/renovasi-klang-valley). Variant A (/renovation-contractor-klang-valley) was retired on
  * 2 Dec 2026; its words are archived outside the website, in ROUANG/snapshots/landing-ab-2026-12-02.
  *
  * Rule, as for the services' offers: a line that depends on something the company has not

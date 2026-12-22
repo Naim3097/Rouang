@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { Mark } from "@/components/brand/Brand";
 import { track } from "@/lib/analytics";
+import { trackWhatsApp } from "@/lib/landing/events";
 
 /**
  * The way to start a conversation stays one tap away once the visitor is past the first screen: the
@@ -120,7 +121,7 @@ export function ContactButton({ whatsapp }: { whatsapp: string | null }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => {
-                  track("whatsapp_click", { location: "contact_button" });
+                  trackWhatsApp("contact_button");
                   close();
                 }}
                 className={linkClass}

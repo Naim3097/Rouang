@@ -42,7 +42,18 @@ const subscribeNever = () => () => {};
  * control. Every frame carries its caption: the project and ROUANG's role, and on a render, "Design
  * proposal" on the picture itself.
  */
-export function Gallery({ slides, label, children }: { slides: Slide[]; label: string; children?: React.ReactNode }) {
+export function Gallery({
+  slides,
+  label,
+  words = { proposal: "Design proposal", previous: "Previous pictures", more: "Next pictures" },
+  children,
+}: {
+  slides: Slide[];
+  label: string;
+  /** The page's language: the label on a render, and the arrows' names. */
+  words?: { proposal: string; previous: string; more: string };
+  children?: React.ReactNode;
+}) {
   const strip = useRef<HTMLUListElement>(null);
   const [edge, setEdge] = useState({ start: true, end: false });
   // Film renders nothing on the server either, so the page's first HTML is the same.
@@ -100,7 +111,7 @@ export function Gallery({ slides, label, children }: { slides: Slide[]; label: s
                   style={s.kind === "photo" ? { objectPosition: s.focus } : undefined}
                 />
                 {s.kind === "loop" && loops ? <Film sources={[{ src: s.src }]} label={s.alt} compact /> : null}
-                {s.kind === "photo" && s.proposal ? <span className="lpb-proposal t-label">Design proposal</span> : null}
+                {s.kind === "photo" && s.proposal ? <span className="lpb-proposal t-label">{words.proposal}</span> : null}
               </div>
               <figcaption className="t-caption mt-3 text-mouse">{s.caption}</figcaption>
             </figure>
@@ -109,10 +120,10 @@ export function Gallery({ slides, label, children }: { slides: Slide[]; label: s
       </ul>
       <div className="lpb-gallery-controls page-x">
         <div className="flex gap-2">
-          <button type="button" onClick={() => move(-1)} disabled={edge.start} aria-label="Previous pictures" className="lpb-arrow">
+          <button type="button" onClick={() => move(-1)} disabled={edge.start} aria-label={words.previous} className="lpb-arrow">
             <Chevron flip />
           </button>
-          <button type="button" onClick={() => move(1)} disabled={edge.end} aria-label="Next pictures" className="lpb-arrow">
+          <button type="button" onClick={() => move(1)} disabled={edge.end} aria-label={words.more} className="lpb-arrow">
             <Chevron />
           </button>
         </div>

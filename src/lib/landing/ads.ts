@@ -5,8 +5,11 @@ import { asksFirst, storedChoice } from "@/lib/analytics";
  * form), created 18 Dec 2026 in the agency's Google Ads account that runs ROUANG's Search ads. The
  * variables replace these values, or switch Ads measurement off when either is set to nothing:
  *
- *   NEXT_PUBLIC_GOOGLE_ADS_ID          the account's conversion ID (AW-…)
- *   NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL  the conversion's label
+ *   NEXT_PUBLIC_GOOGLE_ADS_ID              the account's conversion ID (AW-…)
+ *   NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL      the conversion's label
+ *   NEXT_PUBLIC_GOOGLE_ADS_WHATSAPP_LABEL  the second conversion's: "ROUANG | WhatsApp click | rouang.com"
+ *                                          (Contact), created 22 Dec 2026; a press on any WhatsApp link.
+ *                                          Set to nothing, WhatsApp presses are not sent to Ads.
  *
  * Both are public by nature (they appear in the page), and both are checked here because they are
  * written into the tag's inline script. With either missing or malformed, no Ads tag loads at all.
@@ -22,9 +25,17 @@ import { asksFirst, storedChoice } from "@/lib/analytics";
  */
 export const PRIVACY_NOTICE_COVERS_ADS = true;
 
+/**
+ * The WhatsApp conversion's label, from Google Ads (Goals > Conversions > the action > Tag setup).
+ * A secondary action: reported in "All conv." only, so it changes no bidding, and the shared account's
+ * Contacts goal, which other clients' campaigns use, is left as it was.
+ */
+const WHATSAPP_LABEL = "9ILZCLrn99EdEOKw64w-";
+
 function adsConfig() {
   const id = (process.env.NEXT_PUBLIC_GOOGLE_ADS_ID ?? "AW-16669923426").trim();
   const leadLabel = (process.env.NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL ?? "sx-QCJbjkM8dEOKw64w-").trim();
+  const whatsappLabel = (process.env.NEXT_PUBLIC_GOOGLE_ADS_WHATSAPP_LABEL ?? WHATSAPP_LABEL).trim();
   if (!id || !leadLabel) return null;
   // Said on the server only (the build log and the server's own log), never in a visitor's console.
   const say = typeof window === "undefined" ? console.warn : () => {};
@@ -38,10 +49,11 @@ function adsConfig() {
     );
     return null;
   }
-  return { id, leadLabel };
+  // A malformed WhatsApp label only switches that conversion off.
+  return { id, leadLabel, whatsappLabel: /^[\w-]{4,64}$/.test(whatsappLabel) ? whatsappLabel : null };
 }
 
-export const GOOGLE_ADS: { id: string; leadLabel: string } | null = adsConfig();
+export const GOOGLE_ADS: { id: string; leadLabel: string; whatsappLabel: string | null } | null = adsConfig();
 
 /**
  * The ads-measurement choice, kept apart from the analytics choice (lib/analytics.ts, CONSENT_KEY):

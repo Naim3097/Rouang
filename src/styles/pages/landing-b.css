@@ -7,17 +7,27 @@
    colours: Chinese Black, Milky White, their steps and the Rikyū green, as everywhere. No labels
    over headings, no arrows, no underlined links. */
 
-/* ——— Hero: Rembayung ———
-   The pavilion with the restaurant's name, and the words. On a phone or a tablet held upright the
+/* ——— Hero: a finished home, or Rembayung ———
+   Two faces (config/landing-b.ts, hero.faces), one shown: the home by default, Rembayung once the
+   address names a shop or restaurant ad group (lib/landing/routes.ts sets data-lp-face on <html>
+   before the first paint). The one not shown takes no room and loads nothing more.
+   The picture and the words. On a phone or a tablet held upright the
    picture fills the top of the screen and fades into Chinese Black, the title rising into the fade,
    so picture and words read as one (15 Dec 2026: the hard edge under the old band felt rigid). On a
    wide screen the picture fills the right of the hero, top to bottom and to the edge, fading into
    Chinese Black under the words on the left, so the pavilion and its name stay clear of them. The
    picture is the page's first paint and its LCP. */
+html:not([data-lp-face="commercial"]) .lpb-face-commercial,
+html[data-lp-face="commercial"] .lpb-face-home {
+  display: none;
+}
+
 .lpb-hero {
-  --band: clamp(21rem, 60svh, 38rem);
+  /* 22 Dec 2026: lower than before (60svh), so the title, both buttons and the facts are on a phone's
+     first screen. */
+  --band: clamp(15rem, 44svh, 34rem);
   /* How far the words rise into the picture's fade. */
-  --rise: clamp(4.5rem, 15svh, 8.5rem);
+  --rise: clamp(3.5rem, 11svh, 7rem);
   position: relative;
   isolation: isolate;
   background: var(--color-ink);
@@ -117,32 +127,18 @@
   }
 }
 
-/* The promise, matched to the ad (AdMatch.tsx): every variant in one cell, only one shown, so the
-   line keeps the height of the longest and nothing moves when it changes. */
+/* What ROUANG is, and (from a tablet up) the promise. */
 .lpb-hero-line {
   margin-top: 1.125rem;
   max-width: 36rem;
   color: rgb(243 243 243 / 0.84);
 }
 
-.lpb-match {
-  display: grid;
-}
-
-.lpb-match > span {
-  grid-area: 1 / 1;
-  visibility: hidden;
-}
-
-.lpb-match > [data-shown] {
-  visibility: visible;
-}
-
 .lpb-hero-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-top: 1.75rem;
+  margin-top: 1.5rem;
 }
 
 /* A narrow phone: each button the full width, the ring at its end, one above the other. */
@@ -166,59 +162,6 @@
   text-wrap: balance;
 }
 
-/* Who ROUANG works for: an icon and a word each, on one line where they fit. */
-.lpb-sectors {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.625rem 1.5rem;
-  margin-top: 1.375rem;
-  font-size: var(--fs-meta);
-  color: rgb(243 243 243 / 0.9);
-}
-
-.lpb-sectors > li {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.lpb-sector-icon {
-  flex: none;
-  width: 1.25rem;
-  height: 1.25rem;
-}
-
-/* A chip, unlike the line it replaced, takes only the width of the wording shown, so the icon stays
-   beside its words: the other ad groups' wordings take no room. */
-.lpb-sectors .lpb-match > span:not([data-shown]) {
-  display: none;
-}
-
-/* A phone: three tiles in a row, the icon over the words. */
-@media (max-width: 47.99rem) {
-  .lpb-sectors {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.75rem;
-    max-width: 24rem;
-    margin-inline: auto;
-    margin-top: 1.5rem;
-    font-size: 0.875rem;
-    line-height: 1.3;
-  }
-
-  .lpb-sectors > li {
-    flex-direction: column;
-    gap: 0.5rem;
-    text-wrap: balance;
-  }
-
-  .lpb-sector-icon {
-    width: 1.625rem;
-    height: 1.625rem;
-  }
-}
-
 /* What the picture shows and ROUANG's part in it: the hero's last line on a phone or an upright
    tablet, under the words the picture fades into. */
 .lpb-hero-caption {
@@ -239,7 +182,6 @@
     margin-inline: auto;
   }
 
-  .lpb-sectors,
   .lpb-hero-actions {
     justify-content: center;
   }
@@ -339,8 +281,15 @@
   padding-block: clamp(3.5rem, 9vw, 6.5rem);
 }
 
+/* The line on timing, ahead of Raya, under the title. */
+.lpb-plan-when {
+  margin-top: 0.875rem;
+  max-width: 34rem;
+  text-wrap: pretty;
+}
+
 .lpb-plan {
-  margin-top: clamp(1.75rem, 4vw, 2.75rem);
+  margin-top: clamp(1.5rem, 3.5vw, 2.5rem);
 }
 
 .lpb-plan-grid {
@@ -832,12 +781,72 @@
   gap: 0.5rem;
 }
 
+/* The budget and the start, on one screen (22 Dec 2026): each list under its own question, the two
+   lists close together. The screen's own question is for a screen reader; the two lists' questions
+   are what shows. */
+.lpb-group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.lpb-group + .lpb-group {
+  margin-top: 1.5rem;
+}
+
+.lpb-sublegend {
+  float: left;
+  width: 100%;
+  margin-bottom: 0.75rem;
+  padding: 0;
+  font-size: var(--fs-lead);
+  font-weight: 400;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.lpb-sublegend + * {
+  clear: both;
+}
+
 /* As many columns as fit an answer whole (a budget range on one line): one in the desktop card, two
    on a tablet; rows of one height. */
 @media (min-width: 40rem) {
   .lpb-options {
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
     grid-auto-rows: 1fr;
+  }
+
+  .lpb-options[data-compact] {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 11.5rem), 1fr));
+  }
+}
+
+/* On a phone, two to a row and a little lower, so both lists fit one screen; the chosen answer is
+   shown by its fill, so the ring steps aside. */
+@media (max-width: 39.99rem) {
+  .lpb-options[data-compact] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: 0.4375rem;
+  }
+
+  .lpb-options[data-compact] > .lpb-option {
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: 0.375rem 0.5rem;
+    font-size: 0.875rem;
+    text-align: center;
+  }
+
+  /* A budget range is read whole: never "RM200k" on one line and "– RM249k" on the next. */
+  .lpb-options[data-field="budget"] > .lpb-option > span:not(.lpb-dot) {
+    white-space: nowrap;
+  }
+
+  .lpb-options[data-compact] .lpb-dot {
+    display: none;
   }
 }
 

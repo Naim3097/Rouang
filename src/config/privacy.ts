@@ -38,6 +38,12 @@
  * own paragraph: it runs as the Pixel does, and only once allowed where visitors are asked first. It is
  * told that an enquiry was sent, never what it said, and remarketing and ad personalisation stay off.
  * Google Analytics' own advertising features are still off.
+ *
+ * 22 Dec 2026: Google Ads is also told when a WhatsApp button is pressed (a second conversion, for the
+ * same ads, lib/landing/events.ts), in both languages: never the message, the number or who pressed it.
+ * The renovation enquiry page is now in two languages (/renovasi-klang-valley) and asks three screens:
+ * the property type, the email and further details are no longer asked, and "What you have to give
+ * us" says so.
  */
 
 export type NoticeSection = { id: string; title: string; paragraphs: string[]; list?: string[] };
@@ -93,7 +99,7 @@ export function privacyNotice({ controller, registrationNo, address, contact }: 
         id: "required",
         title: "What you have to give us",
         paragraphs: [
-          "On our main enquiry form, your name, a way to reply (email or phone), whether the project is for a home or a business, and a short message are needed for us to answer; everything else is optional. On our renovation enquiry page, what you are planning, your name, a phone number, the area, the type of property, a budget range (or \"Not sure yet\") and when you would like to start are needed to send the form; your email address and any further details are optional. If you leave out what is needed, we cannot reply.",
+          "On our main enquiry form, your name, a way to reply (email or phone), whether the project is for a home or a business, and a short message are needed for us to answer; everything else is optional. On our renovation enquiry pages, in English and Bahasa Malaysia, what you are planning, a budget range (or \"Not sure yet\"), when you would like to start, the area, your name and a phone number are needed to send the form. If you leave out what is needed, we cannot reply.",
         ],
       },
       {
@@ -111,7 +117,7 @@ export function privacyNotice({ controller, registrationNo, address, contact }: 
         paragraphs: [
           "We use Google Analytics to understand how people use the site, for example which pages are read and whether the enquiry form is used. It sets cookies and receives information such as the pages you visit and your type of device. When you send an enquiry it is told the kind of project and any budget range you chose, but not your name, phone number, email address or message. Its advertising features are switched off.",
           "We also use the Meta Pixel, from the company that runs Facebook and Instagram. It sets cookies and tells Meta which pages you visit, when you send an enquiry or press a WhatsApp, phone or email link, and technical details such as your internet address and browser. It does not give Meta your name, phone number, email address or anything you wrote in a form. We use it to see whether our ads lead to enquiries, and to show our ads to people who have visited this site or may be interested in our work. Meta can link this information to your Facebook or Instagram account and uses it under its own privacy policy, at facebook.com/privacy/policy. You can also limit ads based on it in your Facebook or Instagram ad settings.",
-          "We also use Google Ads conversion measurement, to see whether our Google ads lead to enquiries. It sets cookies, including when you arrive from one of our Google ads, and tells Google when you send an enquiry through our form, with technical details such as your internet address and browser. It does not give Google your name, phone number, email address or anything you wrote in the form, and we do not use it to show you personalised ads or to follow you with our ads on other sites.",
+          "We also use Google Ads conversion measurement, to see whether our Google ads lead to enquiries. It sets cookies, including when you arrive from one of our Google ads, and tells Google when you send an enquiry through our form or press one of our WhatsApp buttons, with technical details such as your internet address and browser. It does not give Google your name, phone number, email address or anything you wrote in the form, and we do not use it to show you personalised ads or to follow you with our ads on other sites.",
           "All three run from your first page unless you turn them off. To do that, press \"Turn off\" in the message shown on your first visit, or use the \"Cookie settings\" link at the bottom of any page. We then delete their cookies and do not run them again in that browser unless you allow it. If your device is set to a European time zone, or your browser blocks storage or asks sites not to share your data, Google Analytics and Google Ads measurement run only after you allow them and the Meta Pixel does not run at all. Google explains how it uses this information at policies.google.com/technologies/partner-sites.",
         ],
       },
@@ -177,7 +183,7 @@ export function privacyNotice({ controller, registrationNo, address, contact }: 
         id: "wajib",
         title: "Maklumat yang wajib diberikan",
         paragraphs: [
-          "Di borang pertanyaan utama kami, nama anda, cara untuk dihubungi (e-mel atau telefon), sama ada projek untuk rumah atau perniagaan, dan mesej ringkas diperlukan untuk kami membalas; maklumat lain adalah pilihan. Di halaman pertanyaan pengubahsuaian kami, apa yang anda rancang, nama anda, nombor telefon, kawasan, jenis hartanah, anggaran bajet (atau \"Not sure yet\") dan bila anda ingin bermula diperlukan untuk menghantar borang; e-mel dan butiran lain adalah pilihan. Tanpa maklumat yang diperlukan, kami tidak dapat membalas.",
+          "Di borang pertanyaan utama kami, nama anda, cara untuk dihubungi (e-mel atau telefon), sama ada projek untuk rumah atau perniagaan, dan mesej ringkas diperlukan untuk kami membalas; maklumat lain adalah pilihan. Di halaman pertanyaan pengubahsuaian kami, dalam bahasa Inggeris dan Bahasa Malaysia, apa yang anda rancang, anggaran bajet (atau \"Belum pasti\"), bila anda ingin bermula, kawasan, nama anda dan nombor telefon diperlukan untuk menghantar borang. Tanpa maklumat yang diperlukan, kami tidak dapat membalas.",
         ],
       },
       {
@@ -195,7 +201,7 @@ export function privacyNotice({ controller, registrationNo, address, contact }: 
         paragraphs: [
           "Kami menggunakan Google Analytics untuk memahami cara laman ini digunakan, contohnya halaman yang dibaca dan sama ada borang pertanyaan digunakan. Ia menetapkan kuki dan menerima maklumat seperti halaman yang anda lawati dan jenis peranti anda. Apabila anda menghantar pertanyaan, ia menerima jenis projek dan julat bajet yang anda pilih (jika ada), tetapi bukan nama, nombor telefon, alamat e-mel atau mesej anda. Ciri pengiklanannya dimatikan.",
           "Kami juga menggunakan Meta Pixel, daripada syarikat yang mengendalikan Facebook dan Instagram. Ia menetapkan kuki dan memberitahu Meta halaman yang anda lawati, apabila anda menghantar pertanyaan atau menekan pautan WhatsApp, telefon atau e-mel, serta butiran teknikal seperti alamat internet dan pelayar anda. Ia tidak memberikan Meta nama, nombor telefon, alamat e-mel atau apa-apa yang anda tulis dalam borang. Kami menggunakannya untuk mengetahui sama ada iklan kami menghasilkan pertanyaan, dan untuk menunjukkan iklan kami kepada orang yang pernah melawat laman ini atau mungkin berminat dengan kerja kami. Meta boleh mengaitkan maklumat ini dengan akaun Facebook atau Instagram anda dan menggunakannya di bawah dasar privasinya sendiri, di facebook.com/privacy/policy. Anda juga boleh mengehadkan iklan berdasarkan maklumat ini dalam tetapan iklan Facebook atau Instagram anda.",
-          "Kami juga menggunakan pengukuran penukaran Google Ads, untuk mengetahui sama ada iklan Google kami menghasilkan pertanyaan. Ia menetapkan kuki, termasuk apabila anda tiba daripada salah satu iklan Google kami, dan memberitahu Google apabila anda menghantar pertanyaan melalui borang kami, bersama butiran teknikal seperti alamat internet dan pelayar anda. Ia tidak memberikan Google nama, nombor telefon, alamat e-mel atau apa-apa yang anda tulis dalam borang, dan kami tidak menggunakannya untuk menunjukkan iklan yang diperibadikan kepada anda atau mengekori anda dengan iklan kami di laman lain.",
+          "Kami juga menggunakan pengukuran penukaran Google Ads, untuk mengetahui sama ada iklan Google kami menghasilkan pertanyaan. Ia menetapkan kuki, termasuk apabila anda tiba daripada salah satu iklan Google kami, dan memberitahu Google apabila anda menghantar pertanyaan melalui borang kami atau menekan salah satu butang WhatsApp kami, bersama butiran teknikal seperti alamat internet dan pelayar anda. Ia tidak memberikan Google nama, nombor telefon, alamat e-mel atau apa-apa yang anda tulis dalam borang, dan kami tidak menggunakannya untuk menunjukkan iklan yang diperibadikan kepada anda atau mengekori anda dengan iklan kami di laman lain.",
           "Ketiga-tiganya berjalan dari halaman pertama anda melainkan anda mematikannya. Untuk mematikannya, tekan \"Turn off\" dalam mesej yang dipaparkan semasa lawatan pertama anda, atau gunakan pautan \"Cookie settings\" di bahagian bawah mana-mana halaman. Kami kemudian memadam kuki ketiga-tiganya dan tidak menjalankannya lagi dalam pelayar itu melainkan anda membenarkannya. Jika peranti anda ditetapkan kepada zon waktu Eropah, atau pelayar anda menyekat storan atau meminta laman web supaya tidak berkongsi data anda, Google Analytics dan pengukuran Google Ads hanya berjalan selepas anda membenarkannya dan Meta Pixel tidak berjalan langsung.",
         ],
       },

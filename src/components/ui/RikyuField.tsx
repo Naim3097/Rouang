@@ -27,6 +27,7 @@ export function RikyuField({
   id?: string;
   "aria-labelledby"?: string;
   "aria-label"?: string;
+  "data-section"?: string;
 }) {
   return (
     // A rounded panel sits inside the page's margins, so the header does not take its tone from it

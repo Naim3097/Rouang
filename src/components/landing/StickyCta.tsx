@@ -3,7 +3,7 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { Mark } from "@/components/brand/Brand";
 import { WhatsAppGlyph } from "@/components/ui/WhatsAppGlyph";
-import { track } from "@/lib/analytics";
+import { trackWhatsApp } from "@/lib/landing/events";
 import { ENQUIRY_ANCHOR } from "@/lib/landing/routes";
 import { getSent, subscribePlan } from "./b/plan";
 
@@ -32,7 +32,18 @@ const subscribeNarrow = (onChange: () => void) => {
   return () => query.removeEventListener("change", onChange);
 };
 
-export function StickyCta({ label, whatsapp, location }: { label: string; whatsapp: string | null; location: string }) {
+export function StickyCta({
+  label,
+  whatsapp,
+  whatsappLabel = "Message ROUANG on WhatsApp (opens WhatsApp)",
+  location,
+}: {
+  label: string;
+  whatsapp: string | null;
+  /** The WhatsApp logo's name, for a screen reader, in the page's language. */
+  whatsappLabel?: string;
+  location: string;
+}) {
   const [past, setPast] = useState(false);
   const narrow = useSyncExternalStore(subscribeNarrow, () => window.matchMedia(NARROW).matches, () => false);
   const [barBlocked, setBarBlocked] = useState(false);
@@ -44,7 +55,8 @@ export function StickyCta({ label, whatsapp, location }: { label: string; whatsa
   useEffect(() => {
     // Past it only once it has left by the top, not while it is still below the screen. Without it
     // (no hero buttons), from the start: the body's first report says so.
-    const after = document.querySelector("[data-sticky-after]");
+    // The one on screen: the hero has two faces, one hidden (config/landing-b.ts, hero.faces).
+    const after = [...document.querySelectorAll("[data-sticky-after]")].find((el) => el.getClientRects().length > 0) ?? null;
     const pastHero = new IntersectionObserver(([entry]) => {
       setPast(after ? !entry.isIntersecting && entry.boundingClientRect.top < 0 : true);
     });
@@ -110,8 +122,8 @@ export function StickyCta({ label, whatsapp, location }: { label: string; whatsa
           rel="noopener noreferrer"
           inert={!float}
           aria-hidden={!float}
-          aria-label="Message ROUANG on WhatsApp (opens WhatsApp)"
-          onClick={() => track("whatsapp_click", { location })}
+          aria-label={whatsappLabel}
+          onClick={() => trackWhatsApp(location)}
           className={`ml-auto grid size-[3.375rem] shrink-0 place-items-center rounded-full bg-ink text-kapur shadow-[0_14px_34px_-14px_rgb(0_0_0/0.6)] ring-1 ring-kapur/45 lg:mb-3 ${motion} ${shown(float)}`}
         >
           <WhatsAppGlyph className="size-[1.625rem]" />

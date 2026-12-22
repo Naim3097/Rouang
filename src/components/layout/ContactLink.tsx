@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import { track } from "@/lib/analytics";
+import { trackWhatsApp } from "@/lib/landing/events";
 
 /** WhatsApp, phone and email links that report a conversion event when used (and, through EntryPoints.tsx, a row in the Sheet). */
 export function ContactLink({
@@ -9,12 +10,15 @@ export function ContactLink({
   kind,
   location,
   className = "",
+  opens = " (opens WhatsApp)",
   children,
 }: {
   href: string;
   kind: "whatsapp" | "phone" | "email";
   location: string;
   className?: string;
+  /** For a screen reader, after a WhatsApp link's words: it opens WhatsApp. In the page's language. */
+  opens?: string;
   children: ReactNode;
 }) {
   const external = kind === "whatsapp";
@@ -25,11 +29,11 @@ export function ContactLink({
       className={className}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       onClick={() =>
-        kind === "whatsapp" ? track("whatsapp_click", { location }) : track("contact_click", { method: kind, location })
+        kind === "whatsapp" ? trackWhatsApp(location) : track("contact_click", { method: kind, location })
       }
     >
       {children}
-      {external ? <span className="visually-hidden"> (opens WhatsApp)</span> : null}
+      {external ? <span className="visually-hidden">{opens}</span> : null}
     </a>
   );
 }

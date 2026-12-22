@@ -30,10 +30,10 @@ export const timelines = ["As soon as possible", "Within 3 months", "In 3 to 6 m
 export type Category = (typeof categories)[number]["value"];
 
 /*
- * The paid landing page's form (components/landing/b/StepForm.tsx, one question per screen). Homes
- * only, so every lead is stored as residential; the answers are kept in the same columns as the
- * main form's (project_type, budget, timeline) plus property_type
- * (supabase/migrations/20261201000000_*.sql).
+ * The paid landing page's form (components/landing/b/StepForm.tsx, three screens since 22 Dec 2026).
+ * Every lead is stored as residential; the answers are kept in the same columns as the main form's
+ * (project_type, budget, timeline), plus property_type for leads from before 22 Dec 2026, when it was
+ * still asked (supabase/migrations/20261201000000_*.sql).
  * The main form keeps its own lists above, and its validation never accepts these.
  */
 

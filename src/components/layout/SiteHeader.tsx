@@ -4,8 +4,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Mark, Wordmark } from "@/components/brand/Brand";
+import { LandingLangSwitch } from "@/components/landing/LandingLangSwitch";
 import { LandingSectionNav } from "@/components/landing/LandingSectionNav";
-import { ENQUIRY_ANCHOR, isLandingPath } from "@/lib/landing/routes";
+import { ENQUIRY_ANCHOR, LANDING_CHROME, isLandingPath, landingLang } from "@/lib/landing/routes";
 import type { NavItem } from "@/lib/nav";
 import { MobileMenu } from "./MobileMenu";
 
@@ -94,9 +95,11 @@ export function SiteHeader({ whatsapp, nav }: { whatsapp: string | null; nav: Na
     };
   }, [pathname]);
 
-  // A paid landing page keeps only the wordmark (still a link home), one button to its form and, on a
-  // wide screen, links to its own sections (LandingSectionNav).
+  // A paid landing page keeps only the wordmark (still a link home), the link to the page in its other
+  // language, one button to its form and, on a wide screen, links to its own sections
+  // (LandingSectionNav), all in the page's language.
   const landing = isLandingPath(pathname);
+  const lang = landingLang(pathname) ?? "en";
 
   // Solid background and hide-on-scroll come from the scroll position alone. On a landing page's
   // wide screens (1024px and up, where it has no sticky bar) the header stays: its button is then
@@ -166,8 +169,9 @@ export function SiteHeader({ whatsapp, nav }: { whatsapp: string | null; nav: Na
         </Link>
 
         {landing ? (
-          <div className="flex items-center gap-8 xl:gap-10">
-          <LandingSectionNav />
+          <div lang={lang === "ms" ? "ms-MY" : undefined} className="flex items-center gap-3 sm:gap-6 xl:gap-10">
+          <LandingSectionNav lang={lang} />
+          <LandingLangSwitch lang={lang} />
           <a
             href={`#${ENQUIRY_ANCHOR}`}
             data-cta-location="header"
@@ -175,7 +179,7 @@ export function SiteHeader({ whatsapp, nav }: { whatsapp: string | null; nav: Na
               dark ? "border-kapur/60" : "border-ink/45"
             }`}
           >
-            <span className="whitespace-nowrap">Discuss your project</span>
+            <span className="whitespace-nowrap">{LANDING_CHROME[lang].action}</span>
             <Mark className="hidden h-5 w-5 sm:block" />
           </a>
           </div>

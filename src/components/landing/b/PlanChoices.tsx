@@ -37,6 +37,7 @@ export function answerPlan(value: string, variant: string, glide: boolean) {
  */
 export function PlanChoices({
   options,
+  labels = {},
   notes,
   icons,
   kept,
@@ -47,6 +48,8 @@ export function PlanChoices({
   variant,
 }: {
   options: readonly string[];
+  /** How each answer is shown, where it differs from the value the form keeps (the page's language). */
+  labels?: Record<string, string>;
   notes: Record<string, string>;
   icons: Record<string, IconName>;
   kept: string;
@@ -79,7 +82,7 @@ export function PlanChoices({
             <button key={o} type="button" aria-pressed={chosen === o} aria-describedby={`${id}-${i}`} className="lpb-plan-choice" onClick={() => pick(o)}>
               {icons[o] ? <Icon name={icons[o]} className="lpb-plan-icon" /> : null}
               <span className="lpb-plan-ring" aria-hidden="true" />
-              <span className="lpb-plan-name">{o}</span>
+              <span className="lpb-plan-name">{labels[o] ?? o}</span>
               <span id={`${id}-${i}`} className="lpb-plan-note">
                 {notes[o]}
               </span>
@@ -88,7 +91,7 @@ export function PlanChoices({
             <a key={o} href={`#${heroPlanAnchor(i)}`} className="lpb-plan-choice">
               {icons[o] ? <Icon name={icons[o]} className="lpb-plan-icon" /> : null}
               <span className="lpb-plan-ring" aria-hidden="true" />
-              <span className="lpb-plan-name">{o}</span>
+              <span className="lpb-plan-name">{labels[o] ?? o}</span>
               <span className="lpb-plan-note">{notes[o]}</span>
             </a>
           ),
@@ -99,7 +102,7 @@ export function PlanChoices({
         {asked && chosen ? (
           <>
             <p>
-              <span className="font-medium">{chosen}.</span> <span className="text-ink-soft">{kept}</span>
+              <span className="font-medium">{labels[chosen] ?? chosen}.</span> <span className="text-ink-soft">{kept}</span>
             </p>
             <div className="lpb-plan-actions">
               <ButtonLink

@@ -1,14 +1,12 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { LANDING_SECTIONS } from "@/lib/landing/routes";
+import { LANDING_CHROME, LANDING_SECTIONS, type LandingLang } from "@/lib/landing/routes";
 
 const subscribeNever = () => () => {};
 /** The ids of the sections present on the page, as one string (a stable snapshot). */
 const presentNow = () =>
-  LANDING_SECTIONS.filter((s) => document.getElementById(s.id))
-    .map((s) => s.id)
-    .join(" ");
+  LANDING_SECTIONS.filter((id) => document.getElementById(id)).join(" ");
 
 /**
  * The landing page's sections, as links in the header on a wide screen (1024px and up, where the
@@ -16,7 +14,7 @@ const presentNow = () =>
  * The section being read is marked (aria-current, set in Medium, as the site's own navigation marks
  * the page you are on). In-page links only: nothing here leaves the page.
  */
-export function LandingSectionNav() {
+export function LandingSectionNav({ lang }: { lang: LandingLang }) {
   const present = useSyncExternalStore(subscribeNever, presentNow, () => "");
   const [current, setCurrent] = useState<string | null>(null);
 
@@ -40,7 +38,7 @@ export function LandingSectionNav() {
     return () => io.disconnect();
   }, [present]);
 
-  const links = LANDING_SECTIONS.filter((s) => present.split(" ").includes(s.id));
+  const links = LANDING_SECTIONS.filter((id) => present.split(" ").includes(id)).map((id) => ({ id, label: LANDING_CHROME[lang].sections[id] }));
   if (!links.length) return null;
   return (
     <nav aria-label="On this page" className="hidden lg:block">

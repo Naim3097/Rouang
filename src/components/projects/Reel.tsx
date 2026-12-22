@@ -28,6 +28,7 @@ export function Reel({
   seconds,
   title,
   className = "",
+  words = { play: "Play the film", loading: "Loading the film", label: "Film: {title}", sound: "with sound" },
 }: {
   src: string;
   av1?: string;
@@ -37,6 +38,8 @@ export function Reel({
   seconds: number;
   title: string;
   className?: string;
+  /** The button's and the film's words, for a page in another language ("{title}": the film's title). */
+  words?: { play: string; loading: string; label: string; sound: string };
 }) {
   const video = useRef<HTMLVideoElement>(null);
   const [phase, setPhase] = useState<"idle" | "starting" | "playing">("idle");
@@ -62,7 +65,7 @@ export function Reel({
           playsInline
           controls={phase !== "idle"}
           onPlaying={() => setPhase("playing")}
-          aria-label={`Film: ${title}`}
+          aria-label={words.label.replace("{title}", title)}
           tabIndex={phase === "idle" ? -1 : 0}
         >
           {av1 ? <source src={av1} type={'video/mp4; codecs="av01.0.09M.08, mp4a.40.2"'} /> : null}
@@ -87,14 +90,14 @@ export function Reel({
             {/* The site's pill with the mark in its ring (Button.tsx), drawn here as part of the frame. */}
             <span className="btn btn-solid-light relative">
               <span>
-                {phase === "starting" ? "Loading the film" : "Play the film"}
+                {phase === "starting" ? words.loading : words.play}
                 <span className="tabular-nums"> · {time}</span>
               </span>
               <span className="btn-ring" aria-hidden="true">
                 <Mark className="h-[1.85rem] w-[1.85rem]" />
               </span>
             </span>
-            <span className="visually-hidden">: {title}, with sound</span>
+            <span className="visually-hidden">: {title}, {words.sound}</span>
           </button>
         ) : null}
       </div>
