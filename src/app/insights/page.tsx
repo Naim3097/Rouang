@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { insightImage, insightMeta } from "@/components/insights/imagery";
+import { insightImage, insightLang, insightMeta, insightWords } from "@/components/insights/imagery";
 import { InsightPicture } from "@/components/insights/InsightPicture";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Label, TitlePair } from "@/components/ui/Typography";
@@ -12,9 +12,9 @@ export const ensureStatic = "navigation";
 export async function generateMetadata(): Promise<Metadata> {
   const empty = (await getInsights()).length === 0;
   return pageMetadata({
-  title: "Insights: planning an interior in Malaysia",
+  title: "Insights: renovation and interiors in Malaysia",
   description:
-    "Practical notes from ROUANG for homeowners and restaurant operators: choosing a designer, planning a layout, materials, lighting and what shapes cost.",
+    "Practical notes from ROUANG for homeowners and business owners: choosing a contractor or designer, renovation costs, permits and extending a house.",
   path: "/insights",
     // An empty listing is a thin page: keep it out of the index until something is published.
     noindex: empty,
@@ -59,7 +59,7 @@ export default async function InsightsPage() {
             // time on the right.
             <ol className="border-t border-ink/15">
               {insights.map((a, i) => (
-                <li key={a.slug} className="border-b border-ink/15">
+                <li key={a.slug} lang={insightLang(a)} className="border-b border-ink/15">
                   {withPictures ? (
                     <Link href={`/insights/${a.slug}`} className="ins-link ins-index-card page-grid py-8 sm:py-10">
                       <div className="col-span-12 sm:col-span-7 lg:col-span-8 lg:col-start-4">
@@ -89,7 +89,7 @@ export default async function InsightsPage() {
                         <p className="mt-4 max-w-[36rem] text-ink-soft">{a.description}</p>
                       </div>
                       <p className="t-caption col-span-12 text-ink-muted lg:col-span-2 lg:col-start-11 lg:text-right">
-                        {a.readingMinutes} min read
+                        {insightWords[a.language].readingTime(a.readingMinutes)}
                       </p>
                     </Link>
                   )}

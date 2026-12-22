@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { insightImage, insightMeta } from "@/components/insights/imagery";
+import { insightImage, insightLang, insightMeta } from "@/components/insights/imagery";
 import { InsightPicture } from "@/components/insights/InsightPicture";
 import { ButtonLink } from "@/components/ui/Button";
 import { Section } from "@/components/ui/Section";
@@ -31,7 +31,7 @@ export function InsightsList({ insights, index }: { insights: Insight[]; index: 
 
         {/* Every article title is a card title, a step under the section's own. Each card is one link. */}
         <div className="ins-home mt-8 border-t border-ink/15 sm:mt-10">
-          <article className="ins-home-lead">
+          <article lang={insightLang(lead)} className="ins-home-lead">
             <Link href={`/insights/${lead.slug}`} className="ins-link ins-card">
               <p className="t-label text-ink-muted">{insightMeta(lead)}</p>
               <h3 className="t-title mt-3 max-w-[42ch]">
@@ -52,7 +52,7 @@ export function InsightsList({ insights, index }: { insights: Insight[]; index: 
             {others.length ? (
               <ul>
                 {others.map((a) => (
-                  <li key={a.slug} className="ins-home-row border-b border-ink/15">
+                  <li key={a.slug} lang={insightLang(a)} className="ins-home-row border-b border-ink/15">
                     <Link href={`/insights/${a.slug}`} className="ins-link ins-card ins-card-row">
                       <div className="ins-card-words">
                         <p className="t-label text-ink-muted">{insightMeta(a, { readingTime: false })}</p>

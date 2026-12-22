@@ -1,3 +1,4 @@
+import { insightCategory } from "@/components/insights/imagery";
 import { getInsight, getInsights, staticSlugs } from "@/lib/content";
 import { asJpeg, brandCard, OG_SIZE } from "@/lib/og";
 
@@ -12,5 +13,5 @@ export async function generateStaticParams() {
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const a = await getInsight(slug);
-  return asJpeg(await brandCard({ kicker: a ? `Insights · ${a.category}` : "Insights", title: a ? a.title : "Insights" }));
+  return asJpeg(await brandCard({ kicker: a ? `Insights · ${insightCategory(a)}` : "Insights", title: a ? a.title : "Insights" }));
 }

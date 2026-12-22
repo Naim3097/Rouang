@@ -26,6 +26,8 @@ type PageMeta = {
   noindex?: boolean;
   /** Use the title exactly as given (the home page carries the brand first). */
   absoluteTitle?: boolean;
+  /** The language the page is written in, for social cards. */
+  locale?: "en_MY" | "ms_MY";
 };
 
 /**
@@ -50,6 +52,7 @@ export function pageMetadata({
   modifiedTime,
   noindex = false,
   absoluteTitle = false,
+  locale = "en_MY",
 }: PageMeta): Metadata {
   const fullTitle = absoluteTitle ? title : `${title}${TITLE_SUFFIX}`;
   const canonical = absoluteUrl(path);
@@ -72,7 +75,7 @@ export function pageMetadata({
       siteName: SITE_NAME,
       title: fullTitle,
       description,
-      locale: "en_MY",
+      locale,
       ...(card ? { images: [{ url: card, width: 1200, height: 630, alt: title }] } : {}),
       ...(type === "article" && publishedTime ? { publishedTime, modifiedTime: modifiedTime ?? publishedTime } : {}),
     },

@@ -321,8 +321,35 @@ export const studioImagery = {
   },
 } satisfies Record<string, Image>;
 
-/** The temporary picture for each article, by slug. */
+/**
+ * The picture for each article, by slug. The four published on 22 December 2026 carry ROUANG's own
+ * photographs: a room on site (the Services before-and-after) and the finished house in Ampang. The
+ * drafts still have temporary ones. A picture has no caption, so never use a render here: it would
+ * pass for a finished room.
+ */
 export const insightImagery: Record<string, Image> = {
+  "cara-pilih-kontraktor-rumah-kl-selangor": studioImagery.servicesBefore,
+  "kos-renovate-rumah-klang-valley-quotation-murah": {
+    src: "/images/projects/ampang/set/ampang-8105.jpg",
+    alt: "Black cabinetry and a black range hood over a strongly veined marble counter",
+    width: 2400,
+    height: 1601,
+    provisional: false,
+  },
+  "best-or-cheapest-interior-designer-kl-selangor": {
+    src: "/images/projects/ampang/set/ampang-8060.jpg",
+    alt: "Arched black-framed glass doors set in white panelled joinery",
+    width: 2400,
+    height: 1601,
+    provisional: false,
+  },
+  "extending-terrace-house-klang-valley-permit": {
+    src: "/images/projects/ampang/ampang-porch.jpg",
+    alt: "The porch of a finished house: an arched black front door with amber glass, tall black-framed windows and ceiling fans",
+    width: 2400,
+    height: 1601,
+    provisional: false,
+  },
   "how-to-choose-an-interior-designer-malaysia": placeholderImagery.sunlitLivingRoom,
   "restaurant-interior-design-decisions": placeholderImagery.restaurantCounter,
   "what-shapes-interior-design-cost": placeholderImagery.swatchesOnPlan,

@@ -106,6 +106,7 @@ export function articleSchema(a: {
   publishedAt: string;
   updatedAt?: string;
   author: string;
+  language: "en" | "ms";
 }) {
   const url = absoluteUrl(`/insights/${a.slug}`);
   return {
@@ -118,7 +119,7 @@ export function articleSchema(a: {
     mainEntityOfPage: url,
     url,
     image: absoluteUrl(`/insights/${a.slug}/opengraph-image`),
-    inLanguage: "en-MY",
+    inLanguage: a.language === "ms" ? "ms-MY" : "en-MY",
     author: { "@id": ORG_ID },
     publisher: { "@id": ORG_ID },
   };

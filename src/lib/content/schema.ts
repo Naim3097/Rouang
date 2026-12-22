@@ -222,8 +222,12 @@ export const insightSchema = z.strictObject({
   title: z.string(),
   status,
   description: z.string().max(170),
+  /** The language the article is written in: it sets the page's lang and the words around the text. */
+  language: z.enum(["en", "ms"]).default("en"),
   category: z.enum([
     "Choosing a designer",
+    "Choosing a contractor",
+    "Renovation and permits",
     "Restaurants and hospitality",
     "Costs and budgeting",
     "Materials, finishes and lighting",
